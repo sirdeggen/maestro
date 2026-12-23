@@ -14,7 +14,7 @@ export function titleScreen(app) {
   screen.appendChild(box.box);
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);
-  const strip = document.createElement('div'); strip.className = 'title-strip'; ui.appendChild(strip);
+  const strip = document.createElement('div'); strip.className = `title-strip${fresh ? ' fresh' : ''}`; ui.appendChild(strip);
   const rects = {};
   const add = (name, el) => { rects[name] = el; return el; };
   const { go } = { go: async () => {} };
