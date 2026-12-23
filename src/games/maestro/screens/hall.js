@@ -1,0 +1,93 @@
+// The Hall: the stage as she has built it. Tap a player to hear them, a family arc to hear the family,
+// the sunburst to count its rays, the lectern for the programme, and mend a choice with a kind second try.
+import { HALL, UI, STORY, PUZZLE_TEXT } from '../story/script.js';
+import { INSTRUMENTS, FAMILIES } from '../music/theory.js';
+import { plate } from '../art/ui.js';
+import { miniSun } from '../art/hud.js';
+import { PLAYER, PLAYER_NAME } from '../art/players.js';
+import { hallBase } from './hallbase.js';
+
+export function hallScreen(app, { back = 'title' }) {
+  const screen = document.createElement('div'); screen.className = 'screen hall';
+  const seats = app.seats();
+  const box = hallBase(app, { sceneOpts: { mode: 'hall' }, back: 'idle', seats });
+  screen.appendChild(box.box);
+  const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
+  app.addHome(ui);
+  const top = document.createElement('div'); top.className = 'topbar'; top.innerHTML = '<span class="title">The Hall</span>';
+  const sunBtn = document.createElement('button'); sunBtn.type = 'button'; sunBtn.className = 'sunbtn'; sunBtn.setAttribute('aria-label', 'Count the rays'); sunBtn.dataset.id = 'sunburst'; sunBtn.innerHTML = miniSun(app.s.solved.length, { w: 150, h: 78 });
+  top.appendChild(sunBtn);
+  const right = document.createElement('div'); right.className = 'topright';
+  const backBtn = plate({ label: UI.nav.back, icon: 'back', id: 'back', onPress: () => goBack() });
+  right.appendChild(backBtn); top.appendChild(right); ui.appendChild(top);
+  const hint = document.createElement('div'); hint.className = 'hall-hint'; hint.textContent = UI.hall.hint; ui.appendChild(hint);
+  const layer = document.createElement('div'); layer.className = 'hit-layer'; ui.appendChild(layer);
+  const nameplate = document.createElement('div'); nameplate.className = 'nameplate'; nameplate.hidden = true; ui.appendChild(nameplate);
+  const line = document.createElement('div'); line.className = 'caption hall-line'; line.hidden = true; ui.appendChild(line);
+  const mends = document.createElement('div'); mends.className = 'mends'; ui.appendChild(mends);
+
+  async function goBack() {
+    if (back === 'rest') { const d = await import('../story/director.js'); d.show(app); } else { const m = await import('./title.js'); app.go(m.titleScreen, {}); }
+  }
+  function say(text, who = 'narrator') { line.hidden = false; line.innerHTML = `<div class="words"><div class="text">${text}</div></div>`; app.say(text, who); }
+  let hitBtns = [];
+  function build() {
+    layer.innerHTML = ''; hitBtns = [];
+    const plan = box.world.plan;
+    for (const id of seats) {
+      const p = plan[id]; const sc = box.toScreen(p.x, p.y);
+      const w = Math.max(72, 150 * p.s * sc.s * 1.1); const h = Math.max(96, 392 * p.s * sc.s * 0.9);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hit'; b.dataset.id = `player:${id}`; b.setAttribute('aria-label', `${PLAYER_NAME[id]}, ${INSTRUMENTS[id].name}`);
+      b.style.cssText = `left:${sc.x - w / 2}px;top:${sc.y - h}px;width:${w}px;height:${h}px;`;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); tapPlayer(id, sc, h); });
+      layer.appendChild(b); hitBtns.push(b);
+    }
+    // family arcs: labels on the floor
+    const fams = { Strings: ['violin', 'cello', 'harp'], Woodwinds: ['flute', 'clarinet'], Brass: ['horn', 'trumpet'], Percussion: ['timpani', 'triangle'], Keyboard: ['piano'] };
+    for (const [fam, ids] of Object.entries(fams)) {
+      const here = ids.filter((i) => seats.includes(i)); if (!here.length) continue;
+      const pts = here.map((i) => box.toScreen(plan[i].x, plan[i].y));
+      const cx = pts.reduce((a, b) => a + b.x, 0) / pts.length; const cy = Math.max(...pts.map((q) => q.y)) + 14;
+      const b = plate({ label: fam, icon: null, id: `family:${fam}`, onPress: () => tapFamily(fam, here) });
+      b.classList.add('fam'); b.style.left = `${cx}px`; b.style.top = `${cy}px`; layer.appendChild(b);
+    }
+    // the lectern
+    const lec = plate({ label: 'Programme', icon: 'book', id: 'programme', onPress: async () => { const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'hall' }); } });
+    lec.classList.add('lectern'); layer.appendChild(lec);
+    mends.innerHTML = '';
+    const c = app.s.choices; const m = app.s.mended;
+    const addMend = (key, label, icon, fn) => mends.appendChild(plate({ label, icon, id: `mend:${key}`, onPress: fn }));
+    if (c.bow === 'bow' && !m.bow) addMend('bow', 'Thank the players', 'point', () => mend('spring', 'bow', (s) => ({ ...s, mended: { ...s.mended, bow: true } })));
+    if (c['bow-finale'] === 'bow' && !m['bow-finale']) addMend('bow-finale', 'Thank the players', 'point', () => mend('finale', 'bow-finale', (s) => ({ ...s, mended: { ...s.mended, 'bow-finale': true } })));
+    if (c.trumpet === 'tell' && !m.trumpet) addMend('trumpet', 'Ask again', 'ask', () => mend('fifth', 'trumpet', (s) => ({ ...s, mended: { ...s.mended, trumpet: true } })));
+    if (c.lamp) addMend('lamp', 'Move the lamp', 'lamp-wren', () => mend('night-music', 'lamp', (s) => ({ ...s, choices: { ...s.choices, lamp: s.choices.lamp === 'wren' ? 'clarinet' : 'wren' } })));
+  }
+  function tapPlayer(id, sc, h) {
+    app.unlock();
+    const len = app.synth.call(id, 4);
+    nameplate.hidden = false;
+    nameplate.innerHTML = `<b>${PLAYER_NAME[id]}</b><span>${INSTRUMENTS[id].name} · ${INSTRUMENTS[id].family}</span>`;
+    nameplate.style.left = `${sc.x}px`; nameplate.style.top = `${sc.y + 8}px`;
+    say(HALL.players[id]);
+    box.world.drawSeats(seats, null, { [id]: 'play' });
+    setTimeout(() => { box.world.drawSeats(seats); }, len * 1000 + 200);
+  }
+  function tapFamily(fam, ids) { app.unlock(); app.synth.callMany(ids, 4); say(HALL.families[fam]); }
+  sunBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); app.unlock(); const n = app.s.solved.length; say(HALL.sunburst(n)); app.synth.ui('chime'); });
+  async function mend(chId, choiceId, change) {
+    const chIdx = STORY.findIndex((c) => c.id === chId);
+    const b = STORY[chIdx].beats.find((x) => x.choice && x.choice.id === choiceId);
+    app.set(change);
+    const m = await import('./choice.js');
+    app.go(m.choiceScreen, { choice: b.choice, chapter: chIdx, mend: true, onDone: () => app.go(hallScreen, { back }) });
+  }
+  build();
+  app.ambient.set(app.s.settings.sound ? 'hall' : null);
+  setTimeout(() => app.say(UI.hall.hint, 'narrator'), 700);
+  return {
+    el: screen, destroy() { box.destroy(); }, resize(c) { box.resize(c); setTimeout(build, 30); },
+    info: () => ({ screen: 'hall' }),
+    rect: (name) => (name === 'back' ? backBtn.getBoundingClientRect() : layer.querySelector(`[data-id="${name}"]`)?.getBoundingClientRect() || null),
+  };
+}
+hallScreen.screenName = 'hall';

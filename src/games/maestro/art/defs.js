@@ -45,6 +45,9 @@ ${lin('skyNight', 0, 0, 0, 1, [[0, '#070A1C'], [1, '#16204A']])}
 ${lin('skyStorm', 0, 0, 0, 1, [[0, '#1C2233'], [0.6, '#2B3247'], [1, '#46506A']])}
 ${lin('skySnow', 0, 0, 0, 1, [[0, '#3B4B66'], [0.6, '#6B82A4'], [1, '#8FA6C4']])}
 <linearGradient id="footBloom" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC76B" stop-opacity=".30"/><stop offset=".5" stop-color="#FFC76B" stop-opacity=".08"/><stop offset="1" stop-color="#FFC76B" stop-opacity="0"/></linearGradient>
+${lin('fogDark', 0, 0, 0, 1, [[0, '#07050A', 0.9], [1, '#07050A', 0]])}
+<linearGradient id="doorGlow" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFB050" stop-opacity=".2"/></linearGradient>
+<linearGradient id="doorBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC76B" stop-opacity=".5"/><stop offset="1" stop-color="#FFC76B" stop-opacity="0"/></linearGradient>
 ${lin('parquetFade', 0, 0, 0, 1, [[0, '#000', 0], [1, '#000', 0.55]])}
 ${lin('reflect', 0, 0, 0, 1, [[0, '#fff', 0.2], [1, '#fff', 0]])}
 <pattern id="chevron" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="${C.walnut}"/><path d="M0 12 L12 0 L24 12 M0 24 L12 12 L24 24" fill="none" stroke="${C.walnutLight}" stroke-width="5"/><path d="M0 12 L12 0 L24 12" fill="none" stroke="${C.gold}" stroke-opacity=".28" stroke-width="1"/></pattern>
