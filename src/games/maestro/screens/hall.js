@@ -63,8 +63,8 @@ export function hallScreen(app, { back = 'title' }) {
     mends.innerHTML = '';
     const c = app.s.choices; const m = app.s.mended;
     const addMend = (key, label, icon, fn) => mends.appendChild(plate({ label, icon, id: `mend:${key}`, onPress: fn }));
-    if (c.bow === 'bow' && !m.bow) addMend('bow', 'Thank the players (Spring)', 'point', () => mend('spring', 'bow', (s) => ({ ...s, mended: { ...s.mended, bow: true } })));
-    if (c['bow-finale'] === 'bow' && !m['bow-finale']) addMend('bow-finale', 'Thank the players (Finale)', 'point', () => mend('finale', 'bow-finale', (s) => ({ ...s, mended: { ...s.mended, 'bow-finale': true } })));
+    if (c.bow === 'bow' && !m.bow) addMend('bow', 'Thank the players', 'point', () => mend('spring', 'bow', (s) => ({ ...s, mended: { ...s.mended, bow: true } })));
+    if (c['bow-finale'] === 'bow' && !m['bow-finale']) addMend('bow-finale', 'Thank the orchestra', 'point', () => mend('finale', 'bow-finale', (s) => ({ ...s, mended: { ...s.mended, 'bow-finale': true } })));
     if (c.trumpet === 'tell' && !m.trumpet) addMend('trumpet', 'Ask again', 'ask', () => mend('fifth', 'trumpet', (s) => ({ ...s, mended: { ...s.mended, trumpet: true } })));
     if (app.s.pieces.length) addMend('mypiece', 'Play my piece', 'note', () => { const pc = app.s.pieces[app.s.pieces.length - 1]; app.unlock(); const len = app.synth.deskPiece(pc, { rows: DESK_ROWS }); if (seats.includes(pc.inst)) { box.world.drawSeats(seats, null, { [pc.inst]: 'play' }); setTimeout(() => box.world.drawSeats(seats), len * 1000); } });
     if (c.lamp) addMend('lamp', 'Move the lamp', 'lamp-wren', () => mend('night-music', 'lamp', (s) => ({ ...s, choices: { ...s.choices, lamp: s.choices.lamp === 'wren' ? 'clarinet' : 'wren' } })));

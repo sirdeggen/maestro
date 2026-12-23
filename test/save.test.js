@@ -31,6 +31,11 @@ test('v1 migrates: heard recordings kept, the lanes are gone, nothing written ba
   assert.equal(isEmptySave(s), false, 'a heard recording means Continue');
 });
 
+test('her own tunes do not make a story save: Begin stays Begin', () => {
+  const s = freshSave(); s.pieces = [{ n: 1, notes: [0, 1, 2, -1, -1, -1, -1, -1], inst: 'flute', tempo: 2, dyn: 3 }];
+  assert.ok(isEmptySave(s));
+});
+
 test('junk saves never crash and never lose the rest', () => {
   for (const raw of ['', 'nope', '{"v":99,"x":[1,', '[]', '"hi"', 'null', '{"v":3}', '{"v":0}', undefined, null, 42]) assert.deepEqual(parseSave(raw), freshSave(), String(raw));
   const junk = parseSave('{"v":2,"chapter":"zz","done":7,"progress":null}');

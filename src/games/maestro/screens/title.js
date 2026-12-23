@@ -38,7 +38,7 @@ export function titleScreen(app) {
     strip.appendChild(add('hall', plate({ label: UI.title.hall, icon: 'hall', id: 'hall', onPress: async () => { const m = await import('./hall.js'); app.go(m.hallScreen, { back: 'title' }); } })));
   }
   strip.appendChild(add('freeplay', plate({ label: UI.title.freePlay, icon: 'note', id: 'freeplay', onPress: async () => { const m = await import('./desk.js'); app.go(m.deskScreen, { back: 'title' }); } })));
-  if (!fresh && (s.heard.length || s.solved.length)) strip.appendChild(add('programme', plate({ label: UI.title.programme, icon: 'book', id: 'programme', onPress: async () => { const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'title' }); } })));
+  if ((!fresh && (s.heard.length || s.solved.length)) || (fresh && s.pieces.length)) strip.appendChild(add('programme', plate({ label: UI.title.programme, icon: 'book', id: 'programme', onPress: async () => { const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'title' }); } })));
   const settings = document.createElement('div'); settings.className = 'settings';
   const voice = plate({ label: s.settings.voice ? UI.voice.on : UI.voice.off, icon: s.settings.voice ? 'voice' : 'voice-off', id: 'voice', onPress: () => { app.set((x) => ({ ...x, settings: { ...x.settings, voice: !x.settings.voice } })); if (!app.s.settings.voice) app.hush(); relabel(); } });
   const sound = plate({ label: s.settings.sound ? UI.sound.on : UI.sound.off, icon: s.settings.sound ? 'sound' : 'sound-off', id: 'sound', onPress: () => { app.set((x) => ({ ...x, settings: { ...x.settings, sound: !x.settings.sound } })); app.ambient.set(app.s.settings.sound ? 'hall' : null); relabel(); } });

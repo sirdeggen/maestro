@@ -41,7 +41,7 @@ export function restScreen(app, { chapter, id }) {
   function pickChapter() {
     const ov = document.createElement('div'); ov.className = 'overlay'; ov.dataset.id = 'chapters';
     const card = document.createElement('div'); card.className = 'card';
-    card.innerHTML = '<h2>Play a chapter again</h2>';
+    card.innerHTML = '<h2>Replay a chapter</h2>';
     const r = document.createElement('div'); r.className = 'row';
     STORY.slice(1).forEach((c, i) => r.appendChild(plate({ label: `${i + 1}. ${c.title}`, icon: 'baton', size: 'main', onPress: async () => { ov.remove(); const d = await import('../story/director.js'); d.startChapter(app, i + 1); } })));
     r.appendChild(plate({ label: 'Close', icon: 'close', onPress: () => ov.remove() }));

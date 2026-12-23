@@ -7,13 +7,14 @@ import { plate, icon } from '../art/ui.js';
 import { instrumentSvg } from '../art/instruments.js';
 import { dialEl } from '../boards/parts.js';
 import { PLAYER_NAME } from '../art/players.js';
+import { backdrop } from '../art/backdrop.js';
 
 const NOTE_NAMES = ['A', 'G', 'E', 'D', 'C'];   // top to bottom; index into rows is 4 - row
 const VOICES = ['celesta', 'violin', 'cello', 'harp', 'flute', 'clarinet', 'horn', 'trumpet', 'timpani', 'piano', 'triangle'];
 
 export function deskScreen(app, { back = 'title' }) {
   const screen = document.createElement('div'); screen.className = 'screen desk';
-  screen.innerHTML = `<div class="bg-wall"></div><div class="ui"><div class="topbar"><span class="title">${UI.free.title}</span><div class="topright"></div></div>
+  screen.innerHTML = `<div class="bg-set">${backdrop(5, 15)}</div><div class="bg-wall"></div><div class="ui"><div class="topbar"><span class="title">${UI.free.title}</span><div class="medal" aria-hidden="true"></div><div class="topright"></div></div>
     <div class="deskwrap"><div class="gridcol"><div class="hintline">${UI.free.hint}</div><div class="gridbox"></div></div>
     <div class="sidecol"><div class="voices"></div><div class="dials"></div></div></div>
     <div class="controls desk-controls"></div></div>`;
@@ -31,7 +32,7 @@ export function deskScreen(app, { back = 'title' }) {
     const row = document.createElement('div'); row.className = 'drow';
     const lab = document.createElement('span'); lab.className = 'rlab'; lab.textContent = NOTE_NAMES[r]; row.appendChild(lab);
     for (let c = 0; c < 8; c++) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'cell'; b.dataset.id = `cell:${c}:${4 - r}`; b.setAttribute('aria-label', `column ${c + 1}, note ${NOTE_NAMES[r]}`);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cell'; b.dataset.row = String(4 - r); b.dataset.id = `cell:${c}:${4 - r}`; b.setAttribute('aria-label', `column ${c + 1}, note ${NOTE_NAMES[r]}`);
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); app.unlock(); toggle(c, 4 - r); });
       row.appendChild(b); cells.push(b);
     }
@@ -51,8 +52,10 @@ export function deskScreen(app, { back = 'title' }) {
   function paint() {
     cells.forEach((b, i) => { const c = i % 8; const row = 4 - Math.floor(i / 8); b.classList.toggle('on', d.notes[c] === row); });
     voices.forEach((v) => v.classList.toggle('sel', v.dataset.v === d.inst));
+    medal.innerHTML = d.inst === 'celesta' ? voices[0].querySelector('svg').outerHTML : instrumentSvg(d.inst, { size: 96 });
     pad.classList.toggle('sel', d.pad); pad.setAttribute('aria-pressed', String(d.pad));
   }
+  const medal = screen.querySelector('.medal');
   // voices
   const voices = VOICES.map((v) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'voice'; b.dataset.v = v; b.dataset.id = `voice:${v}`;

@@ -386,7 +386,7 @@ export const UI = {
   nav: { home: 'Home', back: 'Back', hear: 'Hear again', help: 'Help', undo: 'Undo', next: 'Next', again: 'Again' },
   voice: { on: 'Voice on', off: 'Voice off' }, sound: { on: 'Sound on', off: 'Sound off' },
   rest: {
-    stay: 'Stay and look', next: 'Next chapter', play: 'Free play', again: 'Play a chapter again',
+    stay: 'Stay and look', next: 'Next chapter', play: 'Free play', again: 'Replay a chapter',
     lines: {
       spring: 'The programme printed its first page.',
       'night-music': 'The second page went into the programme.',

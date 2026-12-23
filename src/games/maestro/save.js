@@ -91,7 +91,7 @@ export function parseSave(raw) {
 }
 
 /** "No save": chapter 0, beat 0, nothing solved, no pieces. */
-export const isEmptySave = (s) => s.chapter === 0 && s.beat === 0 && s.solved.length === 0 && s.pieces.length === 0 && s.heard.length === 0;
+export const isEmptySave = (s) => s.chapter === 0 && s.beat === 0 && s.solved.length === 0 && s.heard.length === 0;   // story progress only: her own tunes do not make Continue
 
 // ---- storage. Storage can throw; the game still plays from memory. ------------------------
 let memory = null;

@@ -8,7 +8,7 @@ export const NAMES = Object.fromEntries(Object.entries(INSTRUMENTS).map(([k, v])
 /** An ivory instrument card with a picture and its name. `back` shows the face-down side. */
 export function cardHtml(id, { back = false, small = false } = {}) {
   if (back) return `<div class="card-wrap"><div class="card-i back"><svg viewBox="0 0 40 40" class="inst" aria-hidden="true"><path d="M20 4L36 20L20 36L4 20Z" fill="none" stroke="#C9A24B" stroke-width="2.4"/><path d="M20 12L28 20L20 28L12 20Z" fill="#6E1426" stroke="#C9A24B" stroke-width="1.6"/></svg><span class="nm">${LABELS.cardBack}</span></div></div>`;
-  return `<div class="card-wrap"><div class="card-i${small ? ' small' : ''}">${instrumentSvg(id, { size: 80 })}<span class="nm">${NAMES[id]}</span></div></div>`;
+  return `<div class="card-wrap"><div class="card-i${small ? ' small' : ''}">${instrumentSvg(id, { size: 80 })}<span class="nm" title="${NAMES[id]}">${NAMES[id].replace('French horn', 'Horn')}</span></div></div>`;
 }
 
 export const rectOf = (t) => ({ x: t.x, y: t.y, w: t.w, h: t.h });

@@ -46,6 +46,9 @@ export function concertScreen(app, { piece: id, onDone }) {
   sheet.appendChild(plaqueWrap);
   if (id === 'beethoven-fifth') { const l = document.createElement('div'); l.className = 'listenfor'; l.innerHTML = `<b>${UI.concert.listenCard}</b> the pause after the opening knocks.`; sheet.appendChild(l); }
   const hand = document.createElement('div'); hand.className = 'handhint'; hand.textContent = live ? UI.concert.finish : UI.concert.hand; ui.appendChild(hand);
+  // on a phone the hint sits in the sheet under the picture, never over the players' heads
+  const placeHand = () => { if (app.vw < 520) { if (hand.parentNode !== sheet) sheet.prepend(hand); } else if (hand.parentNode !== ui) ui.appendChild(hand); };
+  placeHand();
   const status = document.createElement('div'); status.className = 'cstatus'; status.setAttribute('aria-live', 'polite'); status.hidden = true; ui.appendChild(status);
   const ribbon = document.createElement('div'); ribbon.className = 'ribbon'; ribbon.innerHTML = '<i></i>'; sheet.appendChild(ribbon);
   const beam = document.createElement('div'); beam.className = 'cbeam'; screen.appendChild(beam);
@@ -181,7 +184,7 @@ export function concertScreen(app, { piece: id, onDone }) {
   return {
     el: screen,
     destroy() { alive = false; stopLoop(); player?.stop?.(); app.synth.stop(); box.destroy(); },
-    resize(c) { box.resize(c); },
+    resize(c) { box.resize(c); placeHand(); },
     info: () => ({ screen: 'concert', concert: { id, state } }),
     rect: (name) => (name === 'back' ? backBtn.getBoundingClientRect() : rects[name]?.getBoundingClientRect() || null),
     skip: () => onDone?.(),

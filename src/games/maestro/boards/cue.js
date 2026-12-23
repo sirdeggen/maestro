@@ -15,7 +15,7 @@ export function createBoard(ctx, extras) {
   function render() {
     if (!geo) return;
     const { w, h, mode } = geo; const S = mode === 'S'; const perRow = S ? 4 : 8; const rows = 16 / perRow;
-    const nw = Math.min(104, Math.floor((w - 28) / perRow) - 6); const top0 = S ? 22 : 8; const rowH = Math.floor((h - (S ? 128 : 78)) / rows);
+    const nw = Math.min(104, Math.floor((w - 28) / perRow) - 6); const top0 = S ? 22 : 8; const rowH = S ? Math.max(100, Math.floor((h - 96) / rows)) : Math.floor((h - 78) / rows);   // a bar button is at least 64 px high on a phone
     const tower = Math.max(24, rowH - 78); const bar = ctx.state.bar;
     const issues = bar ? cueIssues(F, bar) : [];
     let html = '';
