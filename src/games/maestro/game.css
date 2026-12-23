@@ -672,3 +672,9 @@
 .mx .pg { min-height: 0; }
 /* the strip of voices slides sideways: its right edge fades so it is plain that there are more */
 .mx[data-size='s'] .voices { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); padding-right: 24px; }
+.mx[data-size='s'] .token svg.inst { width: 42px; height: 42px; margin-top: -6px; }
+.mx[data-size='s'] .token .tn { padding: 0 3px; letter-spacing: -0.02em; }
+/* once a board is solved the rules plate has done its work; on a phone its room goes to Next */
+.mx .board-screen.is-done[data-mode='S'] [data-id='rules'] { display: none; }
+/* on a phone the chairs are close together, so a token on a chair shows its picture and keeps its name in the label */
+.mx[data-size='s'] .token.placed .tn { display: none; }

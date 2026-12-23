@@ -8,6 +8,8 @@ import { instrumentSvg } from '../art/instruments.js';
 import { plate, lamp } from '../art/ui.js';
 import { NAMES, rectOf, dragAction } from './parts.js';
 
+const TAG = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [k, v.replace('French horn', 'Horn')]));   // 'Horn' fits under a token; the full name stays in the accessible label
+
 export function createBoard(ctx, extras) {
   const { kit, table, puzzle: p, synth } = ctx;
   const players = p.data.players; const chairs = p.data.chairs;
@@ -30,7 +32,7 @@ export function createBoard(ctx, extras) {
   const rulePanel = document.createElement('div'); rulePanel.className = 'rules-panel'; for (const r of rules) rulePanel.appendChild(r.el); table.appendChild(rulePanel);
   // player tokens
   players.forEach((id) => {
-    kit.add(`tok:${id}`, `<div class="token ${INSTRUMENTS[id].loud ? 'loud' : ''}"><span class="tl"></span>${instrumentSvg(id, { size: 52 })}<span class="tn">${NAMES[id]}</span></div>`, { w: 72, h: 72, handlers: {
+    kit.add(`tok:${id}`, `<div class="token ${INSTRUMENTS[id].loud ? 'loud' : ''}"><span class="tl"></span>${instrumentSvg(id, { size: 52 })}<span class="tn">${TAG[id]}</span></div>`, { w: 72, h: 72, handlers: {
       targets: () => [...chairs.map(([r, c]) => ({ key: `chair:${r},${c}`, ...chairRect(r, c), glowEl: chairEls.get(`${r},${c}`) })), { key: 'tray', ...trayRect(), noRing: true }],
       drop: (tid, key) => {
         if (!key) { render(); return; }
@@ -60,7 +62,7 @@ export function createBoard(ctx, extras) {
     const many = rules.length > 5; rulePanel.classList.toggle('many', many);
     rulePanel.classList.toggle('overlay-mode', S); rulesBtn.hidden = !S; if (!S) rulePanel.classList.remove('open');
     const panelW = S ? 0 : many ? 336 : P ? 204 : 190;
-    const tok = 72;
+    const tok = mode === 'S' ? 60 : 72;
     let perRow; let trayH; let cell; let x0; let y0; let tx; let ty; let tw;
     if (Lm) {
       // wide table: the wings are a column of chips at the left, the plan in the middle, the rules at the right
@@ -93,10 +95,11 @@ export function createBoard(ctx, extras) {
     const free = players.filter((id) => !placed[id]);
     players.forEach((id) => {
       const at = placed[id]; const t = kit.get(`tok:${id}`);
-      if (at) { const k = chairRect(at[0], at[1]); kit.place(`tok:${id}`, k.x + (k.w - 72) / 2, k.y + (k.h - 72) / 2, { z: 5 }); }
-      else { const i = free.indexOf(id); const r = Math.floor(i / geo.perRow); const inRow = Math.min(geo.perRow, free.length - r * geo.perRow); const rw = inRow * 80 - 8; kit.place(`tok:${id}`, geo.tx + (geo.tw - rw) / 2 + (i % geo.perRow) * 80, geo.ty + 4 + r * 80, { z: 5 }); }
+      if (at) { const k = chairRect(at[0], at[1]); kit.place(`tok:${id}`, k.x + (k.w - geo.tok) / 2, k.y + (k.h - geo.tok) / 2, { z: 5 }); }
+      else { const i = free.indexOf(id); const r = Math.floor(i / geo.perRow); const inRow = Math.min(geo.perRow, free.length - r * geo.perRow); const st = geo.tok + 8; const rw = inRow * st - 8; kit.place(`tok:${id}`, geo.tx + (geo.tw - rw) / 2 + (i % geo.perRow) * st, geo.ty + 4 + r * st, { z: 5 }); }
       const dim = at && !INSTRUMENTS[id].loud && sh.has(`${at[0]},${at[1]}`);
       t.el.querySelector('.token').classList.toggle('shaded', Boolean(dim));
+      t.el.querySelector('.token').classList.toggle('placed', Boolean(at));
     });
     lamps();
   }

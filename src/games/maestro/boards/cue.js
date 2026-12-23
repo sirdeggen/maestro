@@ -43,7 +43,7 @@ export function createBoard(ctx, extras) {
       e.preventDefault(); const b = Number(n.dataset.b); ctx.commit({ bar: b }); synth.finale(b, { from: Math.max(1, b - 1), to: b, tail: 3 }); ctx.reaction('listen');
     }));
     const wl = root.querySelector('.whyline'); wl.style.cssText = `position:absolute;left:14px;right:${S ? 14 : 190}px;bottom:8px;`;
-    const an = root.querySelector('.archnote'); an.style.cssText = S ? 'position:absolute;right:16px;top:2px;' : 'position:absolute;right:20px;bottom:20px;width:160px;text-align:right;';
+    const an = root.querySelector('.archnote'); an.style.cssText = S ? 'position:absolute;right:30px;top:2px;' : 'position:absolute;right:20px;bottom:20px;width:160px;text-align:right;';
   }
   return {
     layout, render,

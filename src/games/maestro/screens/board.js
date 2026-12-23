@@ -219,7 +219,7 @@ export function boardScreen(app, { puzzle, onNext }) {
   }
   function finishPuzzle(withHelp) {
     if (done) return;
-    done = true; clearAnnotations();
+    done = true; screen.classList.add('is-done'); clearAnnotations();
     const extra = p.id === 'P15' ? { ting: state.bar || (p.solution[0]) } : {};
     markSolved(app, p.id, extra);
     app.synth.ui('chime'); setTimeout(() => app.synth.ui('tock'), 300);
