@@ -303,7 +303,7 @@ Place: `moon-foyer`. Time: after midnight. Weather: snow falling past tall windo
 **Puzzle P12** (timeline, difficulty 6). Prompt: "Four composers, four times. Use the clues to line them up, oldest first."
 
 **Scene `p12`** (cast: audrey, maestra)
-- **Maestra** (speaking): Vivaldi, Mozart, Beethoven, Chopin. Each one listened to those before.
+- **Maestra** (speaking): Vivaldi, Mozart, Beethoven, Chopin. Each was born a little later than the one before.
 - *Four portraits glowed on the stair, oldest at the bottom.*
 
 **Scene `tonight`** (cast: audrey, maestra)
@@ -383,14 +383,14 @@ Place: `gala-hall`. Time: gala evening. Weather: clear, every lamp lit.
 
 <!-- GEN:uiText -->
 - Title: begin "Begin", continue "Continue", newGame "New game", hall "The Hall", freePlay "Free play", programme "Programme", grownUps "Grown-ups".
-- New game asks once: "Begin again? Your orchestra and programme will be put away." Buttons "Keep playing" and "Begin again".
+- New game asks once: "Begin again? Your orchestra and programme will be put away. Your own tunes stay." Buttons "Keep playing" and "Begin again".
 - Navigation labels: Home, Back, Hear again, Help, Undo, Next, Again. Toggles: Voice on / Voice off, Sound on / Sound off.
 - Resting scene buttons: "Stay and look", "Next chapter", "Free play"; after the finale "Play a chapter again" replaces "Next chapter".
 - Concert: "Recording", "Getting the music ready.", "Try again", "Listen for", "Lift your hand for louder. Lower it for softer.", "The silent baton: nothing you do here makes a sound.".
 - Hall: "Tap a player to hear them.", "Tap the lamp to move it.".
-- Free play: The Music Desk | Tap the squares to write a tune. Every note fits. | Play | Keep it | Kept in your programme. | The programme has eight pieces. Remove one to make room. | Remove | My piece {n}.
+- Free play: The Music Desk | Tap the squares to write a tune. Every note fits. | Play | Keep it | Kept in your programme. | The programme has eight pieces. Open My pieces to remove one. | That tune is kept already. | My pieces | Remove | Removed. | Put it back | My piece {n}.
 - Pause (once, after about three chapters in one sitting): "Three evenings in one sitting. The hall can rest now. It will be here when you come back." Buttons "Rest" and "Keep going".
-- Grown-ups: Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune. Ask: "Who was the quietest player in the hall, and how did you make room for them?" Away from the screen: clap a steady beat to a song you know, then clap only the strong beats. The spoken lines are made in the browser by a computer voice, Supertonic 3. The four recordings are real performances, credited on the Thanks pages. The little instrument sounds are made in your browser.
+- Grown-ups: Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune. Ask: "Who was the quietest player in the hall, and how did you make room for them?" Away from the screen: clap a steady beat to a song you know, then clap only the strong beats. The four recordings are real performances, credited on the Thanks pages. The little instrument sounds are made in your browser.
 <!-- /GEN:uiText -->
 
 ## 3. Core interaction: hands-on, tactile, forgiving
@@ -727,9 +727,10 @@ front  (columns 1..2 left to right, seen from the podium)
 - **Rules:**
   - harp has a marked chair at row 1, column 1
   - shadow: a loud player (horn, trumpet, timpani) shadows every chair behind it, and the chairs behind it to its left and right; nobody who is not loud may sit in a shadow
+  - undefined
   - violin sits right next to cello, on its left
   - clarinet sits directly behind flute
-- **Valid arrangements:** 1272 (the checker accepts any of them). **Stored "show me" arrangement:**
+- **Valid arrangements:** 744 (the checker accepts any of them). **Stored "show me" arrangement:**
 ```
 row 3  trumpet  horn     timpani  .        
 row 2  .        .        .        clarinet 
@@ -740,12 +741,13 @@ front  (columns 1..4 left to right, seen from the podium)
 #### P06 · Chapter 2 · seating · difficulty 7/10
 - **New idea:** Ten chairs: families stay together and nobody stands in a shadow.
 - **Prompt (shown and spoken):** "Ten chairs, ten players. Keep families together, and keep everyone out of the shadows."
-- **Fact line (said once on solving):** "The piano is a family of one: the keyboard."
+- **Fact line (said once on solving):** "The piano has strings, but hammers strike them. It sits apart, as the keyboard."
 - **Seat that arrives:** horn (tristan).
 - **Chairs:** 16; **tray:** triangle, horn, piano, cello, harp, timpani, flute, violin, trumpet, clarinet.
 - **Rules:**
   - every family with two or more players is one connected group of chairs
   - shadow: a loud player (horn, trumpet, timpani) shadows every chair behind it, and the chairs behind it to its left and right; nobody who is not loud may sit in a shadow
+  - undefined
   - harp has a marked chair at row 1, column 1
   - piano has a marked chair at row 1, column 4
   - triangle sits in row 4
@@ -753,7 +755,7 @@ front  (columns 1..4 left to right, seen from the podium)
   - violin sits somewhere left of cello, in the same row
   - clarinet sits directly behind flute
   - horn and trumpet sit side by side or front to back
-- **Valid arrangements:** 212 (the checker accepts any of them). **Stored "show me" arrangement:**
+- **Valid arrangements:** 132 (the checker accepts any of them). **Stored "show me" arrangement:**
 ```
 row 4  triangle timpani  horn     trumpet  
 row 3  clarinet .        .        .        
@@ -812,7 +814,7 @@ phrase 1: flute ff, trumpet p, cello mp
 #### P12 · Chapter 4 · timeline · difficulty 6/10
 - **New idea:** Composers lived in different times, and some never met.
 - **Prompt (shown and spoken):** "Four composers, four times. Use the clues to line them up, oldest first."
-- **Fact line (said once on solving):** "Vivaldi, Mozart, Beethoven and Chopin lived in four different times."
+- **Fact line (said once on solving):** "Vivaldi was born in 1678 and Chopin in 1810: over a hundred years apart."
 - **Portraits in the tray:** mozart, chopin, vivaldi, beethoven. **Clue cards (each says who was born first):** "Vivaldi was gone before Mozart was born." (vivaldi before mozart) "Mozart was already a famous young player when Beethoven was born." (mozart before beethoven) "When Beethoven died, Chopin was already a teenager." (beethoven before chopin) "Mozart had been gone almost twenty years when Chopin was born." (mozart before chopin)
 - **Solution (oldest first):** Antonio Vivaldi (1678–1741) < Wolfgang Amadeus Mozart (1756–1791) < Ludwig van Beethoven (1770–1827) < Frédéric Chopin (1810–1849). Unique, derived from the clues by the verifier (it also checks every clue against the real years).
 
@@ -895,7 +897,7 @@ The Hall is the stage seen from the podium, available from the title (**The Hall
   - Daddy (timpani): "Daddy plays the timpani. These big drums can be tuned to different notes."
   - Maestra (piano): "Maestra plays the piano. Tiny hammers strike its strings when a key is pressed."
   - Wren (triangle): "Wren plays the triangle. A steel bar, bent in three, rings when it is struck."
-- Family arcs: Strings: "The strings sit at the front. Some are bowed, and some are plucked." Woodwinds: "The woodwinds sit in the middle. They are blown, across a hole or through a reed." Brass: "The brass sit behind them. Players buzz their lips into a long metal tube." Percussion: "The percussion sit at the back. They are struck, and they ring." Keyboard: "The piano is a family of one: the keyboard."
+- Family arcs: Strings: "The strings sit at the front. Some are bowed, and some are plucked." Woodwinds: "The woodwinds sit in the middle. They are blown, across a hole or through a reed." Brass: "The brass sit behind them. Players buzz their lips into a long metal tube." Percussion: "The percussion sit at the back. They are struck, and they ring." Keyboard: "The piano has strings, but hammers strike them. It sits apart, as the keyboard."
 - Sunburst: "No rays are lit yet.", "One ray is lit.", "9 rays are lit.".
 <!-- /GEN:hall -->
 - **Tap the family arc** painted on the floor (Strings, Woodwinds, Brass, Percussion, Keyboard): the whole family plays its call together and the narrator says the family line (above).

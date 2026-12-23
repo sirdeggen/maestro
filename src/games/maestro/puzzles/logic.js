@@ -97,7 +97,8 @@ export const LOGIC = {
     plan(p, s) {
       const sols = allSolutions(p);
       const agree = (sol) => p.data.players.reduce((n, id) => n + (s.placed[id] && sol[id][0] === s.placed[id][0] && sol[id][1] === s.placed[id][1] ? 1 : 0), 0);
-      let best = p.solution; let score = -1;
+      // ties go to the stored answer, which is the one that looks like a real orchestra
+      let best = p.solution; let score = p.solution ? agree(p.solution) : -1;
       for (const sol of sols) { const a = agree(sol); if (a > score) { score = a; best = sol; } }
       return p.data.players.filter((id) => !(s.placed[id] && s.placed[id][0] === best[id][0] && s.placed[id][1] === best[id][1])).map((id) => ({ id, at: best[id] }));
     },

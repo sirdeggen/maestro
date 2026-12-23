@@ -45,11 +45,11 @@ export function boardScreen(app, { puzzle, onNext }) {
   const alreadySolved = app.s.solved.includes(p.id);
   let state = saved ? sanitizeState(p, saved) : initState(p);
   const undoStack = [];
-  let done = false; let rung = 0; let helped = false; let board = null; let showing = false; let alive = true; let nextBtn = null;
+  let done = false; let practice = false; let rung = 0; let helped = false; let board = null; let showing = false; let alive = true; let nextBtn = null;
   const kit = createKit(table, {});
   const mode = () => (app.o === 'l' ? 'L' : app.vw < 520 ? 'S' : 'P');
 
-  const persist = () => { if (!done) app.set({ puzzle: { id: p.id, state } }); };
+  const persist = () => { if (!done && !practice) app.set({ puzzle: { id: p.id, state } }); };
 
   const ctx = {
     app, puzzle: p, table, kit, synth: app.synth,
@@ -60,7 +60,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     finale: FINALE,
     /** Apply a move (a placement, a dial, a level). Returns the new state. */
     commit(move, { silent = false, noUndo = false } = {}) {
-      if (done && !showing) return state;
+      if (done && !showing && !practice) return state;
       const before = state;
       const nx = applyMove(p, state, move);
       if (JSON.stringify(nx) === JSON.stringify(before)) { board?.render?.(); return state; }
@@ -127,7 +127,7 @@ export function boardScreen(app, { puzzle, onNext }) {
   let annT = 0;
   function clearAnnotations() { clearTimeout(annT); table.classList.remove('dim-rest'); for (const d of table.querySelectorAll('.hintring')) d.remove(); }
   function help() {
-    if (done && !showing) return;
+    if (done && !showing && !practice) return;
     app.unlock();
     const plan = planMoves(p, state);
     if (!plan.length) return;
@@ -174,14 +174,23 @@ export function boardScreen(app, { puzzle, onNext }) {
     }
     baton.remove();
     showing = false;
-    if (!wasDone) { helped = true; finishPuzzle(true); }
+    if (!wasDone) { helped = true; finishPuzzle(true); } else if (practice) practiceDone();
   }
 
   // ---- finishing --------------------------------------------------------------------------------------------
   function check() {
+    if (practice) { if (!showing && isSolved()) practiceDone(); return; }
     if (done || showing) return;
     if (p.board === 'bars' || p.board === 'form') { board?.roundCheck?.(); }
     if (isSolved()) finishPuzzle(false);
+  }
+  // After "Show me" the board starts again for her to try if she likes. It is the same puzzle, already
+  // counted: she can place things freely, nothing is saved, no ray is added, and Next stays up.
+  function practiceDone() {
+    if (!practice) return;
+    practice = false;
+    clearAnnotations(); setFigs('glad', 'glad'); board?.celebrate?.();
+    app.synth.ui('chime'); setPrompt(T.fact);
   }
   function finishPuzzle(withHelp) {
     if (done) return;
@@ -197,7 +206,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     nextBtn.hidden = false;
     if (withHelp) {
       // the board starts again so she can try it herself, if she likes
-      setTimeout(() => { if (!alive) return; state = initState(p); undoStack.length = 0; board?.render?.(); lampsOf(); app.say(AFTER_SHOW[0].text, 'maestra'); }, 3600);
+      setTimeout(() => { if (!alive) return; state = initState(p); undoStack.length = 0; practice = true; board?.render?.(); lampsOf(); app.say(AFTER_SHOW[0].text, 'maestra'); }, 3600);
     }
   }
 

@@ -33,6 +33,13 @@ export function seatingIssues(p, placed) {
         if (INSTRUMENTS[l].loud && Math.abs(at(g)[1] - at(l)[1]) <= 1 && at(g)[0] > at(l)[0]) bad.push(`shadow ${l} over ${g}`);
       }
     }
+    if (r.t === 'loudBehind') {
+      for (const l of ids) if (INSTRUMENTS[l].loud) for (const q of ids) if (!INSTRUMENTS[q].loud && INSTRUMENTS[q].family !== 'Keyboard' && at(q)[0] > at(l)[0]) bad.push(`loudBehind ${l} in front of ${q}`);
+    }
+    if (r.t === 'familyOrder') {
+      const rank = { Strings: 0, Woodwinds: 1, Brass: 2, Percussion: 3 };
+      for (const a of ids) for (const b of ids) if (rank[INSTRUMENTS[a].family] < rank[INSTRUMENTS[b].family] && at(a)[0] > at(b)[0]) bad.push(`familyOrder ${a} behind ${b}`);
+    }
     if (r.t === 'together') {
       const fam = {};
       for (const id of ids) (fam[INSTRUMENTS[id].family] ||= []).push(id);

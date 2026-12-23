@@ -19,7 +19,7 @@ export function openGrownups(app, screen) {
     tNotes.classList.toggle('sel', tab === 'notes'); tThanks.classList.toggle('sel', tab === 'thanks');
     foot.innerHTML = '';
     if (tab === 'notes') {
-      body.innerHTML = `<h2>Maestro</h2><p>${g.teaches}</p><p><b>${g.question}</b></p><p>${g.away}</p><p class="hint">${g.voice} ${VOICE_CREDIT}</p><p class="hint">${g.recordings} ${HALL_VOICES}</p>`;
+      body.innerHTML = `<h2>Maestro</h2><p>${g.teaches}</p><p><b>${g.question}</b></p><p>${g.away}</p><p class="hint">${VOICE_CREDIT}</p><p class="hint">${g.recordings} ${HALL_VOICES}</p>`;
     } else {
       const r = RECORDINGS[credit];
       body.innerHTML = `<h2>Thanks</h2><p><b>${r.composer}</b></p><p>${r.title}</p><p>${r.performer}</p><p class="hint">${r.license}. ${r.note}</p><p class="hint">${r.sourceUrl}</p>`;

@@ -51,12 +51,12 @@ test('storage that throws still lets the game play', () => {
   assert.doesNotThrow(() => newGame(freshSave()));
 });
 
-test('every board state is cleaned against the puzzle, eight pieces at most, and new game keeps only settings', () => {
+test('every board state is cleaned against the puzzle, eight pieces at most, and new game keeps settings and her own tunes', () => {
   const s = sanitize({ v: 2, chapter: 2, beat: 3, puzzle: { id: 'P05', state: { placed: { harp: [1, 1], horn: [9, 9], violin: [1, 2], cello: [1, 2] } } }, pieces: Array.from({ length: 12 }, (_, i) => ({ n: i + 1, notes: [0, 1, 2, 3, 4, -1, -1, -1], inst: 'harp', tempo: 1, dyn: 2 })) });
   assert.deepEqual(s.puzzle.state.placed, { harp: [1, 1], violin: [1, 2] });
   assert.equal(s.pieces.length, 8);
   const fresh = newGame({ ...s, settings: { voice: false, sound: false } });
-  assert.deepEqual(fresh.settings, { voice: false, sound: false }); assert.equal(fresh.pieces.length, 0); assert.equal(fresh.chapter, 0);
+  assert.deepEqual(fresh.settings, { voice: false, sound: false }); assert.equal(fresh.pieces.length, 8); assert.deepEqual(fresh.desk, s.desk); assert.equal(fresh.chapter, 0); assert.deepEqual(fresh.solved, []);
 });
 
 test('seats are the arrivals told before the furthest point she has reached', () => {

@@ -77,7 +77,13 @@ export function deskScreen(app, { back = 'title' }) {
   } });
   const keep = plate({ label: UI.free.save, icon: 'keep', id: 'keep', onPress: () => {
     if (!d.notes.some((n) => n >= 0)) return;
-    if (app.s.pieces.length >= 8) { msg.textContent = UI.free.full; app.say(UI.free.full, 'narrator'); return; }
+    const same = (p) => p.inst === d.inst && p.pad === d.pad && p.tempo === d.tempo && p.dyn === d.dyn && p.notes.every((n, i) => n === d.notes[i]);
+    if (app.s.pieces.some(same)) { msg.textContent = UI.free.already; app.say(UI.free.already, 'narrator'); return; }
+    if (app.s.pieces.length >= 8) {
+      msg.innerHTML = ''; msg.append(UI.free.full + ' ');
+      msg.appendChild(plate({ label: UI.free.mypieces, icon: 'book', id: 'mypieces', onPress: async () => { app.synth.stop(); const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'desk', hallBack: back, page: 'pieces' }); } }));
+      app.say(UI.free.full, 'narrator'); return;
+    }
     const n = (app.s.pieces.reduce((m, p) => Math.max(m, p.n), 0)) + 1;
     app.set((s) => ({ ...s, pieces: [...s.pieces, { n, notes: [...d.notes], inst: d.inst, pad: d.pad, tempo: d.tempo, dyn: d.dyn, emblem: s.pieces.length % 6 }] }));
     msg.textContent = UI.free.saved; app.say(UI.free.saved, 'narrator'); app.synth.ui('chime');

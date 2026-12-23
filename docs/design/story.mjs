@@ -253,7 +253,7 @@ export const STORY = [
       } },
       { puzzle: 'P12' },
       { id: 'p12', cast: ['audrey', 'maestra'], steps: [
-        M('Vivaldi, Mozart, Beethoven, Chopin. Each one listened to those before.'),
+        M('Vivaldi, Mozart, Beethoven, Chopin. Each was born a little later than the one before.'),
         N('Four portraits glowed on the stair, oldest at the bottom.'),
       ] },
       { id: 'tonight', cast: ['audrey', 'maestra'], steps: [
@@ -346,13 +346,13 @@ export const PUZZLE_TEXT = {
   P03: { prompt: 'Sound begins in four ways. Sort each card by how it starts.', fact: 'A bow, a finger, a breath, a mallet: four ways to start a sound.' },
   P04: { prompt: 'Players from one family sit together. Seat each family in its row.', fact: 'An orchestra has families: strings, woodwinds, brass and percussion.' },
   P05: { prompt: 'A loud player casts a shadow on the chairs behind it. Keep everyone out of the shadows.', fact: 'Real orchestras put the loud brass and drums at the back.' },
-  P06: { prompt: 'Ten chairs, ten players. Keep families together, and keep everyone out of the shadows.', fact: 'The piano is a family of one: the keyboard.' },
+  P06: { prompt: 'Ten chairs, ten players. Keep families together, and keep everyone out of the shadows.', fact: 'The piano has strings, but hammers strike them. It sits apart, as the keyboard.' },
   P07: { prompt: 'The flute has the tune. Set every volume so it can be heard.', fact: 'Soft is piano, and loud is forte. They are Italian words.' },
   P08: { prompt: 'Five music boxes play one tune. Line them up, slowest to fastest.', fact: 'The speed of the beat is called the tempo.' },
   P09: { prompt: 'Every mood has a speed and a volume. Choose them to fit.', fact: 'Andante means walking. Presto means very quick.' },
   P10: { prompt: 'Strong beats open a bar. Put a bar line before each one.', fact: 'A bar line marks the start of each bar. The first beat is usually the strongest.' },
   P11: { prompt: 'A tune goes away and comes home. Order the cards so it ends at home.', fact: 'A tune that leaves and returns is in A, B, A form.' },
-  P12: { prompt: 'Four composers, four times. Use the clues to line them up, oldest first.', fact: 'Vivaldi, Mozart, Beethoven and Chopin lived in four different times.' },
+  P12: { prompt: 'Four composers, four times. Use the clues to line them up, oldest first.', fact: 'Vivaldi was born in 1678 and Chopin in 1810: over a hundred years apart.' },
   P13: { prompt: 'Five players play at once. Listen to one strip at a time, and name each.', fact: 'Musicians listen for one voice inside many. You just did too.' },
   P14: { prompt: 'Four tunes, four soloists. Each must be heard, and the chandelier must not rattle.', fact: 'Getting louder is a crescendo. Getting softer is a diminuendo.' },
   P15: { prompt: 'Wren has one ting. Choose the bar where it will be heard.', fact: 'A rest is silence that is written down. It counts as music.' },
@@ -380,7 +380,7 @@ export const HINT_LABELS = ['Look here', 'A little help', 'Show me'];
 // ---------------------------------------------------------------- the rest of the words
 export const UI = {
   title: { begin: 'Begin', continue: 'Continue', newGame: 'New game', hall: 'The Hall', freePlay: 'Free play', programme: 'Programme', grownUps: 'Grown-ups' },
-  newGameAsk: { line: 'Begin again? Your orchestra and programme will be put away.', keep: 'Keep playing', again: 'Begin again' },
+  newGameAsk: { line: 'Begin again? Your orchestra and programme will be put away. Your own tunes stay.', keep: 'Keep playing', again: 'Begin again' },
   continueSub: (chapter, title) => `Chapter ${chapter}, ${title}`,
   nav: { home: 'Home', back: 'Back', hear: 'Hear again', help: 'Help', undo: 'Undo', next: 'Next', again: 'Again' },
   voice: { on: 'Voice on', off: 'Voice off' }, sound: { on: 'Sound on', off: 'Sound off' },
@@ -403,13 +403,12 @@ export const UI = {
   concertFail: { line: 'The music would not start.', retry: 'Try again', skip: 'Skip the music', again: 'Play again', on: 'Continue' },
   free: {
     title: 'The Music Desk', hint: 'Tap the squares to write a tune. Every note fits.', play: 'Play', save: 'Keep it', saved: 'Kept in your programme.',
-    full: 'The programme has eight pieces. Remove one to make room.', remove: 'Remove', untitled: 'My piece {n}',
+    full: 'The programme has eight pieces. Open My pieces to remove one.', already: 'That tune is kept already.', mypieces: 'My pieces', remove: 'Remove', removed: 'Removed.', putBack: 'Put it back', untitled: 'My piece {n}',
   },
   grownUps: {
     teaches: 'Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune.',
     question: 'Ask: "Who was the quietest player in the hall, and how did you make room for them?"',
     away: 'Away from the screen: clap a steady beat to a song you know, then clap only the strong beats.',
-    voice: 'The spoken lines are made in the browser by a computer voice, Supertonic 3.',
     recordings: 'The four recordings are real performances, credited on the Thanks pages. The little instrument sounds are made in your browser.',
   },
   pause: PAUSE.lines.map((s) => s.text),
@@ -434,7 +433,7 @@ export const HALL = {
     Woodwinds: 'The woodwinds sit in the middle. They are blown, across a hole or through a reed.',
     Brass: 'The brass sit behind them. Players buzz their lips into a long metal tube.',
     Percussion: 'The percussion sit at the back. They are struck, and they ring.',
-    Keyboard: 'The piano is a family of one: the keyboard.',
+    Keyboard: 'The piano has strings, but hammers strike them. It sits apart, as the keyboard.',
   },
   sunburst: (n) => (n === 0 ? 'No rays are lit yet.' : n === 1 ? 'One ray is lit.' : `${n} rays are lit.`),
 };
@@ -496,6 +495,8 @@ export function ruleLabel(r, grid) {
     case 'behind': return `${NAME[r.a]} right behind ${NAME[r.b].toLowerCase()}`;
     case 'adjacent': return `${NAME[r.a]} next to ${NAME[r.b].toLowerCase()}`;
     case 'shadow': return 'Nobody in a shadow';
+    case 'loudBehind': return 'Loud sit behind the quiet';
+    case 'familyOrder': return 'Rows: strings, winds, brass';
     case 'together': return 'Families stay together';
     default: return '';
   }

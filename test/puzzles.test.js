@@ -30,7 +30,7 @@ test('fifteen puzzles in five chapters, each with a stored solution that its che
 });
 
 test('the solver counts are the numbers in the design, and another valid answer passes', () => {
-  for (const [id, n] of [['P04', 4], ['P05', 1272], ['P06', 212]]) {
+  for (const [id, n] of [['P04', 4], ['P05', 744], ['P06', 132]]) {
     const sols = solveSeating(byId(id).data);
     assert.equal(sols.length, n, id);
     const middle = sols[Math.floor(sols.length / 2)];
@@ -58,6 +58,13 @@ test('obvious wrong things fail with the right rule', () => {
   // the flute directly behind the trumpet puts it in a shadow
   sol.flute = [sol.trumpet[0] + 1, sol.trumpet[1]]; sol.clarinet = [sol.flute[0] + 1, sol.flute[1]];
   assert.ok(seatingIssues(p05.data, sol).some((m) => /shadow|unseated|shares|chair|behind/.test(m)));
+  // the lesson of the puzzle holds in every accepted answer: loud players behind the quiet, families in row order
+  const real = solveSeating(p05.data).every((a) => ['trumpet', 'horn', 'timpani'].every((l) => ['harp', 'clarinet', 'violin', 'flute', 'cello'].every((q) => a[l][0] >= a[q][0])));
+  assert.ok(real, 'P05: nobody quiet sits behind a loud player');
+  const front = structuredClone(p05.solution); [front.trumpet, front.violin] = [front.violin, front.trumpet];
+  assert.ok(seatingIssues(p05.data, front).length > 0, 'the trumpet in the front row is refused');
+  const p06 = byId('P06');
+  assert.ok(solveSeating(p06.data).every((a) => a.trumpet[0] >= a.clarinet[0] && a.horn[0] >= a.flute[0]), 'P06: brass never in front of the winds');
   assert.ok(cueIssues(FINALE, 12).length > 0, 'a flag in bar 12');
   assert.deepEqual(formIssues(byId('P11').data.rounds[0], ['B', 'A', 'A']), ['start is not home']);
   assert.deepEqual(cueIssues(FINALE, 8), []);

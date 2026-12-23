@@ -509,3 +509,7 @@
 
 .mx .desk .dials .dial { --ds: 76px; }
 .mx .desk .dials { gap: 10px; }
+.mx .undo-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 10px; font-weight: 700; font-size: 20px; }
+.mx .undo-row .pback { min-width: 96px; min-height: 64px; padding: 4px 12px; background: #6E1426; color: var(--gold-hi); border: 2px solid #C9A24B; font-weight: 700; font-size: 16px; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.mx .undo-row .pback .ico { width: 24px; height: 24px; }
+.mx .pieces { padding-bottom: 12px; }

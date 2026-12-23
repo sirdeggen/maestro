@@ -63,13 +63,13 @@ export const PUZZLES = [
       players: ['trumpet', 'harp', 'clarinet', 'timpani', 'violin', 'flute', 'horn', 'cello'],
       rules: [
         { t: 'fixed', id: 'harp', at: [1, 1] },
-        { t: 'shadow' },
+        { t: 'shadow' }, { t: 'loudBehind' },
         { t: 'nextTo', a: 'violin', b: 'cello' },
         { t: 'behind', a: 'clarinet', b: 'flute' },
       ],
     },
     solution: null, searched: true,
-    expectSolutions: 1272,
+    expectSolutions: 744,
   },
   {
     id: 'P06', chapter: 2, board: 'seating', diff: 7, arrives: 'horn',
@@ -78,7 +78,7 @@ export const PUZZLES = [
       chairs: grid(4, 4),
       players: ['triangle', 'horn', 'piano', 'cello', 'harp', 'timpani', 'flute', 'violin', 'trumpet', 'clarinet'],
       rules: [
-        { t: 'together' }, { t: 'shadow' },
+        { t: 'together' }, { t: 'shadow' }, { t: 'familyOrder' },
         { t: 'fixed', id: 'harp', at: [1, 1] }, { t: 'fixed', id: 'piano', at: [1, 4] },
         { t: 'row', id: 'triangle', row: 4 }, { t: 'row', id: 'timpani', row: 4 },
         { t: 'leftOf', a: 'violin', b: 'cello' },
@@ -87,7 +87,7 @@ export const PUZZLES = [
       ],
     },
     solution: null, searched: true,
-    expectSolutions: 212,
+    expectSolutions: 132,
   },
   // ---------------------------------------------------------------- chapter 3: The Fifth (soft, loud, slow, fast)
   {

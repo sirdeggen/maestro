@@ -126,6 +126,8 @@ export const memorySave = () => memory;
 export function newGame(state) {
   const s = freshSave();
   s.settings = { ...state.settings };
+  // her own tunes belong to free play, not to the story: they are never put away
+  s.pieces = state.pieces; s.desk = state.desk;
   return s;
 }
 
