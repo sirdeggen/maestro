@@ -13,7 +13,7 @@ function fakeCtx() {
     createGain: () => make('gain', { gain: param() }),
     createOscillator: () => make('osc', { frequency: param(), detune: param(), type: 'sine', setPeriodicWave() {} }),
     createBiquadFilter: () => make('filter', { frequency: param(), Q: param(), gain: param(), type: 'lowpass' }),
-    createDynamicsCompressor: () => make('comp', { threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }),
+    createWaveShaper: () => make('shaper', { curve: null }),
     createBufferSource: () => make('buffer', {}),
     createBuffer: (c, n) => ({ getChannelData: () => new Float32Array(n) }),
     createPeriodicWave: () => ({}),

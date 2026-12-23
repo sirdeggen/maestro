@@ -6,6 +6,7 @@ import { plate } from '../art/ui.js';
 import { miniSun } from '../art/hud.js';
 import { PLAYER, PLAYER_NAME } from '../art/players.js';
 import { hallBase } from './hallbase.js';
+import { DESK_ROWS } from '../music/schedule.js';
 
 export function hallScreen(app, { back = 'title' }) {
   const screen = document.createElement('div'); screen.className = 'screen hall';
@@ -59,6 +60,7 @@ export function hallScreen(app, { back = 'title' }) {
     if (c.bow === 'bow' && !m.bow) addMend('bow', 'Thank the players', 'point', () => mend('spring', 'bow', (s) => ({ ...s, mended: { ...s.mended, bow: true } })));
     if (c['bow-finale'] === 'bow' && !m['bow-finale']) addMend('bow-finale', 'Thank the players', 'point', () => mend('finale', 'bow-finale', (s) => ({ ...s, mended: { ...s.mended, 'bow-finale': true } })));
     if (c.trumpet === 'tell' && !m.trumpet) addMend('trumpet', 'Ask again', 'ask', () => mend('fifth', 'trumpet', (s) => ({ ...s, mended: { ...s.mended, trumpet: true } })));
+    if (app.s.pieces.length) addMend('mypiece', 'Play my piece', 'note', () => { const pc = app.s.pieces[app.s.pieces.length - 1]; app.unlock(); const len = app.synth.deskPiece(pc, { rows: DESK_ROWS }); if (seats.includes(pc.inst)) { box.world.drawSeats(seats, null, { [pc.inst]: 'play' }); setTimeout(() => box.world.drawSeats(seats), len * 1000); } });
     if (c.lamp) addMend('lamp', 'Move the lamp', 'lamp-wren', () => mend('night-music', 'lamp', (s) => ({ ...s, choices: { ...s.choices, lamp: s.choices.lamp === 'wren' ? 'clarinet' : 'wren' } })));
   }
   function tapPlayer(id, sc, h) {

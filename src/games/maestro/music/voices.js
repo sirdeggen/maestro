@@ -93,25 +93,25 @@ function partial(ctx, out, t, f, amp, decay, stop, type = 'sine') {
 export const VOICES = {
   violin(ctx, out, t, { f, dur, level }) {
     const stop = t + dur + 0.4;
-    const a = osc(ctx, 'sawtooth', f, t, stop, -5); const b = osc(ctx, 'sawtooth', f, t, stop, 5);
-    const g = gain(ctx, 0); const end = sustain(g, t, dur, 0.22, 0.08, 0.18);
-    const [head] = chain(gain(ctx, 1), filt(ctx, 'peaking', 650, 2, 6), filt(ctx, 'peaking', 1800, 2, 4), filt(ctx, 'lowpass', 1800 + 500 * level, 0.7), g, out);
-    a.connect(head); b.connect(head);
-    vibrato(ctx, [a, b], t, 5.5, 7, 0.16, 0.3, stop);
+    const a = osc(ctx, 'sawtooth', f, t, stop, -9); const b = osc(ctx, 'sawtooth', f, t, stop, 9);
+    const g = gain(ctx, 0); const end = sustain(g, t, dur, 0.22, 0.1, 0.18);
+    const [head] = chain(gain(ctx, 1), filt(ctx, 'peaking', 650, 0.8, 5), filt(ctx, 'peaking', 1800, 0.8, 3), filt(ctx, 'lowpass', 1800 + 500 * level, 0.7), g, out);
+    const bg = gain(ctx, 0.2); a.connect(head); b.connect(bg); bg.connect(head); // the second string is quieter, so the pair thickens the sound without beating
+    vibrato(ctx, [a, b], t, 5.5, 4, 0.16, 0.3, stop);
     burst(ctx, out, t, 0.06, 'bandpass', 4000, 1.5, 0.02);
     return end;
   },
   cello(ctx, out, t, { f, dur, level }) {
     const stop = t + dur + 0.5;
-    const a = osc(ctx, 'sawtooth', f, t, stop, -6); const b = osc(ctx, 'sawtooth', f, t, stop, 6);
-    const g = gain(ctx, 0); const end = sustain(g, t, dur, 0.24, 0.11, 0.22);
-    const [head] = chain(gain(ctx, 1), filt(ctx, 'lowpass', 900 + 350 * level, 0.8), filt(ctx, 'peaking', 220, 1.2, 5), g, out);
-    a.connect(head); b.connect(head);
-    vibrato(ctx, [a, b], t, 4.8, 8, 0.22, 0.3, stop);
+    const a = osc(ctx, 'sawtooth', f, t, stop, -24); const b = osc(ctx, 'sawtooth', f, t, stop, 24);
+    const g = gain(ctx, 0); const end = sustain(g, t, dur, 0.24, 0.15, 0.22);
+    const [head] = chain(gain(ctx, 1), filt(ctx, 'lowpass', 520 + 130 * level, 0.8), filt(ctx, 'peaking', 220, 0.6, 4), g, out);
+    const bg = gain(ctx, 0.2); a.connect(head); b.connect(bg); bg.connect(head);
+    vibrato(ctx, [a, b], t, 4.8, 4, 0.22, 0.3, stop);
     return end;
   },
   harp(ctx, out, t, { f, dur, midi }) {
-    const R = [1, 2, 3, 4, 5.02]; const A = [1, 0.5, 0.3, 0.18, 0.1]; const D = [1.8, 1.1, 0.7, 0.45, 0.3];
+    const R = [1, 2, 3, 4, 5.02]; const A = [1, 0.8, 0.6, 0.42, 0.28]; const D = [1.8, 1.3, 0.9, 0.6, 0.4];
     const k = Math.max(0.35, 1 - (midi - 60) / 80);
     const mix = gain(ctx, 0.3);
     const stop = t + 2.2;
@@ -126,11 +126,11 @@ export const VOICES = {
     const o1 = osc(ctx, 'sine', f, t, stop); const o2 = osc(ctx, 'sine', f * 2, t, stop); const o3 = osc(ctx, 'sine', f * 3, t, stop);
     const m2 = gain(ctx, 0.12); const m3 = gain(ctx, 0.05);
     const g = gain(ctx, 0); const end = sustain(g, t, dur, 0.42, 0.09, 0.14);
-    const lp = filt(ctx, 'lowpass', 3200);
+    const lp = filt(ctx, 'lowpass', 2600);
     o1.connect(lp); o2.connect(m2); m2.connect(lp); o3.connect(m3); m3.connect(lp);
     chain(lp, g, out);
     vibrato(ctx, [o1, o2, o3], t, 5, 6, 0.25, 0.3, stop);
-    breath(ctx, out, t, dur, 2200, 0.8, 0.05, 0.09);
+    breath(ctx, out, t, dur, 2200, 0.8, 0.012, 0.09);
     return end;
   },
   clarinet(ctx, out, t, { f, dur, level }) {
@@ -172,10 +172,11 @@ export const VOICES = {
     const stop = t + 3.2;
     const o = osc(ctx, 'sine', f * 1.35, t, stop);
     o.frequency.setValueAtTime(f * 1.35, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.09);
-    const g = gain(ctx, 0.9); g.gain.setValueAtTime(0.9, t); g.gain.setTargetAtTime(0.0001, t + 0.02, 1.1);
+    const g = gain(ctx, 0.9); g.gain.setValueAtTime(0.9, t); g.gain.setTargetAtTime(0.0001, t + 0.02, 0.8);
     o.connect(g); g.connect(out);
-    partial(ctx, out, t, f * 1.5, 0.25, 0.5 * 4 / 4, t + 1.5);
-    burst(ctx, out, t, 0.02, 'bandpass', 180, 1.2, 0.5);
+    partial(ctx, out, t, f * 1.5, 0.7, 1.6, t + 1.6);
+    partial(ctx, out, t, f * 2.2, 0.4, 1.0, t + 1.2);
+    burst(ctx, out, t, 0.03, 'bandpass', 220, 1.2, 0.7);
     return t + 2.4;
   },
   piano(ctx, out, t, { f, dur, midi }) {
@@ -186,14 +187,14 @@ export const VOICES = {
     const hold = Math.max(0.3, Math.min(dur, 3));
     mix.gain.setValueAtTime(0.5, t + hold); mix.gain.linearRampToValueAtTime(0.0001, t + hold + 0.25);
     mix.connect(out);
-    for (let n = 1; n <= 8; n++) partial(ctx, mix, t, n * f * Math.sqrt(1 + B * n * n), A[n - 1], base / (1 + 0.45 * n) * 3, t + hold + 0.3);
+    for (let n = 1; n <= 8; n++) partial(ctx, mix, t, n * f * Math.sqrt(1 + B * n * n), A[n - 1], base / (1 + 0.45 * n) * 7, t + hold + 0.3);
     burst(ctx, out, t, 0.004, 'bandpass', 3000, 1, 0.06);
     return t + hold + 0.3;
   },
   triangle(ctx, out, t) {
     const R = [1, 2.76, 5.4, 8.93, 13.34]; const A = [1, 0.7, 0.5, 0.35, 0.2]; const D = [3.6, 2.6, 1.8, 1.2, 0.8];
     const mix = gain(ctx, 0.22); mix.connect(out);
-    R.forEach((r, i) => partial(ctx, mix, t, 1250 * r, A[i], D[i], t + 3.8));
+    R.forEach((r, i) => partial(ctx, mix, t, 1250 * r, A[i], D[i] * 2.2, t + 3.8));
     burst(ctx, out, t, 0.005, 'highpass', 6000, 0.7, 0.1);
     return t + 3.7;
   },
@@ -204,6 +205,8 @@ export const VOICES = {
     return t + 1.2;
   },
 };
+/** Each voice is normalised so that all eleven peak within 4 dB of each other at level 4 (scripts/voice-check.mjs prints the table). */
+export const TRIM = { violin: 1.053, cello: 1.41, harp: 0.733, flute: 1.22, clarinet: 0.89, horn: 1.67, trumpet: 1.26, timpani: 0.281, piano: 0.51, triangle: 0.89, celesta: 0.95 };
 export const VOICE_IDS = [...Object.keys(INSTRUMENTS), 'celesta'];
 
 // the mixer ---------------------------------------------------------------------------------
@@ -215,8 +218,13 @@ export function mixerFor(ctx, dest) {
   if (have && have.dest === dest) return have;
   const bus = ctx.createGain(); bus.gain.value = 0.9;
   const hand = ctx.createGain(); hand.gain.value = 1; // the conductor's hand: the whole orchestra's level
-  const comp = ctx.createDynamicsCompressor();
-  comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25;
+  // A soft limiter, not a compressor: the first design's DynamicsCompressor (-18 dB, ratio 3) softened every onset by
+  // about 80 ms, hiding the very attack the ear puzzles depend on. tanh is transparent at the levels we use and only
+  // rounds the rare peak when the whole orchestra is at ff.
+  const comp = ctx.createWaveShaper();
+  const curve = new Float32Array(2048);
+  for (let i = 0; i < curve.length; i++) { const x = (i / (curve.length - 1)) * 2 - 1; curve[i] = Math.tanh(1.5 * x) / Math.tanh(1.5); }
+  comp.curve = curve;
   bus.connect(hand); hand.connect(comp); comp.connect(dest);
   const live = new Set();
   const m = {
@@ -227,12 +235,12 @@ export function mixerFor(ctx, dest) {
      * One note. `at` is a context time. Returns the time it ends.
      * opts: { midi, dur (seconds), level 1..6, vel }
      */
-    note(id, { midi = INSTRUMENTS[id]?.home ?? 72, dur = 1, level = 4, at = ctx.currentTime, vel = 1 } = {}) {
+    note(id, { midi = INSTRUMENTS[id]?.home ?? 72, dur = 1, level = 4, at = ctx.currentTime, vel = 1, carry } = {}) {
       const make = VOICES[id];
       if (!make) return at;
       const inst = INSTRUMENTS[id];
       const out = ctx.createGain();
-      out.gain.value = levelGain(level, inst?.carry ?? 0) * vel;
+      out.gain.value = levelGain(level, carry ?? inst?.carry ?? 0) * vel * (TRIM[id] ?? 1);
       out.connect(bus);
       const rec = { out, end: at };
       try {

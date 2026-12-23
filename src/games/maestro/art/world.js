@@ -7,6 +7,7 @@ import { audreyFront, maestra, wren } from './characters.js';
 import { audreyBack, chair, seated, standing, stand, PLAYER } from './players.js';
 import { CAST } from '../../../cast.js';
 import { uid } from './svg.js';
+import { instrumentArt } from './instruments.js';
 import { attachAtmosphere } from './atmosphere.js';
 
 export const SIZES = { l: [1024, 768], p: [768, 1024] };
@@ -106,6 +107,13 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
     const shadow = document.createElement('div');
     shadow.style.cssText = `position:absolute;left:${sx + (opts.dx || 0) - h * 0.2}px;top:${base + (opts.dy || 0) - h * 0.025}px;width:${h * 0.4}px;height:${h * 0.05}px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);`;
     const wrap = document.createElement('div'); wrap.className = 'fig-wrap'; wrap.append(shadow, refl, fe);
+    if (who === 'wren' && poseName === 'hiding') {
+      // she stands half behind the big drum
+      const drum = document.createElement('div'); const dw = h * 0.95;
+      drum.style.cssText = `position:absolute;left:${sx - dw / 2 - h * 0.12}px;top:${base - dw * 0.78}px;width:${dw}px;height:${dw}px;pointer-events:none;`;
+      drum.innerHTML = `<svg viewBox="-6 -8 112 116" width="${dw}" height="${dw}" overflow="visible" aria-hidden="true">${instrumentArt('timpani')}</svg>`;
+      wrap.append(drum);
+    }
     return wrap;
   };
   state.setCast = (list) => {
