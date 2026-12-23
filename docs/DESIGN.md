@@ -780,7 +780,7 @@ The Hall is the stage seen from the podium, available from the title (**The Hall
 - **Tap the programme stand** (a lectern with a booklet): opens the Programme.
 - **Tap the lamp** on Wren's stand (only after the lamp choice): the "Move the lamp" mend (section 2).
 - **Tap "Thank the players"** (a plate that appears only after she chose to bow): the mend for chapters 1 and 5. After a mend, the plate disappears.
-- Facts in plain words, said once: see `PLAYERS` in `src/games/maestro/story/hall.js`.
+- The exact words are `HALL` in `docs/design/story.mjs` (checked by the verifier).
 
 The Hall has a **Play my piece** plate if she has kept pieces: choose one in the programme and the chair she gave it plays it.
 
@@ -813,4 +813,304 @@ Available from the first title screen, with all ten voices. The Music Desk is a 
 - **Keep it** stores the piece (an emblem is picked automatically from six Deco emblems in order: sun, fan, lyre, star-less diamond, chevron, shell) and puts it in the Programme. Up to eight pieces; when full, "The programme has eight pieces. Remove one to make room." with a small "Remove" on each card. No typing, no names.
 - Undo and "Clear" (a brass broom) are on the desk.
 - The Desk never saves a half-written tune as a piece, but it does keep the unfinished grid (`saved.desk`) so a reload shows it again.
+
+## 6. Art spec
+
+**Style (assigned):** Art Deco concert hall. Black, champagne gold, burgundy velvet, emerald; sunburst geometry; spotlights with visible beams; elegant elongated figures (the adults; Audrey and Wren are natural children). It must look like a framed poster of a 1930s opera house, and nothing like the beige toy shelf. All art is code: SVG for shapes and figures, canvas 2D for baked textures and dust. No images, no emoji, no external requests.
+
+### 6.1 Palette
+
+| Role | Name | Hex |
+|---|---|---|
+| Theatre black | `--black` | `#0B0A0C` |
+| Lacquer (panels, plates) | `--ink` | `#1A1418` |
+| Smoke (marble, unlit brass) | `--smoke` | `#2A2327` |
+| Burgundy velvet | `--burgundy` / `--burgundy-deep` / `--burgundy-hi` | `#6E1426` / `#3C0A14` / `#A63248` |
+| Emerald | `--emerald` / `--emerald-deep` / `--emerald-hi` | `#0F6B54` / `#07382C` / `#2FA27C` |
+| Gold | `--gold` / `--champagne` / `--gold-hi` / `--gold-deep` / `--bronze` | `#C9A24B` / `#E3C27A` / `#FFF0C0` / `#8A6A24` / `#5E4514` |
+| Ivory (text, paper) | `--ivory` / `--ivory-dim` | `#F4E9D2` / `#CDBF9F` |
+| Spot | `--spot` | `#FFF3D6` |
+| Skin (from `cast.js`) / shade / blush | `SKIN` / `--skin-shade` / `--blush` | `#F2D0B1` / `#D9A88A` / `#E9A58F` |
+| Steel (triangle, flute) | `--steel` | `#BFC6CF` |
+| Copper (Wren's hair, timpani bowls) | `--copper` | `#B5532E` |
+
+Chapter skies: Spring dusk `#1B2144` to `#3A3F6B`, petals `#F0B8C2`; Night Music `#0B0F24`, stars `#FFE9A8`; The Fifth `#2B3247` to `#46506A`, lightning `#EAF1FF`; Nocturne `#8FA6C4` to `#3B4B66`, snow `#E7EEF5`, moon `#BFD4E6`; Finale: gold flood `#FFD98A` over `#3C0A14`. Text on black or burgundy is ivory or champagne (contrast over 8:1). Text on ivory cards is `--ink`.
+
+### 6.2 Fonts (exact packages)
+
+Two families only. Installed from `npm pack` in a temp folder, files copied to `public/fonts/`, Latin subset only.
+
+| Use | Package | File copied from the package | Saved as |
+|---|---|---|---|
+| Display: title, chapter names, programme headings, large labels (at least 36 px) | `@fontsource/poiret-one@5.3.1` (OFL) | `files/poiret-one-latin-400-normal.woff2` (7.8 kB) | `public/fonts/poiret-one-400.woff2` |
+| Body: story, instructions, labels, plaques | `@fontsource/andika@5.3.1` (OFL) | `files/andika-latin-400-normal.woff2` (19.2 kB), `files/andika-latin-700-normal.woff2` (19.5 kB) | `public/fonts/andika-400.woff2`, `andika-700.woff2` |
+
+Licences: copy each package's `LICENSE` to `public/fonts/OFL-poiret-one.txt` and `OFL-andika.txt`; delete `fredoka-700.woff2`, `OFL.txt` and every `Fredoka` reference. In `public/sw.js` replace `'/fonts/fredoka-700.woff2'` in `REQUIRED` with the three new paths, and confirm each is in `dist/` (the gate fails the service worker if one is missing).
+
+Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. Longest line of the game ("The strings sit at the front. Some are bowed, and some are plucked." is a fact line; the longest spoken instruction is P06's prompt, 88 characters) must be tested in every text holder at every viewport: the caption plate grows to three lines before it ever clips; never an ellipsis.
+
+### 6.3 Layout system
+
+A scene is **full-bleed**: the backdrop SVG uses `preserveAspectRatio="xMidYMid slice"` on a 1024 by 768 (landscape) or 768 by 1024 (portrait) viewBox, with every story-bearing element inside a central "safe" box so cropping at 1366 by 1024, 744 by 1133 or 390 by 844 loses only decoration. One unit `--u = min(100vw / 1024, 100vh / 768)` in landscape and `min(100vw / 768, 100vh / 1024)` in portrait; every size below is "in u at 1024 by 768 or 768 by 1024", with a floor (controls never under 64 px, main actions never under 84, text never under its stated px). Safe-area insets (`env(safe-area-inset-*)`) pad the UI layer only, never the art. Orientation is read from `matchMedia('(orientation: portrait)')`; each scene has two compositions (below), selected, not scaled.
+
+### 6.4 Rendering techniques (recipes)
+
+All heavy effects are **baked once** per scene into canvas layers (device pixel ratio capped at 1.5) and then only moved or faded. No SVG filter, blur or `backdrop-filter` is ever applied to anything that moves. Animated properties are `transform` and `opacity` only. At most 12 elements carry `will-change`.
+
+1. **Layer stack** (back to front, identical for every scene): sky or far wall (SVG) → far architecture → mid architecture (columns, balcony) → floor (baked canvas) → figures and furniture (SVG) → foreground frame (proscenium, tab curtains) → light (beams, pools, glows: screen blend) → atmosphere (dust canvas, haze bands) → grain and vignette (overlay) → UI.
+2. **Gold leaf.** Fill `linearGradient` at 135 degrees with stops `0 #7A5A1C, .18 #C9A24B, .38 #FFF0C0, .52 #E3C27A, .72 #A8812F, .88 #E3C27A, 1 #6A4D16`. Edges: draw each gold shape three times: dark `#5E4514` offset (+0.8, +0.8), light `#FFF0C0` offset (-0.8, -0.8) at 80 percent, then the fill (a bevel). Foil: a baked 256 by 256 tile of 40 Voronoi cells each shifted plus or minus 6 percent in lightness, laid on gold with `background-blend-mode: overlay` at 35 percent. Shine: one skewed band (`linear-gradient(105deg, transparent 40%, rgba(255,240,192,.55) 50%, transparent 60%)`) slides across the newest or hovered plaque in 2.4 s, once every 11 s, on one element at a time.
+3. **Velvet.** Burgundy gradient from `--burgundy-deep` at the edges to `--burgundy` mid; a 256 tile of value noise at three scales at 12 percent alpha for the pile; a vertical **sheen** band (`--burgundy-hi`, 35 percent, screen blend) on each fold crest. Curtains are 9 to 12 vertical folds drawn as sine-edged paths, alternately plus and minus 12 percent lightness, a 1 px darker crease between folds, a scalloped hem, and gold braid and tassels at the swag.
+4. **Black lacquer** (plates, piano, doors): `--ink` with a diagonal gloss gradient (`rgba(255,255,255,.10)` to 0 at 40 percent), a 1 px inner gold line inset 6 px, and a second keyline 3 px outside it.
+5. **Floors.** Stage: **chevron parquet** (dark walnut `#2A1A12` and `#3D2619`, champagne inlay lines every 4th row), baked to a 1024 by 512 canvas; reflections: each standing figure is drawn again, flipped, at 18 percent with a gradient mask. Foyer: **black marble** (`--ink` base, 14 random-walk veins per tile 1 to 3 px wide in `--gold` at 25 percent, and a thin ivory vein at 6 percent), baked once.
+6. **Sunburst.** `rays(cx, cy, r0, r1, n = 15, arc = 180deg)` builds one polygon per ray with a 1.2 degree gap, alternating gold-gradient and `--ink`. Fifteen rays are the progress marker: lit rays have the gold fill and a pre-baked glow copy (blur 6 px, 50 percent); unlit rays are `--smoke` with a `--gold-deep` keyline. A lit ray shimmers: its opacity moves 0.85 to 1 on a 6 s sine, phases staggered by 0.4 s. On a recording's beats (concerts only) rays pulse 1.0 to 1.08 scale from the centre for 160 ms.
+7. **Spotlights.** A beam is two stacked polygons from the lamp to the floor (wide: champagne, 12 percent; narrow: `--spot`, 22 percent; both with a vertical gradient from full at the lamp to 5 percent at the floor), screen-blended, with a floor pool (radial gradient `--spot` 50 percent to 0, screen). **Dust**: a canvas of at most 40 motes (radius 0.6 to 1.6 px, alpha 0.15 to 0.5) drifting at about (+3, -2.5) px/s with a sine wobble, clipped to the beam polygons. Paused when the page is hidden. In reduced motion: static dots, no drift.
+8. **Deco motif library** (`art/motifs.js`, each returns an SVG string given the palette): `sunburst`, `fan` (nine concentric scallops), `chevron(n)`, `ziggurat(w, steps)` (stepped crown), `zigzag`, `fluting(w, h, n)` (column), `lozenge`, `shell`, `lyre`, `sheaf` (a bundle of leaves), `stepFrame(w, h, steps)`, `cornerFan(size)`. Every frame, button and wall panel is built from these; no rounded cream rectangles anywhere.
+9. **Grain and vignette.** A 128 tile of monochrome noise (alpha 0.07, overlay) shifted 1.7 px every 160 ms in three steps (a living print); off in reduced motion. Vignette: radial gradient from transparent at 55 percent to `--black` at 55 percent opacity in the corners.
+10. **Haze.** Two or three horizontal gradient bands (screen, alpha 0.08) drifting plus and minus 14 px over 40 s; floor fog is a baked gradient. Off in reduced motion.
+11. **Light direction.** The key light is the sunburst lamp, top-left (about -35 degrees). Every figure and object gets: a rim light (a 1.5 px `--gold-hi` stroke at 70 percent on top-left edges), a shadow on bottom-right edges (`--black` at 35 percent), and a cast shadow on the floor (an ellipse skewed 12 degrees to the right, `--black` at 40 percent, 8 px blur baked).
+12. **Chapter light** (a `--tint` multiply/soft-light overlay per scene, plus the beams): Spring `#CFE0FF` dim cool with warm spill at the doors; Night Music `#FFC76B` lamp-warm; The Fifth `#9DB4FF` cold with a soft flash (below); Nocturne `#BFD4E6` moon with one warm piano lamp; Finale `#FFD98A` flood.
+13. **Texture budget.** The scene that is on screen and the next one are baked; others are dropped. At most six canvases at 1024 by 768 times 1.5. Art modules weigh 120 kB raw at most; the whole game stays under 900 kB of JS.
+
+### 6.5 Characters
+
+Drawn by one **figure kit** (`art/figure.js`): a figure is an SVG group of named parts (head, hair-back, torso, arms with hands, legs, shoes, props) with joints at fixed points so poses are transforms of the parts, not redrawn art. Shading is three flat tones plus rim light (recipe 11). Blink every 4 to 7 s (random), breathing as a 1.5 percent vertical scale of the torso on a 4 s sine, ponytail, braid and hair ends on a spring (1.2 s period, damped). Faces (children and all adults): round dark eyes with one white highlight, small brows, a dot of a nose, a curved smile, round blush cheeks; **no eyelash wings, no lipstick, no make-up look**, a short neck. All clothes fully cover: sleeves, long trousers, or knee-length skirts over leggings, proper shoes.
+
+**Proportions.** Audrey and Wren are natural children: **4.3 heads tall**, big round heads. Adults are elongated in the Deco manner: **6.2 heads** (Maestra **7**). Audrey stands at least a quarter of the screen's height wherever the board allows (title: 34 percent; story scenes: 36 percent; boards: 20 to 24 percent in the stage window, never under 140 px tall).
+
+| Figure | Look | Poses (states) |
+|---|---|---|
+| **Audrey** | golden-blonde hair `#E2BD5F` in a high ponytail with a burgundy ribbon bow; burgundy velvet jacket with four brass buttons and an ivory collar; charcoal trousers; black patent shoes; baton ivory with a gold tip | `idle` (baton down, weight on one foot), `glad` (wide smile, baton lifted), `thinking` (baton tip to the chin, head tilted 8 degrees, eyes up-left), `listening` (hand cupped at the ear, eyes closed, head tilted 10 degrees), `conducting` (baton raised, open palm; two keyframes, 600 ms apart), `bow` (torso forward 40 degrees, ponytail swings forward), `point` (arm out, baton pointing) |
+| **Maestra Vale** | silver sleek bob `#C9C6CF` with a champagne comb, round gold spectacles on a chain, black velvet coat to the knee with champagne lapels and five gold buttons, trousers, polished shoes; tall and calm | `idle` (hands clasped), `speaking` (one hand open), `glad`, `laughing` (eyes crescent), `thinking` (hand on chin), `listening` (head tilted, eyes closed), `piano` (seated at the grand, hands on keys) |
+| **Wren** | copper hair `#B5532E` in one long braid with an emerald ribbon, small round tortoise spectacles, emerald velvet pinafore over a cream polo-neck, dark leggings, black shoes; a steel triangle on a cord and a short beater | `hiding` (half behind the timpani or her stand: eyes, braid and the triangle show), `idle` (looks down, triangle at her chest), `glad` (looks up, small smile, triangle lifted), `thinking` (beater taps her chin), `ting` (arm out, beater on the triangle, three ring arcs fade out) |
+| **Orchestra players** (Mia, Luke, Bella, Olivia, Hugh, Tristan, Mommy, Daddy) | concert dress: black velvet jackets with gold piping, dark trousers or long skirts over leggings, polished shoes; Daddy a bow tie in burgundy; **hair colour and style from `CAST[id].hair` and `.style`**; seated at 150 px tall in the Hall (landscape) | `rest` (instrument in the lap or on the stand), `play` (two alternating keyframes while its voice sounds), `listen` (head up, eyes on the podium), `glad` (stands, instrument raised) |
+| **Audience** | 40 silhouettes in `--ink` with a gold rim light on the top-left edge and a patch of hair colour from `CAST` on the front rows | `still` with a 4 s sway of 1 px; in the finale they stand (a 600 ms rise, staggered 40 ms apart from the centre) |
+| **Tick** | brass metronome, trapezoid body with the gold-leaf recipe, ivory face plate with two round eyes and a small smile, a steel rod with a brass weight | `still`, `tick` (one swing, plus or minus 22 degrees, 1.5 s), `wiggle` (three swings and a lamp pulse), `glad` (eyes become arcs, the weight hops) |
+
+**Instruments** (`art/instruments.js`), each at most twenty paths, drawn in gold and ebony: the violin and cello in amber-red varnish (`#8A4A1E` to `#C98A3A`) with ebony fingerboards, ivory strings and a bow; the harp a gold column and curved neck with fourteen visible strings; the flute a steel bar with brass keys; the clarinet ebony with silver keys and a flared bell; the horn a gold coil with a wide bell; the trumpet gold with three valves; the timpani copper bowls (`--copper`) with ivory heads and two mallets; the piano a black-lacquer Deco grand with gold inlay and a curved lid; the triangle a steel bar bent in three. Each has a 96 px **card icon** (front view, flat) and a 150 px **stage drawing** (three-quarter).
+
+### 6.6 Buttons, plates and frames
+
+- **Plate button** (the one button shape): a chamfered rectangle (corners cut 14 px), `--burgundy` velvet fill, **double gold keyline** (2 px outer, then 4 px gap, then 1 px inner), a small corner fan in each top corner (a `cornerFan(14)`), label in Andika 700 at 18 to 22 px in `--champagne`, icon at the left (28 px). Pressed: sinks 2 px, keyline brightens to `--gold-hi`, 120 ms. Disabled does not exist (a thing she cannot press is not drawn).
+- **Primary plate** (Begin, Continue, Play, Next): 84 px high, at least 260 px wide, `--emerald` fill with the same keylines and a sunburst in the left cap.
+- **Home**: a round brass ring 72 px, black inner disc, a champagne house outline, always in the top-left corner (14 px plus safe inset).
+- **Lamps**: a brass bezel (4 px) round a glass dome; on: radial gradient `#FFF0C0` to `#C9A24B` with a 6 px bloom (pre-baked); off: `#2A1A12` with one highlight.
+- **Caption plate**: black enamel (`--ink`) with a stepped (ziggurat) top edge, gold keyline, a 96 px portrait medallion (gold ring) on the left for speech (none for narration), the name in Poiret One 28 px `--champagne`, the text in Andika 26 px `--ivory`. Height grows with the text up to three lines.
+- **Cards** (instrument cards, phrase cards, clue cards): ivory plates with a chamfered corner, 1 px engraved hatching in `--ivory-dim`, a double gold border, a soft drop shadow (`--black` 45 percent, offset 0 6 px, 14 px blur, baked as a PNG-free box-shadow).
+- **Frames**: every picture window (stage window, board table, programme page) uses `stepFrame` (three nested chamfered borders, gold) with `cornerFan` ornaments; the board table is lacquer black with a gold inlay.
+
+### 6.7 Motion list (all slow and physical; all stop in reduced motion unless marked "kept")
+
+| Motion | Spec |
+|---|---|
+| Curtain sway | the tab curtains lean 0.4 degrees on a 9 s sine |
+| Spotlight dust | 40 motes drift (above) |
+| Sunburst shimmer | lit rays 0.85 to 1 opacity, 6 s, staggered |
+| Breathing | 1.5 percent torso scale, 4 s |
+| Blink | 140 ms every 4 to 7 s (kept, it is tiny) |
+| Hair spring | ponytail, braid: damped spring, 1.2 s period |
+| Baton wobble | tip trembles plus or minus 1.5 degrees at rest, 3 s |
+| Card pick-up | scale 1.08, shadow 6 to 18 px, 120 ms (kept) |
+| Snap settle | 160 ms ease-out, 3 percent overshoot (kept) |
+| Return home | 280 ms ease-in-out (kept) |
+| Lamp pulse | when a sound plays: glow 1.0 to 1.25 to 1.0 over the sound (kept, linked to audio) |
+| Pendulum (shelf, Tick) | sine, period = the box's own tempo (kept, since it is the control of error) |
+| Chandelier sway | plus or minus 4 degrees, 1.4 s, only when over budget |
+| Ray flight | a ray's spark flies to the sunburst, 900 ms ease-in-out, then locks |
+| Page turn | programme page, 3D rotate 600 ms |
+| Curtain | scene wipe, 1.2 s (below) |
+| Lightning (The Fifth only) | one soft flash (opacity 0 to .35 to 0 over 600 ms) at most every 12 s, never under reduced motion; no strobing, ever |
+| Snow, petals | 28 particles falling 12 to 24 px/s with sine drift; Nocturne and Spring only |
+| Grain shift | 3 steps per 160 ms |
+| Audience rise | finale only, 600 ms, staggered |
+
+Everything that loops pauses when `document.hidden` (a single `visibilitychange` listener stops the shared `loop()` from `kit/motion.js`).
+
+### 6.8 Transitions
+
+- **Scene to scene** (story, board, concert): velvet curtains draw closed from both sides over 600 ms (ease-in-out), the new scene is swapped behind them, they draw open over 600 ms. Total 1.2 s. Under reduced motion: a 250 ms cross-fade.
+- **Within a story scene**: the new caption plate slides up 16 px and fades in over 220 ms; characters change pose with a 200 ms cross-fade.
+- **Board to story**: the curtains, as above. **Concert to choice**: no curtain; a 400 ms spotlight iris onto Audrey.
+- **Resting scene**: the lights come up slowly (800 ms) on the stage as it is now; nothing is added by surprise.
+
+### 6.9 Compositions
+
+Each scene has two compositions. "Safe" is the box that must hold everything meaningful. `[Home]` is always top-left. Dimensions are in u (1024 by 768 landscape, 768 by 1024 portrait). Sketches are not to scale; they fix the order, the sizes in words, and the centres of attention.
+
+**Title.** The title is lettered into the picture: the word MAESTRO is a gold sign mounted on the proscenium arch (Poiret One at 120 px in gold leaf with a bevel, between two fans), with the sunburst rising behind it. Audrey stands on the podium in the middle, small but the largest figure (34 percent of the height), back three-quarters to us, baton raised. Nothing covers her face or the sunburst's centre.
+
+```
+LANDSCAPE 1024x768                                      PORTRAIT 768x1024
++------------------------------------------------+      +---------------------------+
+|[Home]      \ | | | |  sunburst  | | | | /       |      |[Home]   sunburst         |
+|        .---------------------------------.      |      |    \ | | | | | | | /     |
+|        |     M A E S T R O  (gold sign)  |      |      |  .-------------------.   |
+|   tab  '---------------------------------'  tab |      |  |  M A E S T R O    |   |
+|  curtain  beam\      [Audrey 34%]     /beam  cur.|      |  '-------------------'   |
+|  (velvet) .    \   on podium, baton up    / .    |      | curtain     beam  beam   |
+|           ten chairs, players as built; Wren     |      |  tab   chairs (2 rows) tab|
+|           at the back by the timpani              |      |        [Audrey 30%]      |
+|  [Voice][Sound]  [ CONTINUE  Chapter 3 ] [Grown-ups]|    |  seated players, dust    |
+|            [New game] [The Hall] [Free play]       |      |                          |
++------------------------------------------------+      |  [CONTINUE  Chapter 3]   |
+                                                        |  [New game][The Hall]    |
+                                                        |  [Free play][Programme]  |
+                                                        |  [Voice][Sound] [Grown]  |
+                                                        +---------------------------+
+```
+
+Buttons are over the lower 22 percent (landscape) or 28 percent (portrait), on a black enamel strip with a gold keyline, never over Audrey. With no save the primary says **Begin** and the strip has fewer plates (the Hall and Programme appear only once there is something in them; Free play and Grown-ups always).
+
+**Story scene.** The backdrop of the chapter fills the screen. Characters stand in the lower middle; the caption plate sits across the bottom.
+
+```
+LANDSCAPE                                              PORTRAIT
++------------------------------------------------+     +---------------------------+
+|[Home]    chapter backdrop (place, hour, weather)|    |[Home]  mini sunburst [Hear]|
+|   mini sunburst                         [Hear]  |    |  chapter backdrop          |
+|                                                 |    |  (window / dome / stair)   |
+|    window/dome/stair                            |    |                            |
+|   [Audrey 36%]        [Maestra 44% of H]  [Wren]|    | [Audrey 30%] [Maestra 36%] |
+|  ___floor, reflections, dust__________________  |    |        [Wren by the drum]  |
+| .--------------------------------------------. |    | .-----------------------. |
+| |(o) Maestra   text text text text text      | |    | |(o) Maestra  text text | |
+| '--------------------------------------------' |    | |  text text text       | |
++------------------------------------------------+     | '-----------------------' |
+                                                        +---------------------------+
+```
+
+The speaker's figure steps 12 px forward and takes its speaking pose; others dim to 70 percent. A soft ping (a brass chevron) pulses at the plate's lower right when the line can be advanced; a tap on the plate or the stage advances (no sooner than 250 ms after the line appeared, so a double tap does not skip a line). The **Hear again** plate (speaker icon and the words "Hear again") repeats the line. No skip button is needed: lines are short.
+
+**Board frame** (for every puzzle). A stage window shows the chapter's place with Audrey (and Maestra when she speaks); below it the prompt plate; below that the table, the board proper; at the bottom the control strip.
+
+```
+LANDSCAPE                                              PORTRAIT
++------------------------------------------------+     +---------------------------+
+|[Home]  Puzzle title (Poiret)   sunburst  [Hear]|    |[Home] title  sunburst [Hear]|
+| .------------.  .---------------------------. |    | .-----------------------. |
+| |stage window|  | prompt plate (2 lines)    | |    | | stage window (22%)    | |
+| |Audrey 24%  |  '---------------------------' |    | | Audrey + Maestra      | |
+| |Maestra     |  .---------------------------. |    | '-----------------------' |
+| |chapter art |  |                           | |    | .-----------------------. |
+| |            |  |   THE TABLE (the board)   | |    | | prompt plate          | |
+| |            |  |   lacquer, gold inlay     | |    | '-----------------------' |
+| '------------'  |                           | |    | .-----------------------. |
+|                 '---------------------------' |    | |  THE TABLE            | |
+| [Undo]   [Help o o o]            [ NEXT -> ]   |    | |                       | |
++------------------------------------------------+     | '-----------------------' |
+                                                        | [Undo] [Help ooo] [NEXT]  |
+                                                        +---------------------------+
+```
+
+The table is 62 percent of the width and 58 percent of the height in landscape (the stage window takes the left 28 percent); in portrait it is 90 percent wide and 44 percent high. Next appears only when solved.
+
+**The eleven tables** (inside the lacquer table; L landscape, P portrait):
+
+```
+booths  L: [booth1][booth2][booth3][booth4]   cards in a tray under them
+        P: same row, 4 booths 130 wide; tray in one row beneath (cards 96)
+sort    L: four hoops in a 2x2... no: one row of four hoops (200) above; ten cards in two rows of five below
+        P: hoops 2x2 (170) above; cards in two rows of five (84) below
+seating L: stage plan (rows as arcs) 64% left; rule cards stacked 36% right; tray of players at the bottom strip
+        P: stage plan on top 62%; rule cards in two columns below; tray as a bottom strip
+faders  L: faders in a row (one per player), spotlight rig above, chandelier top-right; phrase tabs top-left
+        P: faders in two rows of up to three, rig above; tabs as a strip at the top
+shelf   L: shelf of five slots across, boxes in a loose pile at the bottom; ribbon above
+        P: shelf in one row (box 110), pile below
+moods   L: four scene frames in a row (each with two dials under it)
+        P: 2x2 scene frames
+bars    L: long ribbon of lamps across (up to 17 lamps at 52 px), Play at the right end; round tabs above
+        P: ribbon wraps to two rows
+form    L: staff with slots across the top; cards below; home lamp at the right end
+        P: same, cards in two rows
+timeline L: rail along the bottom with four niches; portraits above them; clue cards in a column on the right
+        P: rail in the middle; clues above; portraits as a tray below
+peel    L: five strips stacked on the left 60%; card tray (two rows of five) right 40%
+        P: strips on top; cards in two rows of five beneath
+cue     L: ruler of 16 niches across the middle, breath towers beneath, Wren's flag tray left; spotlight on Wren top-right
+        P: ruler in two rows of 8; towers under each row
+```
+
+**Concert.**
+
+```
+LANDSCAPE                                              PORTRAIT
++------------------------------------------------+     +---------------------------+
+|[Home]            sunburst (pulsing)   [Hear]    |    |[Home]  sunburst      [Hear]|
+|   proscenium, tab curtains, hall interior       |    |  proscenium (cropped)      |
+|                                                 |    |                            |
+|  pp                [orchestra, as built]        |    |  pp                        |
+|  p      beam sweep \  / aimed spotlight         |    |  p   [orchestra, two rows] |
+|  mf   [Audrey, back view, baton, 30%]           |    |  mf                        |
+|  f                                              |    |  f   [Audrey 28%]          |
+|  ff  <- dynamic lamps follow her hand           |    |  ff                        |
+|                                                 |    |                            |
+|[credit plaque]            [ PLAY ] (84 px)      |    |[credit plaque]  [ PLAY ]   |
++------------------------------------------------+     +---------------------------+
+```
+
+A progress ribbon inlaid in the stage lip fills as the piece plays (no number). In the Finale the orchestra's players move (bows, blown cheeks) with their own voices; in the recorded concerts the players sit with their instruments down and their heads up, *listening* with her.
+
+**Choice.** A spotlight iris on Audrey centre-stage, the caption plate at the top, two equal plates (260 by 84 px) side by side beneath her, each with a picture and a word. No primary colour: both plates are burgundy.
+
+```
+L: [caption plate, top]                P: [caption plate, top]
+   (hall dark, spot on Audrey 36%)        (hall dark, spot on Audrey 32%)
+   [ picture  Bow ]  [ picture Point ]    [ picture  Bow ]
+                                          [ picture Point to the players ]
+```
+
+**Resting scene.** The stage as it is now, lit. The caption is the programme line (section 2). Three equal plates, all burgundy with the same size: **Stay and look**, **Next chapter**, **Free play** (after the Finale: **Play a chapter again**). A small "Programme" lectern is part of the picture and is tappable. The pause (3.6) appears as a plate above these.
+
+```
+L: stage lit, full orchestra as built; caption plate bottom; three plates in a row above it
+P: stage lit; caption plate; three plates stacked
+```
+
+**The Hall.**
+
+```
+LANDSCAPE                                              PORTRAIT
++------------------------------------------------+     +---------------------------+
+|[Home][Back]        sunburst (large)   [Hear]   |     |[Home][Back] sunburst [Hear]|
+|  curtain   strings arc (front row)    curtain  |     |  curtain  curtain          |
+|    woodwinds arc        brass arc               |     |   strings arc (front)      |
+|        percussion arc (back)   keyboard (R)     |     |   woodwinds, brass,         |
+|  [programme lectern]   [Audrey, back, 22%]      |     |   percussion arcs, piano    |
+|  nameplates under each chair when tapped        |     |  lectern     [Audrey 22%]  |
++------------------------------------------------+     +---------------------------+
+```
+
+**The Programme.**
+
+```
+L: an open booklet, two pages side by side, framed on lacquer; corner tabs: Cover, 1..5, My pieces, Thanks; page turn by tap on the corner or swipe
+P: one page at a time, same tabs along the bottom
+```
+
+**The Music Desk.**
+
+```
+LANDSCAPE                                              PORTRAIT
++------------------------------------------------+     +---------------------------+
+|[Home][Back]      The Music Desk (Poiret) [Hear]|    |[Home][Back] Desk title     |
+| .------------------------------. [ten voices]  |    | ten voices (two rows)      |
+| | 5 rows x 8 columns grid        |  picture row |    | .----------------------. |
+| | (C D E G A ladder labels)      |  [With strings]  |  | grid (72 px squares)  | |
+| '------------------------------'  [Speed dial]  |    | '----------------------' |
+| [Undo] [Clear]  [ PLAY ]  [Keep it]  [Volume dial] |  | [Speed][Volume][With strings]|
++------------------------------------------------+    | [Undo][Clear][PLAY][Keep it] |
+                                                        +---------------------------+
+```
+
+**Grown-ups and Thanks.** A long press (1.2 s) on the title's Grown-ups plate, or a tap on the small round plate, opens a black enamel card (the same card in both orientations, 640 px wide, scrolling inside if needed, with large text) with: what it teaches, one question, one thing to do away from the screen, the voice credit line, and a **Thanks** tab with the four recording credits one at a time (previous and next plates 72 px, text unchanged from `credits.js`), and the line "The little instrument sounds in the hall are made in this browser. They are not recordings."
+
+**New game confirm.** The title's New game plate opens a card over the stage with a picture of the sunburst going dark and the words "Begin again? Your orchestra and programme will be put away." (spoken), and two equal plates **Keep playing** and **Begin again**.
+
+### 6.10 Icon and meta
+
+- **App icon (512, 192, maskable 512, apple-touch 180)**: `--black` square; a half-disc of burgundy velvet at the bottom centre (radius 150); eleven champagne rays from its horizon fanning to the top corners; a diagonal ivory baton from the lower left to the upper right with a gold tip; from the baton's tip hangs a small steel **triangle** on a thread. No text. The maskable version keeps all elements inside the central 80 percent.
+- **`public/favicon.svg`**: the same, simplified to the rays, the half-disc and the triangle, on a black rounded square.
+- **Hub tile** (`meta.js`, 160 by 150): the same picture with the sun rays and a gold baton, viewBox `0 0 160 150`, inline SVG, `tone` changed from `ochre` to `plum` if the hub supports it (otherwise unchanged).
+- **`scripts/make-icons.mjs`** draws this with its own rasteriser (it does not need a new dependency; keep the existing helpers `create`, `blend`, `fillSolid`); remove the old wooden style (its `PAPER`, `BIRCH`, `OAK`, `WALNUT`, `SAGE`, `OCHRE` colours).
+- **Manifest and head**: `theme_color` and `background_color` `#0B0A0C`; `<meta name="theme-color" content="#0B0A0C">`; `html, body` background `#0B0A0C`; description: "Maestro: a calm music game. Audrey learns to conduct a concert hall, one listening puzzle at a time." `README.md` updated to say what the game is.
 

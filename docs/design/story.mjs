@@ -413,3 +413,27 @@ export const UI = {
   },
   pause: PAUSE.lines.map((s) => s.text),
 };
+
+// ---------------------------------------------------------------- the Hall (visit mode)
+export const HALL = {
+  players: {
+    violin: 'Mia plays the violin. Four strings and a bow make its bright, singing voice.',
+    cello: 'Luke plays the cello. You sit to play it, with the cello between your knees.',
+    harp: 'Bella plays the harp. It has forty-seven strings, and fingers pluck them.',
+    flute: 'Olivia plays the flute. It is silver now, but the first ones were wood.',
+    clarinet: 'Hugh plays the clarinet. A thin reed buzzes when he blows across it.',
+    horn: 'Tristan plays the French horn. Uncoiled, it is as long as two grown-ups lying down.',
+    trumpet: 'Mommy plays the trumpet. Her lips buzz in the mouthpiece, and the tube does the rest.',
+    timpani: 'Daddy plays the timpani. These big drums can be tuned to different notes.',
+    piano: 'Maestra plays the piano. Tiny hammers strike its strings when a key is pressed.',
+    triangle: 'Wren plays the triangle. A steel bar, bent in three, rings when it is struck.',
+  },
+  families: {
+    Strings: 'The strings sit at the front. Some are bowed, and some are plucked.',
+    Woodwinds: 'The woodwinds sit in the middle. They are blown, across a hole or through a reed.',
+    Brass: 'The brass sit behind them. Players buzz their lips into a long metal tube.',
+    Percussion: 'The percussion sit at the back. They are struck, and they ring.',
+    Keyboard: 'The piano is a family of one: the keyboard.',
+  },
+  sunburst: (n) => (n === 0 ? 'No rays are lit yet.' : n === 1 ? 'One ray is lit.' : `${n} rays are lit.`),
+};

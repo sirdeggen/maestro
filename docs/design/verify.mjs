@@ -130,7 +130,7 @@ for (const p of PUZZLES) {
   }
 }
 // ---- every spoken or shown line: sentences are short, nothing scolds, nothing is cut off
-import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW } from './story.mjs';
+import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW, HALL } from './story.mjs';
 const lines = [];
 const SKIP = new Set(['pose', 'who', 'id', 'icon', 'place', 'time', 'weather', 'piece', 'cast', 'arrive', 'puzzle', 'concert', 'rest', 'board', 'title', 'subtitle', 'label']);
 const walk = (v, path) => {
@@ -138,7 +138,9 @@ const walk = (v, path) => {
   else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!SKIP.has(k)) walk(x, `${path}.${k}`); }
 };
-walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER');
+walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER'); walk(HALL.players, 'HALL.players'); walk(HALL.families, 'HALL.families');
+for (const id of Object.keys(INSTRUMENTS)) ok(HALL.players[id], `hall line for ${id}`);
+for (const f of FAMILIES) ok(HALL.families[f], `family line for ${f}`);
 let longest = 0; let count = 0;
 const banned = /\b(wrong|incorrect|fail|failed|lives|score|stars?|smart|clever|good girl|hurry|timer)\b|\.\.\.|…/i;
 for (const [path, text] of lines) {
