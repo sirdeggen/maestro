@@ -15,13 +15,13 @@ function parquetTexture(size = 512) {
   for (let r = 0; r < size / tile + 1; r++) {
     for (let c = 0; c < size / tile + 1; c++) {
       const light = rnd() * 0.5;
-      const base = [74 + light * 52, 44 + light * 32, 26 + light * 20];
+      const base = [52 + light * 40, 30 + light * 22, 20 + light * 14];
       x.save(); x.translate(c * tile, r * tile);
       x.fillStyle = `rgb(${base[0] | 0},${base[1] | 0},${base[2] | 0})`;
       // two plank halves forming a chevron
       x.beginPath(); x.moveTo(0, tile / 2); x.lineTo(tile / 2, 0); x.lineTo(tile, tile / 2); x.lineTo(tile, tile); x.lineTo(tile / 2, tile / 2); x.lineTo(0, tile); x.closePath(); x.fill();
       x.strokeStyle = 'rgba(8,4,3,.55)'; x.lineWidth = 1.4; x.stroke();
-      x.strokeStyle = `rgba(255,214,150,${0.05 + rnd() * 0.07})`; x.lineWidth = 1;
+      x.strokeStyle = `rgba(255,214,150,${0.07 + rnd() * 0.09})`; x.lineWidth = 1;
       x.beginPath(); x.moveTo(2, tile / 2 + 3); x.lineTo(tile / 2, 3); x.stroke();
       x.restore();
     }

@@ -105,11 +105,11 @@ export function hall(W, H, o, opts = {}) {
   const stageH = floorY - stageBack;
   return {
     back, front, foreground: '', light, lightBack,
-    floor: { kind: 'parquet', y0: stageBack, y1: lip - 6, hy: stageBack - 120, fog: '#240B14', fogAmount: 0.5, tint: 'rgba(255,200,120,.3)', plank: 58, sheen: 'rgba(255,230,160,.26)' },
+    floor: { kind: 'parquet', y0: stageBack, y1: lip - 6, hy: stageBack - 120, fog: '#1A070E', fogAmount: 0.45, tint: 'rgba(255,200,120,.22)', plank: 58, sheen: 'rgba(255,236,180,.42)' },
     floorY, wallY: stageBack, lip, tint: gala ? 'rgba(255,217,138,.22)' : 'rgba(255,200,130,.12)', weather: 'dust',
     stage: { y: stageBack + stageH * 0.42, spread: openW * (L ? 0.38 : 0.4), cx, s: L ? 0.34 : 0.3 },
     // Audrey seen from behind on the podium (title, Hall, concerts)
-    audrey: { x: cx, base: lip - (L ? 34 : 24), h: L ? H * 0.34 : H * 0.28 },
+    audrey: { x: cx, base: lip - (L ? 34 : 24), podiumTop: lip - (L ? 64 : 54), h: L ? H * 0.34 : H * 0.28 },
     slots: L ? { audrey: [W * 0.3, floorY - 6, 276], maestra: [W * 0.62, floorY - 6, 400], wren: [W * 0.8, floorY - 8, 176] } : { audrey: [W * 0.3, floorY - 6, 230], maestra: [W * 0.7, floorY - 6, 340], wren: [W * 0.84, floorY - 8, 150] },
     openRect: { l: openL, r: openR, top: archTop, bottom: stageBack },
   };

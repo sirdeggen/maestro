@@ -99,7 +99,7 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   state.drawSeats(seats);
 
   const place1 = (who, poseName, slot, opts = {}) => {
-    const [sx, base, h] = opts.at === 'podium' && scene.audrey ? [scene.audrey.x, scene.audrey.base + 2, scene.audrey.h * 1.04] : slot;
+    const [sx, base, h] = opts.at === 'podium' && scene.audrey ? [scene.audrey.x, scene.audrey.podiumTop ?? scene.audrey.base + 2, scene.audrey.h * 1.04] : slot;
     let kind = 'audrey'; let inner = '';
     if (who === 'audrey') inner = audreyFront(poseName, { cast: CAST.audrey });
     else if (who === 'maestra') { kind = 'maestra'; inner = maestra(poseName); }

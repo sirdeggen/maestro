@@ -89,7 +89,7 @@ export function audreyFront(poseName = 'idle', { cast, scarf = false } = {}) {
     g({ transform: `translate(0 ${-hipY})` },
       jacket({ sy, hw: 46, hem: hipY + 8, hemW: 40, color: jacketC, collar: C.ivory, buttons: 4, trim: C.gold })
       + path('M-12 98L12 98L10 110L-10 110Z', { fill: C.skinShade })
-      + g({ style: `transform-origin:0 98px;${TR(0, P.bow ? 20 : 0, P.head)}${P.bow ? ' scale(1,.82)' : ''}`, class: 'head' }, face({ kind: 'child', ...fc, blink: true }) + hairFront('ponytail', hair))
+      + g({ style: `transform-origin:0 98px;${TR(0, P.bow ? 20 : 0, P.head)}${P.bow ? ' scale(1,.82)' : ''}`, class: 'head' }, face({ kind: 'child', ...fc, blink: true, iris: '#4F82BE' }) + hairFront('ponytail', hair))
       + armP(-1, P.l, '') + armP(1, P.r, baton(86)))));
   return `<g class="fig audrey pose-${poseName}">`
     + g({ class: 'shadow-wrap' }, '')
@@ -116,8 +116,8 @@ export function maestra(poseName = 'idle') {
   const upper = g({ style: TR(0, hipY, 0) }, g({ class: 'breath' }, g({ transform: `translate(0 ${-hipY})` },
     jacket({ sy, hw: 58, hem: 440, hemW: 70, color: coat, collar: C.ivory, lapel: C.champagne, buttons: 5, trim: C.champagne })
     + path('M-12 112L12 112L10 128L-10 128Z', { fill: C.skinShade })
-    + g({ style: `transform-origin:0 112px;${TR(0, 8, P.head)} scale(1.12)`, class: 'head' },
-      g({ transform: 'translate(0 0)' }, hairBack('bob', '#C9C6CF', 'adult')) + face({ kind: 'adult', ...fc, glasses: 'gold' }) + hairFront('bob', '#C9C6CF', 'adult'))
+    + g({ style: `transform-origin:0 112px;${TR(0, 8, P.head)} scale(0.96)`, class: 'head' },
+      g({ transform: 'translate(0 0)' }, hairBack('bob', '#C9C6CF', 'adult')) + face({ kind: 'adult', ...fc, glasses: 'gold', iris: '#5C7C70' }) + hairFront('bob', '#C9C6CF', 'adult'))
     // spectacle chain
     + path('M-34 62C-42 120-20 140 0 142C20 140 42 120 34 62', { fill: 'none', stroke: C.gold, strokeWidth: 1.4, opacity: 0.0 })
     + armP(-1, P.l) + armP(1, P.r))));

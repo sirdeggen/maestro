@@ -9,15 +9,15 @@ import { circle, ellipse, g, line, path, rect, num } from './svg.js';
 
 /** Who sits where: cast entry, hair, a tie colour. Brandt, Maestra and Wren are not in cast.js. */
 export const PLAYER = {
-  violin: { who: 'mia', kind: 'child', tie: C.emeraldHi },
-  cello: { who: 'luke', kind: 'child', tie: C.burgundyHi },
-  harp: { who: 'bella', kind: 'child', tie: C.gold },
-  flute: { who: 'olivia', kind: 'child', tie: C.burgundyHi },
-  clarinet: { who: 'hugh', kind: 'child', tie: C.emeraldHi },
-  horn: { who: 'tristan', kind: 'child', tie: C.gold },
-  trumpet: { who: 'brandt', kind: 'adult', tie: C.burgundy, hair: '#9A9AA0', style: 'bald', moustache: true, wide: 1.14 },
-  timpani: { who: 'daddy', kind: 'adult', tie: C.burgundy },
-  piano: { who: 'maestra', kind: 'adult', tie: C.champagne, hair: '#C9C6CF', style: 'bob', glasses: 'gold' },
+  violin: { who: 'mia', kind: 'child', tie: C.emeraldHi, lean: -5 },
+  cello: { who: 'luke', kind: 'child', tie: C.burgundyHi, lean: 7, wide: 1.06 },
+  harp: { who: 'bella', kind: 'child', tie: C.gold, lean: -4 },
+  flute: { who: 'olivia', kind: 'child', tie: C.burgundyHi, lean: 3, elbows: 14 },
+  clarinet: { who: 'hugh', kind: 'child', tie: C.emeraldHi, lean: -2 },
+  horn: { who: 'tristan', kind: 'child', tie: C.gold, lean: 4, wide: 1.1 },
+  trumpet: { who: 'brandt', kind: 'adult', tie: C.burgundy, hair: '#9A9AA0', style: 'bald', moustache: true, wide: 1.14, tall: 1.06, lean: 2 },
+  timpani: { who: 'daddy', kind: 'adult', tie: C.burgundy, wide: 1.24, lean: -2, tall: 1.1 },
+  piano: { who: 'maestra', kind: 'adult', tie: C.champagne, hair: '#C9C6CF', style: 'bob', glasses: 'gold', tall: 1.08, lean: -2 },
   triangle: { who: 'wren', kind: 'child', tie: C.emeraldHi, hair: C.copper, style: 'braid', glasses: 'tortoise' },
 };
 export const PLAYER_NAME = { violin: 'Mia', cello: 'Luke', harp: 'Bella', flute: 'Olivia', clarinet: 'Hugh', horn: 'Tristan', trumpet: 'Mr. Brandt', timpani: 'Daddy', piano: 'Maestra', triangle: 'Wren' };
@@ -79,7 +79,7 @@ export function seated(id, poseName = 'rest', { hairOverride } = {}) {
     arm({ side, sx: 44, sy: sy + 6, s, e, f: f || 1, L1: kind === 'adult' ? 74 : 64, L2: kind === 'adult' ? 64 : 56, w: 24, sleeve, cuff: C.ivory, trim: C.gold, skin: C.skin, handScale: 0.9 }));
   const body = jacket({ sy, hw: 46 * wide, hem: 266, hemW: 42 * wide, color: sleeve, collar: C.ivory, buttons: 3, trim: C.gold })
     + path(`M-8 ${sy + 4}L8 ${sy + 4}L5 ${sy + 12}L-5 ${sy + 12}Z`, { fill: spec.tie, stroke: lighten(spec.tie, -0.4), strokeWidth: 0.8 });
-  const headG = g({ style: `transform-origin:0 98px;${TR(0, 0, poseName === 'listen' ? -3 : 0)}`, class: 'head' },
+  const headG = g({ style: `transform-origin:0 98px;${TR(0, 0, poseName === 'listen' ? -3 : 0)}${kind === 'adult' ? ' scale(0.9)' : ''}`, class: 'head' },
     face({ kind: kind === 'adult' ? 'adult' : 'child', eyes, mouth: fc.mouth, brows: fc.brows, glasses: spec.glasses || null, k: 1, look: [0, 0] })
     + hairFront(style, hair, kind === 'adult' ? 'adult' : 'child')
     + (spec.moustache ? path('M-17 72C-10 66 -2 70 0 72C2 70 10 66 17 72C12 80 4 78 0 76C-4 78-12 80-17 72Z', { fill: '#8E8E94', stroke: '#6A6A70', strokeWidth: 0.8 }) : ''));
@@ -93,13 +93,17 @@ export function seated(id, poseName = 'rest', { hairOverride } = {}) {
   const mallets = playing && H.mallets ? path('M-60 150L-36 214M60 150L36 214', { stroke: '#3A2418', strokeWidth: 3, strokeLinecap: 'round' }) + circle(-60, 148, 6, { fill: C.ivory, stroke: C.ivoryDim }) + circle(60, 148, 6, { fill: C.ivory, stroke: C.ivoryDim }) : '';
   const hangTri = id === 'triangle' ? '' : '';
   const hairB = hairBack(style, hair, kind === 'adult' ? 'adult' : 'child');
-  return `<g class="fig seated seat-${id} pose-${poseName}" data-who="${spec.who}">`
-    + hairB + legsD
+  const upper = hairB
     + g({ class: 'torso', transform: '' }, body + path('M-12 98L12 98L10 112L-10 112Z', { fill: C.skinShade }) + headG)
     + (lowInst ? inst(art, id === 'violin' ? { bow: false } : id === 'cello' ? { bow: false } : {}) : '')
     + armP(-1, pose.l || H.l) + armP(1, pose.r || H.r)
     + (!lowInst ? inst(art, { bow: false }) : '')
-    + bowPart + mallets + hangTri
+    + bowPart + mallets + hangTri;
+  // each player stands out as a shape: some lean, adults are longer and have smaller heads, the drummer is broad
+  const lean = spec.lean || 0; const tall = spec.tall || 1;
+  const tf = `${lean ? `rotate(${lean} 0 262) ` : ''}${tall !== 1 ? `translate(0 262) scale(${num(1 / tall ** 0.5)} ${tall}) translate(0 -262)` : ''}`.trim();
+  return `<g class="fig seated seat-${id} pose-${poseName}" data-who="${spec.who}">`
+    + legsD + g({ transform: tf || undefined }, upper)
     + '</g>';
 }
 

@@ -28,7 +28,7 @@ const HEAD = {
  * The face: head shape, ears, eyes, brows, nose, mouth, cheeks. `cy` shifts the whole head.
  * eyes: open | closed | crescent | up | side. mouth: smile | big | o | flat | talk.
  */
-export function face({ kind = 'child', skin = C.skin, eyes = 'open', mouth = 'smile', brows = 'soft', look = [0, 0], glasses = null, k = 1, blink = true } = {}) {
+export function face({ kind = 'child', skin = C.skin, eyes = 'open', mouth = 'smile', brows = 'soft', look = [0, 0], glasses = null, k = 1, blink = true, iris = '#6A4A2A' } = {}) {
   const ey = kind === 'child' ? 57 : 52; const ex = kind === 'child' ? 18 : 15; const er = kind === 'child' ? 6.8 : 5.4;
   const my = kind === 'child' ? 80 : 77; const ny = kind === 'child' ? 70 : 66;
   const earX = kind === 'child' ? 47 : 39;
@@ -44,7 +44,7 @@ export function face({ kind = 'child', skin = C.skin, eyes = 'open', mouth = 'sm
     const x = s * ex + look[0]; const y = ey + look[1];
     if (eyes === 'closed') return path(`M${num(x - er)} ${num(y)}Q${num(x)} ${num(y + er * 0.8)} ${num(x + er)} ${num(y)}`, { fill: 'none', stroke: INK, strokeWidth: 2.4, strokeLinecap: 'round' });
     if (eyes === 'crescent') return path(`M${num(x - er)} ${num(y + 2)}Q${num(x)} ${num(y - er * 1.2)} ${num(x + er)} ${num(y + 2)}`, { fill: 'none', stroke: INK, strokeWidth: 2.6, strokeLinecap: 'round' });
-    return g({ class: blink ? 'eye' : '' }, circle(x, y, er, { fill: EYE }) + circle(x + er * 0.28, y - er * 0.32, er * 0.34, { fill: '#fff' }) + circle(x - er * 0.3, y + er * 0.34, er * 0.16, { fill: '#fff', opacity: 0.7 })
+    return g({ class: blink ? 'eye' : '' }, circle(x, y, er + 0.6, { fill: '#FFFDF6', stroke: INK, strokeWidth: 0.8 }) + circle(x + look[0] * 0.1, y, er * 0.8, { fill: iris }) + circle(x + look[0] * 0.1, y, er * 0.44, { fill: EYE }) + circle(x + er * 0.28, y - er * 0.32, er * 0.3, { fill: '#fff' }) + circle(x - er * 0.3, y + er * 0.34, er * 0.15, { fill: '#fff', opacity: 0.75 })
       + path(`M${num(x - er - 1)} ${num(y - er * 0.45)}Q${num(x)} ${num(y - er * 1.5)} ${num(x + er + 1)} ${num(y - er * 0.45)}`, { fill: 'none', stroke: INK, strokeWidth: 1.4, opacity: 0.55 }));
   };
   o += eye(-1) + eye(1);
@@ -167,11 +167,16 @@ export function hairFront(style, color, kind = 'child') {
 }
 
 // ---- hands ---------------------------------------------------------------------------------
-/** A small mitten hand with a thumb, pointing down (+y) from (0,0). */
+/** A hand pointing down (+y) from (0,0): a palm, four separate fingers that fan a little, and a thumb. */
 export function hand(skin = C.skin, s = 1) {
-  return g({ transform: `scale(${s})` }, shaded('M-9 -2C-11 10-9 22 0 24C9 22 11 10 9 -2Z', skin, { shade: 'shadeSoft', rim: false })
-    + shaded('M7 4C14 8 15 16 10 18C9 12 8 8 6 7Z', skin, { shade: null, rim: false })
-    + path('M-4 14L-4 20M0 14L0 22M4 14L4 20', { stroke: C.skinShade, strokeWidth: 1, strokeLinecap: 'round', opacity: 0.55 }));
+  const fx = [-5.6, -1.9, 1.9, 5.6]; const fl = [20, 24, 25, 21];
+  const fingers = fx.map((x, i) => path(`M${x} 12L${num(x * 1.22)} ${fl[i]}`, { stroke: C.skinShade, strokeWidth: 4.9, strokeLinecap: 'round' })
+    + path(`M${x} 12L${num(x * 1.22)} ${fl[i]}`, { stroke: skin, strokeWidth: 3.8, strokeLinecap: 'round' })).join('');
+  return g({ transform: `scale(${s})` }, path('M7 2C14 5 16 12 11 16', { stroke: C.skinShade, strokeWidth: 5.2, strokeLinecap: 'round', fill: 'none' })
+    + path('M7 2C14 5 16 12 11 16', { stroke: skin, strokeWidth: 4.1, strokeLinecap: 'round', fill: 'none' })
+    + fingers
+    + shaded('M-8 -2C-10 8-8 15-3 17H3C8 15 10 8 8 -2Z', skin, { shade: 'shadeSoft', rim: false })
+    + path('M-3 13Q0 15 3 13', { fill: 'none', stroke: C.skinShade, strokeWidth: 0.9, opacity: 0.6 }));
 }
 
 /** The baton in a hand: along +y of the forearm, past the hand. */
