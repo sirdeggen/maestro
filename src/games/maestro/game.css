@@ -753,3 +753,11 @@
 .mx .rest .topbar .title, .mx .hall .topbar .title, .mx .concert .topbar .title { position: absolute; left: 50%; top: calc(14px + var(--safe-t)); transform: translateX(-50%); margin: 0; padding: 4px 34px 6px; font-size: 30px; color: var(--champagne); text-shadow: none; background: linear-gradient(180deg, #1D1519, #0C080B); box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 4px #0C080B, inset 0 0 0 5px rgba(201, 162, 75, 0.6), 0 6px 14px rgba(0, 0, 0, 0.6); clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px)); }
 .mx .hall-hint { border: 0; padding: 6px 22px 7px; background: linear-gradient(180deg, #1D1519, #0C080B); box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 4px #0C080B, inset 0 0 0 5px rgba(201, 162, 75, 0.6); clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)); }
 .mx[data-size='s'] .hall-sheet .hall-hint { background: none; box-shadow: none; clip-path: none; }
+
+/* P07/P14: the soloist's lamp hangs on a gold stem from the top of the table, and the scale reads at 16 px */
+.mx .funit .spot { margin-top: 18px; }
+.mx .funit .spot::before { content: ''; position: absolute; left: calc(50% - 1.5px); top: -18px; width: 3px; height: 18px; background: linear-gradient(180deg, #8A6A24, #E3C27A); }
+.mx .funit .spot .lampbulb { border: 3px solid #C9A24B; width: 26px; height: 26px; left: calc(50% - 13px); }
+.mx .funit .spot .beam { top: 22px; height: 32px; }
+.mx .notch b { font-size: 16px; color: var(--champagne); font-weight: 600; }
+.mx .notch.on b { color: var(--gold-hi); font-weight: 800; }
