@@ -761,3 +761,9 @@
 .mx .funit .spot .beam { top: 22px; height: 32px; }
 .mx .notch b { font-size: 16px; color: var(--champagne); font-weight: 600; }
 .mx .notch.on b { color: var(--gold-hi); font-weight: 800; }
+
+.mx .barrow { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+.mx .barrow .plate { min-width: 132px; min-height: 64px; font-size: 18px; --bw: 12px; }
+.mx .barrow .plate.sel { filter: brightness(1.45) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
+.mx .barrow .plate.plus { opacity: 0.85; }
+.mx[data-size='s'] .barrow { margin-bottom: 2px; } .mx[data-size='s'] .barrow .plate { min-width: 0; flex: 1; min-height: 64px; }

@@ -164,10 +164,10 @@ export function createSynth(audio, { soundOn = () => true } = {}) {
         });
         if (piece.pad) {
           const lvl = Math.max(1, piece.dyn - 2);
-          for (const mm of [48, 55]) m.note('cello', { midi: mm, dur: 8 * sec, level: lvl, at: t + 0.06 });
+          for (const mm of [48, 55]) m.note('cello', { midi: mm, dur: piece.notes.length * sec, level: lvl, at: t + 0.06 });
         }
       });
-      return 8 * sec + 0.4;
+      return piece.notes.length * sec + 0.4;
     },
   };
   return api;

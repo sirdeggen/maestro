@@ -30,7 +30,7 @@ const unique = (list, ok) => (Array.isArray(list) ? [...new Set(list.filter(ok))
 function sanitizeDesk(raw) {
   const d = emptyDesk();
   if (!isObj(raw)) return d;
-  if (Array.isArray(raw.notes) && raw.notes.length === 8) d.notes = raw.notes.map((n) => int(n, -1, 4, -1));
+  if (Array.isArray(raw.notes) && (raw.notes.length === 8 || raw.notes.length === 16)) d.notes = raw.notes.map((n) => int(n, -1, 4, -1));
   if (VOICES.includes(raw.inst)) d.inst = raw.inst;
   d.pad = raw.pad === true;
   d.tempo = int(raw.tempo, 0, 7, 3);
@@ -42,7 +42,7 @@ function sanitizePieces(raw) {
   if (!Array.isArray(raw)) return [];
   const out = [];
   for (const p of raw.slice(0, 8)) {
-    if (!isObj(p) || !Array.isArray(p.notes) || p.notes.length !== 8) continue;
+    if (!isObj(p) || !Array.isArray(p.notes) || (p.notes.length !== 8 && p.notes.length !== 16)) continue;
     const d = sanitizeDesk(p);
     if (!p.notes.some((n) => Number.isInteger(n) && n >= 0)) continue;
     out.push({ n: int(p.n, 1, 9999, out.length + 1), notes: d.notes, inst: d.inst, pad: d.pad, tempo: d.tempo, dyn: d.dyn, emblem: int(p.emblem, 0, 5, out.length % 6) });

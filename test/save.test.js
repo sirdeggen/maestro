@@ -36,6 +36,13 @@ test('her own tunes do not make a story save: Begin stays Begin', () => {
   assert.ok(isEmptySave(s));
 });
 
+test('a kept tune may be one bar or two; any other length is dropped', () => {
+  const mk = (n) => ({ n: 1, notes: Array.from({ length: n }, (_, i) => (i % 3 === 0 ? 2 : -1)), inst: 'harp', tempo: 1, dyn: 2 });
+  const s = sanitize({ v: 2, pieces: [mk(8), mk(16), mk(12)], desk: { notes: mk(16).notes, inst: 'celesta', tempo: 3, dyn: 4 } });
+  assert.deepEqual(s.pieces.map((p) => p.notes.length), [8, 16]);
+  assert.equal(s.desk.notes.length, 16);
+});
+
 test('junk saves never crash and never lose the rest', () => {
   for (const raw of ['', 'nope', '{"v":99,"x":[1,', '[]', '"hi"', 'null', '{"v":3}', '{"v":0}', undefined, null, 42]) assert.deepEqual(parseSave(raw), freshSave(), String(raw));
   const junk = parseSave('{"v":2,"chapter":"zz","done":7,"progress":null}');
