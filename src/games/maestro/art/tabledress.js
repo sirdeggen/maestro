@@ -25,7 +25,7 @@ export function tableDress(w, h, { small = false } = {}) {
   // a music stand at each end: a tilted desk with a leaf of music, on a tall stem and three feet
   if (!small && w >= 900) for (const [x, s] of [[w * 0.045, 1], [w * 0.955, -1]]) {
     const sh = Math.min(h * 0.46, 190); const top = fy - sh;
-    o += g({ opacity: 0.55 }, line(x, top + 26, x, fy + 8, { stroke: '#C9A24B', strokeWidth: 4 })
+    o += g({ opacity: 0.38 }, line(x, top + 26, x, fy + 8, { stroke: '#C9A24B', strokeWidth: 4 })
       + path(`M${num(x - 34)} ${num(top + 24)}L${num(x + 34)} ${num(top + 24)}L${num(x + 28)} ${num(top - 22)}L${num(x - 28)} ${num(top - 22)}Z`, { fill: '#17100F', stroke: '#C9A24B', strokeWidth: 2 })
       + [0, 1, 2, 3].map((i) => line(x - 20, top - 12 + i * 9, x + 20, top - 12 + i * 9, { stroke: '#E3C27A', strokeWidth: 1.2, opacity: 0.6 })).join('')
       + path(`M${num(x - 26)} ${num(fy + 12)}L${num(x)} ${num(fy + 2)}L${num(x + 26)} ${num(fy + 12)}`, { fill: 'none', stroke: '#C9A24B', strokeWidth: 3, strokeLinecap: 'round' })

@@ -767,3 +767,15 @@
 .mx .barrow .plate.sel { filter: brightness(1.45) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); }
 .mx .barrow .plate.plus { opacity: 0.85; }
 .mx[data-size='s'] .barrow { margin-bottom: 2px; } .mx[data-size='s'] .barrow .plate { min-width: 0; flex: 1; min-height: 64px; }
+
+/* a phone's board header: Hear again is the speaker alone (its words stay for a screen reader) so the row has room */
+.mx[data-size='s'] .board-screen .topright [data-id='hear'] { min-width: 64px; padding: 0; }
+.mx[data-size='s'] .board-screen .topright [data-id='hear'] .plate-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a fitting card: three gold arcs of sound spread from the booth and a spotlight cone falls on the card */
+.mx .sound-ripple { position: absolute; left: 50%; top: 28%; width: 0; height: 0; pointer-events: none; z-index: 30; }
+.mx .sound-ripple b { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 4px solid #FFE9A8; border-bottom-color: transparent; border-left-color: transparent; transform: rotate(-45deg) scale(0.3); opacity: 0; animation: soundarc 1.2s ease-out forwards; box-shadow: 0 0 14px rgba(255, 224, 140, 0.7); }
+.mx .sound-ripple b:nth-child(2) { animation-delay: 0.18s; } .mx .sound-ripple b:nth-child(3) { animation-delay: 0.36s; }
+.mx .sound-ripple s { position: absolute; left: -90px; top: -70px; width: 180px; height: 300px; background: linear-gradient(180deg, rgba(255, 243, 214, 0.55), transparent 80%); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); mix-blend-mode: screen; animation: conefade 1.2s ease-out forwards; }
+@keyframes soundarc { 0% { opacity: 0; transform: rotate(-45deg) scale(0.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(-45deg) scale(2.1); } }
+@keyframes conefade { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }

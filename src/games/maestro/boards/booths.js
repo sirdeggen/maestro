@@ -57,6 +57,8 @@ export function createBoard(ctx, extras) {
     kit.place(`card:${card}`, b.x + (b.w - t.w) / 2, b.y + geo.bh * 0.12, { z: 10, scale: 0.9 });
     if (fits) {
       booths[i].lamp.classList.add('on');
+      // the sound made visible: gold arcs ripple out of the booth and a spotlight cone falls on the card
+      if (!ctx.app.reduced) { const rp = document.createElement('i'); rp.className = 'sound-ripple'; rp.innerHTML = '<b></b><b></b><b></b><s></s>'; b.el.appendChild(rp); setTimeout(() => rp.remove(), 1500); }
       setTimeout(() => { busy = false; ctx.commit({ card, slot: i }); ctx.reaction('fit'); synth.ui('place'); }, 650);
     } else {
       booths[i].lamp.classList.add('half');
