@@ -64,7 +64,7 @@ export function darkHall(W, H, o) {
     floor: { kind: 'parquet', y0: lip + 10, hy: lip - 80, fog: '#05030A', fogAmount: 0.85, tint: 'rgba(255,190,110,.2)', plank: 60 },
     floorY, wallY: lip, lip, tint: 'rgba(110,130,190,.18)', weather: 'dust',
     stage: { y: floorY - 70, spread: W * 0.3, cx: W * 0.5, s: 0.3 }, noSeats: true,
-    slots: L ? { audrey: [W * 0.6, floorY, 276], maestra: [W * 0.26, floorY, 400], wren: [W * 0.92, floorY, 170] } : { audrey: [W * 0.4, floorY, 230], maestra: [W * 0.72, floorY, 340], wren: [W * 0.92, floorY, 150] },
+    slots: L ? { audrey: [W * 0.6, floorY, 276], maestra: [W * 0.26, floorY, 372], wren: [W * 0.92, floorY, 170] } : { audrey: [W * 0.4, floorY, 230], maestra: [W * 0.72, floorY, 312], wren: [W * 0.92, floorY, 150] },
     emptyChairs: true,
   };
 }

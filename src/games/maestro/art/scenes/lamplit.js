@@ -44,6 +44,6 @@ export function lamplit(W, H, o, opts = {}) {
     floor: { kind: 'parquet', y0: wallY, hy: wallY - 100, fog: '#0A0A14', fogAmount: 0.8, tint: 'rgba(255,190,100,.3)', plank: 62 },
     floorY, wallY, tint: 'rgba(255,199,107,.22)', weather: 'dust',
     stage: { y: wallY + (floorY - wallY) * 0.5, spread: W * 0.3, cx: W * 0.5, s: L ? 0.3 : 0.26 },
-    slots: L ? { audrey: [W * 0.22, floorY, 276], maestra: [W * 0.5, floorY, 400], wren: [W * 0.86, floorY - 4, 184] } : { audrey: [W * 0.28, floorY, 230], maestra: [W * 0.6, floorY, 340], wren: [W * 0.88, floorY - 2, 156] },
+    slots: L ? { audrey: [W * 0.22, floorY, 276], maestra: [W * 0.5, floorY, 372], wren: [W * 0.86, floorY - 4, 184] } : { audrey: [W * 0.28, floorY, 230], maestra: [W * 0.6, floorY, 312], wren: [W * 0.88, floorY - 2, 156] },
   };
 }

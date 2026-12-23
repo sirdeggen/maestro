@@ -114,7 +114,7 @@ export function hall(W, H, o, opts = {}) {
     stage: { y: stageBack + stageH * 0.42, spread: openW * (L ? 0.38 : 0.4), cx, s: L ? 0.34 : 0.3 },
     // the podium: Audrey is seen from behind on it in the Hall and the concerts, and faces us from its top at the title and the resting scenes
     audrey: { x: cx, base: lip - (L ? 34 : 24), podiumTop: lip - (L ? 64 : 54), h: L ? H * 0.34 : H * 0.28 },
-    slots: L ? { audrey: [W * 0.3, floorY - 6, 276], maestra: [W * 0.62, floorY - 6, 400], wren: [W * 0.8, floorY - 8, 176] } : { audrey: [W * 0.3, floorY - 6, 230], maestra: [W * 0.7, floorY - 6, 340], wren: [W * 0.84, floorY - 8, 150] },
+    slots: L ? { audrey: [W * 0.3, floorY - 6, 276], maestra: [W * 0.62, floorY - 6, 372], wren: [W * 0.8, floorY - 8, 176] } : { audrey: [W * 0.3, floorY - 6, 230], maestra: [W * 0.7, floorY - 6, 312], wren: [W * 0.84, floorY - 8, 150] },
     openRect: { l: openL, r: openR, top: archTop, bottom: stageBack },
   };
 }

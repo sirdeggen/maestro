@@ -38,6 +38,6 @@ export function storm(W, H, o) {
     floorY, wallY, tint: 'rgba(157,180,255,.26)', weather: 'storm', lightning: true, petals: false,
     rain: [[cx - domR, domCy - domR, domR * 2, domR]],
     stage: { y: wallY + (floorY - wallY) * 0.5, spread: W * 0.3, cx, s: L ? 0.3 : 0.26 },
-    slots: L ? { audrey: [W * 0.26, floorY, 276], maestra: [W * 0.6, floorY, 400], wren: [W * 0.9, floorY, 176] } : { audrey: [W * 0.3, floorY, 230], maestra: [W * 0.66, floorY, 340], wren: [W * 0.9, floorY, 150] },
+    slots: L ? { audrey: [W * 0.26, floorY, 276], maestra: [W * 0.6, floorY, 372], wren: [W * 0.9, floorY, 176] } : { audrey: [W * 0.3, floorY, 230], maestra: [W * 0.66, floorY, 312], wren: [W * 0.9, floorY, 150] },
   };
 }

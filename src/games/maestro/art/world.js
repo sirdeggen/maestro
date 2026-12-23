@@ -16,7 +16,7 @@ export const SIZES = { l: [1024, 768], p: [768, 1024] };
 export const FRAME = {
   audrey: { vb: [-110, -24, 220, 470], feet: 412, body: 415 },
   wren: { vb: [-110, -24, 220, 470], feet: 412, body: 415 },
-  maestra: { vb: [-140, -24, 280, 730], feet: 664, body: 668 },
+  maestra: { vb: [-140, -24, 280, 610], feet: 556, body: 560 },
   back: { vb: [-110, -24, 220, 470], feet: 412, body: 415 },
   seated: { vb: [-150, -34, 300, 460], feet: 392, body: 392 },
 };
@@ -42,9 +42,9 @@ const TIERS = {
   flute: [1, -0.27], clarinet: [1, -0.12], horn: [1, 0.12], trumpet: [1, 0.325],
   timpani: [2, -0.2], triangle: [2, 0.225],
 };
-export function seatPlan(stage, W, o) {
+export function seatPlan(stage, W, o, squeeze = 1) {
   const L = o === 'l';
-  const openW = stage.spread / (L ? 0.38 : 0.4);
+  const openW = stage.spread / (L ? 0.38 : 0.4) * squeeze;
   const k = L ? 1 : 1.12;
   const out = {};
   for (const [id, [tier, t]] of Object.entries(TIERS)) {
@@ -84,7 +84,11 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   const state = { place, o, W, H, scene, el, figs, els: {}, atmos: null };
 
   const mid = el.querySelector('.w-mid');
-  state.plan = seatPlan(scene.stage, W, o);
+  // In a story scene the players sit a little closer together so that Audrey and Maestra stand at the stage
+  // edges and never hide a player; at the resting scene, the Hall and the concerts the plan is the full width.
+  const L0 = o === 'l';
+  const storyEdges = place !== 'dark-hall' && cast.some((c) => c.who === 'maestra');
+  state.plan = seatPlan(scene.stage, W, o, storyEdges ? (o === 'l' ? 0.72 : 0.6) : 1);
   state.drawSeats = (list, arriving = null, poses = {}) => {
     // players seated on the stage, in the middle ground, back row first
     const plan = state.plan;
@@ -100,11 +104,14 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   state.drawSeats(seats);
 
   const place1 = (who, poseName, slot, opts = {}) => {
-    const [sx, base, h] = opts.at === 'podium' && scene.audrey ? [scene.audrey.x, scene.audrey.podiumTop ?? scene.audrey.base + 2, scene.audrey.h * 1.04] : slot;
+    const [sx0, base, h] = opts.at === 'podium' && scene.audrey ? [scene.audrey.x, scene.audrey.podiumTop ?? scene.audrey.base + 2, scene.audrey.h * 1.04] : slot;
+    let sx = sx0;
     let kind = 'audrey'; let inner = '';
     if (who === 'audrey') inner = audreyFront(poseName, { cast: CAST.audrey });
     else if (who === 'maestra') { kind = 'maestra'; inner = maestra(poseName); }
     else if (who === 'wren') { kind = 'wren'; inner = wren(poseName); }
+    const edge = storyEdges && opts.at !== 'podium' ? (who === 'audrey' ? W * (L0 ? 0.125 : 0.19) : who === 'maestra' ? W * (L0 ? 0.875 : 0.81) : null) : null;
+    if (edge != null) sx = edge;
     const dim = opts.dim ? 'dim' : '';
     const fe = figureEl(kind, inner, { x: sx + (opts.dx || 0), base: base + (opts.dy || 0), h: h * (opts.scale || 1), cls: `who-${who} ${dim}` });
     const f = FRAME[kind]; const kk = h * (opts.scale || 1) / f.body; const F = (f.feet - f.vb[1]) * kk;

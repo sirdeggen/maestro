@@ -70,7 +70,7 @@ export function dusk(W, H, o) {
   const front = footlights(W, floorY + 14, L ? 12 : 9)
     + tabCurtain(-1, W, H * 0.9, { width: cw }) + tabCurtain(1, W, H * 0.9, { width: cw }) + valance(W, 64)
     + `<rect width="${W}" height="${H}" fill="url(#vignette)"/>`;
-  const foreground = blossomVase(W * (L ? 0.13 : 0.16), floorY + 10, L ? 1.15 : 1.0);
+  const foreground = blossomVase(W * (L ? 0.225 : 0.3), floorY - 4, L ? 0.62 : 0.55);
   let light = '';
   winX.forEach((cx, i) => {
     const fx = cx + (L ? 150 : 110); const fy = floorY + 4 + i * 6;
@@ -86,6 +86,6 @@ export function dusk(W, H, o) {
     floorY, wallY, tint: 'rgba(120,140,220,.28)', weather: 'rain', petals: true,
     rain: winX.map((cx) => [cx - ww / 2, wy, ww, wh]),
     stage: { y: wallY + (floorY - wallY) * 0.5, spread: W * 0.3, cx: W * 0.5, s: L ? 0.3 : 0.26 },
-    slots: L ? { audrey: [W * 0.3, floorY, 276], maestra: [W * 0.66, floorY, 400], wren: [W * 0.87, floorY - 6, 176] } : { audrey: [W * 0.3, floorY, 230], maestra: [W * 0.7, floorY, 340], wren: [W * 0.88, floorY - 4, 150] },
+    slots: L ? { audrey: [W * 0.3, floorY, 276], maestra: [W * 0.66, floorY, 372], wren: [W * 0.87, floorY - 6, 176] } : { audrey: [W * 0.3, floorY, 230], maestra: [W * 0.7, floorY, 312], wren: [W * 0.88, floorY - 4, 150] },
   };
 }

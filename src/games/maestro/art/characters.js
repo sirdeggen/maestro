@@ -108,21 +108,28 @@ const MAESTRA_POSE = {
   thinking: { l: [8, -38], r: [14, -150], head: 6, face: 'thinking' },
   listening: { l: [8, -38], r: [8, -38], head: 9, face: 'listening' },
 };
+/** Long tapered coat tails: the Deco elongation lives here, not in extra torso. */
+function tails() {
+  const c = '#15101A';
+  return path('M-40 340L-72 470Q-52 458 -34 400Z', { fill: c, stroke: C.champagne, strokeWidth: 1.2 })
+    + path('M40 340L72 470Q52 458 34 400Z', { fill: c, stroke: C.champagne, strokeWidth: 1.2 })
+    + path('M-40 340L-72 470Q-52 458 -34 400Z', { fill: 'url(#shade)' }) + path('M40 340L72 470Q52 458 34 400Z', { fill: 'url(#shade)' });
+}
 export function maestra(poseName = 'idle') {
   const P = MAESTRA_POSE[poseName] || MAESTRA_POSE.idle;
-  const sy = 124; const hipY = 330; const fc = FACE[P.face];
+  const sy = 124; const hipY = 300; const fc = FACE[P.face];
   const coat = '#15101A';
-  const armP = (side, [s, e]) => arm({ side, sx: 56, sy: sy + 8, s, e, L1: 108, L2: 94, w: 28, sleeve: coat, cuff: C.champagne, trim: C.champagne, skin: C.skin, handScale: 0.95 });
+  const armP = (side, [s, e]) => arm({ side, sx: 56, sy: sy + 8, s, e, L1: 98, L2: 84, w: 28, sleeve: coat, cuff: C.champagne, trim: C.champagne, skin: C.skin, handScale: 0.95 });
   const upper = g({ style: TR(0, hipY, 0) }, g({ class: 'breath' }, g({ transform: `translate(0 ${-hipY})` },
-    jacket({ sy, hw: 58, hem: 440, hemW: 70, color: coat, collar: C.ivory, lapel: C.champagne, buttons: 5, trim: C.champagne })
+    tails() + jacket({ sy, hw: 58, hem: 384, hemW: 66, color: coat, collar: C.ivory, lapel: C.champagne, buttons: 5, trim: C.champagne })
     + path('M-12 112L12 112L10 128L-10 128Z', { fill: C.skinShade })
-    + g({ style: `transform-origin:0 112px;${TR(0, 8, P.head)} scale(0.96)`, class: 'head' },
+    + g({ style: `transform-origin:0 112px;${TR(0, 8, P.head)} scale(1.14)`, class: 'head' },
       g({ transform: 'translate(0 0)' }, hairBack('bob', '#C9C6CF', 'adult')) + face({ kind: 'adult', ...fc, glasses: 'gold', iris: '#5C7C70' }) + hairFront('bob', '#C9C6CF', 'adult'))
     // spectacle chain
     + path('M-34 62C-42 120-20 140 0 142C20 140 42 120 34 62', { fill: 'none', stroke: C.gold, strokeWidth: 1.4, opacity: 0.0 })
     + armP(-1, P.l) + armP(1, P.r))));
   return `<g class="fig maestra pose-${poseName}">`
-    + legs({ hipY: 420, endY: 660, w0: 38, w1: 30, gap: 8, color: '#1B1620', shoeColor: '#0E0C0E' })
+    + legs({ hipY: 364, endY: 556, w0: 38, w1: 30, gap: 8, color: '#1B1620', shoeColor: '#0E0C0E' })
     + upper
     + '</g>';
 }

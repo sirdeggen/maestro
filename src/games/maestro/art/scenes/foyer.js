@@ -49,6 +49,6 @@ export function foyer(W, H, o) {
     floor: { kind: 'marble', y0: wallY, hy: wallY - 90, fog: '#0C1220', fogAmount: 0.7, tint: 'rgba(150,180,220,.25)', plank: 190, sheen: 'rgba(200,220,255,.3)' },
     floorY, wallY, tint: 'rgba(191,212,230,.22)', weather: 'snow', snowBottom: 0.56,
     rain: null, stage: { y: wallY + 40, spread: 0, cx, s: 0 }, noSeats: true,
-    slots: L ? { audrey: [W * 0.56, floorY, 276], maestra: [W * 0.3, floorY, 400], wren: [W * 0.86, floorY, 176] } : { audrey: [W * 0.5, floorY, 230], maestra: [W * 0.26, floorY, 340], wren: [W * 0.84, floorY, 150] },
+    slots: L ? { audrey: [W * 0.56, floorY, 276], maestra: [W * 0.3, floorY, 372], wren: [W * 0.86, floorY, 176] } : { audrey: [W * 0.5, floorY, 230], maestra: [W * 0.26, floorY, 312], wren: [W * 0.84, floorY, 150] },
   };
 }
