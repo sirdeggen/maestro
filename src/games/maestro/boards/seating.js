@@ -90,19 +90,23 @@ export function createBoard(ctx, extras) {
     const many = rules.length > 5; rulePanel.classList.toggle('many', many);
     rulePanel.classList.toggle('overlay-mode', S); rulesBtn.hidden = !S; if (!S) rulePanel.classList.remove('open');
     const panelW = S ? 0 : many ? 336 : P ? 248 : 246;
-    const tok = mode === 'S' ? 60 : 72;
+    let tok = mode === 'S' ? 60 : 72;
     let perRow; let trayH; let cell; let x0; let y0; let tx; let ty; let tw;
     if (Lm) {
       // wide table: the wings are a column of chips at the left, the plan in the middle, the rules at the right
       perRow = 3; tw = perRow * (tok + 8) + 8; tx = 16; ty = 40;
       trayH = Math.ceil(players.length / perRow) * (tok + 8) + 12;
-      cell = Math.floor(Math.min((h - 72) / R, (w - panelW - tw - 90) / Cc, 104));
+      cell = Math.floor(Math.min((h - 72) / R, (w - panelW - tw - 90) / Cc, 150));
+      // a big table gets bigger chairs and bigger players on them
+      tok = Math.max(72, Math.min(92, Math.round(cell * 0.66))); tw = perRow * (tok + 8) + 8;
+      trayH = Math.ceil(players.length / perRow) * (tok + 8) + 12;
+      cell = Math.floor(Math.min((h - 72) / R, (w - panelW - tw - 90) / Cc, 150));
       const planW = cell * Cc;
       x0 = tx + tw + Math.max(24, (w - tx - tw - panelW - planW - 24) / 2); y0 = 34;
     } else {
       perRow = Math.max(1, Math.floor((w - 28) / (tok + 8)));
       trayH = Math.ceil(players.length / perRow) * (tok + 8) + 16;
-      cell = Math.floor(Math.min((h - trayH - 64) / R, (w - panelW - 40) / Cc, 96));
+      cell = Math.floor(Math.min((h - trayH - 64) / R, (w - panelW - 40) / Cc, 124));
       x0 = Math.max(18, (w - panelW - cell * Cc) / 2); y0 = 30; tx = 14; tw = w - 28;
     }
     const planW = cell * Cc; const planH = cell * R;
