@@ -533,6 +533,49 @@ P07 faders    3 valid settings          P15 cue      bars 8 and 16
 
 All ten are copied from `docs/design/solvers.mjs` and the checks in `verify.mjs`. The searchers (`solveSeating`, `solvePhrases`) stay in `test/support/` only.
 
+### 4.0 The shared facts
+
+The ten chairs (carry is how well a voice cuts through at the same dynamic mark; "gentle" and "loud" are the two flags the shadow rule reads; `how` is how its sound begins, for P03):
+
+<!-- GEN:instruments -->
+| Chair | Name | Family | Begins by | Carry | Gentle / loud | Player | Home note |
+|---|---|---|---|---|---|---|---|
+| 1 | Violin | Strings | bowed | +0 | - | mia | MIDI 69 |
+| 2 | Cello | Strings | bowed | +0 | - | luke | MIDI 57 |
+| 3 | Harp | Strings | plucked | -1 | gentle | bella | MIDI 72 |
+| 4 | Flute | Woodwinds | blown | -1 | gentle | olivia | MIDI 72 |
+| 5 | Clarinet | Woodwinds | blown | +0 | - | hugh | MIDI 67 |
+| 6 | French horn | Brass | blown | +1 | loud | tristan | MIDI 60 |
+| 7 | Trumpet | Brass | blown | +2 | loud | mommy | MIDI 72 |
+| 8 | Timpani | Percussion | struck | +1 | loud | daddy | MIDI 48 |
+| 9 | Piano | Keyboard | struck | +0 | - | maestra | MIDI 64 |
+| 10 | Triangle | Percussion | struck | +1 | - | wren | MIDI 96 |
+<!-- /GEN:instruments -->
+
+Tempo words (they tile 40 to 208 beats per minute, so every speed has exactly one word) and dynamic marks (one step is 4 dB at the mixer; "effective level" is level plus carry):
+
+<!-- GEN:tempo -->
+| Word | Beats per minute | Means |
+|---|---|---|
+| Largo | 40–59 | broad and slow |
+| Larghetto | 60–65 | a little broad |
+| Adagio | 66–75 | at ease |
+| Andante | 76–107 | walking |
+| Moderato | 108–119 | moderate |
+| Allegro | 120–155 | cheerful and quick |
+| Vivace | 156–167 | lively |
+| Presto | 168–208 | very fast |
+
+| Mark | Word | Means | Level |
+|---|---|---|---|
+| pp | pianissimo | very soft | 1 |
+| p | piano | soft | 2 |
+| mp | mezzo piano | a little soft | 3 |
+| mf | mezzo forte | a little loud | 4 |
+| f | forte | loud | 5 |
+| ff | fortissimo | very loud | 6 |
+<!-- /GEN:tempo -->
+
 ### 4.1 Board layouts and rules of each puzzle
 
 Pieces in the tray are always laid out in the order of the data (a fixed, deliberately mixed order, so the first thing on the left is never the answer). All text on pieces is Andika Bold 18 px or more with the picture beside it (instrument cards carry a drawing of the instrument and its name).
