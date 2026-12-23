@@ -3,7 +3,7 @@
 import { audreyFront, maestra, wren } from './characters.js';
 import { CAST } from '../../../cast.js';
 
-const VB = { audrey: '-104 -22 214 290', wren: '-104 -22 214 290', maestra: '-122 -26 244 330' };
+const VB = { audrey: '-104 -22 214 290', wren: '-104 -22 214 290', maestra: '-104 -26 208 262' };
 
 export function bust(kind, pose = 'idle', { flip = false } = {}) {
   const inner = kind === 'audrey' ? audreyFront(pose, { cast: CAST.audrey }) : kind === 'wren' ? wren(pose) : maestra(pose);

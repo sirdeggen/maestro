@@ -8,6 +8,7 @@ import { backdrop, lightRay } from '../art/backdrop.js';
 import { puzzleById, initState, sanitizeState, applyMove, puzzleIssues, planMoves, hintVars, fillHint, LOGIC } from '../puzzles/logic.js';
 import { FINALE } from '../puzzles/data.js';
 import { createKit } from '../boards/kit.js';
+import { tableDress } from '../art/tabledress.js';
 import { solved as markSolved } from '../story/director.js';
 
 const BOARD_MODULES = {
@@ -235,6 +236,12 @@ export function boardScreen(app, { puzzle, onNext }) {
   }
 
   // ---- layout ---------------------------------------------------------------------------------------------------
+  let dressEl = null;
+  function dress(w, h, m) {
+    if (!dressEl) { dressEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); dressEl.setAttribute('class', 'dress'); dressEl.setAttribute('aria-hidden', 'true'); table.prepend(dressEl); }
+    dressEl.setAttribute('viewBox', `0 0 ${w} ${h}`); dressEl.setAttribute('width', w); dressEl.setAttribute('height', h);
+    dressEl.innerHTML = tableDress(w, h, { small: m === 'S' });
+  }
   function layout() {
     const m = mode();
     screen.dataset.mode = m;
@@ -242,6 +249,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     requestAnimationFrame(() => {
       if (!alive) return;
       const b = table.getBoundingClientRect();
+      dress(Math.floor(b.width), Math.floor(b.height), m);
       board?.layout?.(Math.floor(b.width), Math.floor(b.height), m);
       board?.render?.(); lampsOf();
     });
