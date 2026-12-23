@@ -847,7 +847,7 @@ Two families only. Installed from `npm pack` in a temp folder, files copied to `
 
 Licences: copy each package's `LICENSE` to `public/fonts/OFL-poiret-one.txt` and `OFL-andika.txt`; delete `fredoka-700.woff2`, `OFL.txt` and every `Fredoka` reference. In `public/sw.js` replace `'/fonts/fredoka-700.woff2'` in `REQUIRED` with the three new paths, and confirm each is in `dist/` (the gate fails the service worker if one is missing).
 
-Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. Longest line of the game ("The strings sit at the front. Some are bowed, and some are plucked." is a fact line; the longest spoken instruction is P06's prompt, 88 characters) must be tested in every text holder at every viewport: the caption plate grows to three lines before it ever clips; never an ellipsis.
+Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. Longest line of the game ("The strings sit at the front. Some are bowed, and some are plucked." is a fact line; the longest line of the whole game is P06's prompt, 86 characters) must be tested in every text holder at every viewport: the caption plate grows to three lines before it ever clips; never an ellipsis.
 
 ### 6.3 Layout system
 
@@ -1008,7 +1008,7 @@ The table is 62 percent of the width and 58 percent of the height in landscape (
 ```
 booths  L: [booth1][booth2][booth3][booth4]   cards in a tray under them
         P: same row, 4 booths 130 wide; tray in one row beneath (cards 96)
-sort    L: four hoops in a 2x2... no: one row of four hoops (200) above; ten cards in two rows of five below
+sort    L: one row of four hoops (200) above; ten cards in two rows of five below
         P: hoops 2x2 (170) above; cards in two rows of five (84) below
 seating L: stage plan (rows as arcs) 64% left; rule cards stacked 36% right; tray of players at the bottom strip
         P: stage plan on top 62%; rule cards in two columns below; tray as a bottom strip
@@ -1110,7 +1110,94 @@ LANDSCAPE                                              PORTRAIT
 
 - **App icon (512, 192, maskable 512, apple-touch 180)**: `--black` square; a half-disc of burgundy velvet at the bottom centre (radius 150); eleven champagne rays from its horizon fanning to the top corners; a diagonal ivory baton from the lower left to the upper right with a gold tip; from the baton's tip hangs a small steel **triangle** on a thread. No text. The maskable version keeps all elements inside the central 80 percent.
 - **`public/favicon.svg`**: the same, simplified to the rays, the half-disc and the triangle, on a black rounded square.
-- **Hub tile** (`meta.js`, 160 by 150): the same picture with the sun rays and a gold baton, viewBox `0 0 160 150`, inline SVG, `tone` changed from `ochre` to `plum` if the hub supports it (otherwise unchanged).
+- **Hub tile** (`meta.js`, 160 by 150): the same picture with the sun rays and a gold baton, viewBox `0 0 160 150`, inline SVG; `tone` stays `ochre`.
 - **`scripts/make-icons.mjs`** draws this with its own rasteriser (it does not need a new dependency; keep the existing helpers `create`, `blend`, `fillSolid`); remove the old wooden style (its `PAPER`, `BIRCH`, `OAK`, `WALNUT`, `SAGE`, `OCHRE` colours).
 - **Manifest and head**: `theme_color` and `background_color` `#0B0A0C`; `<meta name="theme-color" content="#0B0A0C">`; `html, body` background `#0B0A0C`; description: "Maestro: a calm music game. Audrey learns to conduct a concert hall, one listening puzzle at a time." `README.md` updated to say what the game is.
+
+## 7. Sound spec
+
+Quiet, warm, a character of its own: the sound of a hall before the concert. Everything goes through `withMix(audio, (ctx, dest, t) => ...)`. The recordings are played exactly as today (`concert/library.js`, `armConcert`, `songTimeAt`). Everything else is synthesized in the browser. Nothing here may use `Math.random()` for anything a test depends on (use the seeded `mulberry32` in `music/rng.js`; only the dust, snow and grain may be unseeded).
+
+### 7.1 Mixer chain
+
+`withMix` gives `dest`. The game builds once per context: `bus` (gain 0.9) into a `DynamicsCompressor` (threshold -18 dB, knee 12, ratio 3, attack 0.01 s, release 0.25 s) into `dest`. Voices connect to `bus`; the recording's own gain node connects to `bus` too. While the narrator speaks, `bus` ducks to 0.5 over 150 ms and returns over 400 ms when the line ends or is cut off (the old `DUCK`). A Sound switch (Sound on or off) controls the ambient bed and the little UI sounds; instrument voices and the recordings still play when it is off (they are the game). Voice (narration) has its own switch. The game is fully playable with both off.
+
+**Level to gain** (the puzzles' "heard" rule is literally this): `dB = -32 + 4 * (level - 1) + 4 * carry` relative to each voice's own normalised peak (-6 dBFS at 0 dB). So one dynamic step is 4 dB, and one unit of carry equals one step. Examples: flute at ff = -16 dB, trumpet at p = -20 dB. Master trim -3 dB.
+
+### 7.2 The ten voices
+
+One module, `music/voices.js`, exports `play(id, ctx, dest, t, { midi, dur, level, vel = 1 })` and `stopAll()`. Each voice returns its nodes to a pool so `stopAll()` can fade them in 30 ms. A shared 1.2 s noise bed (the idea of the old `noiseBed`) feeds every breath and click.
+
+| Voice | Recipe |
+|---|---|
+| **violin** | two sawtooth oscillators detuned -5 and +5 cents into two peaking filters (650 Hz +6 dB Q 2; 1800 Hz +4 dB Q 2), then a low-pass at `1800 + 500 * level` Hz. Envelope: 80 ms linear attack, sustain, 180 ms release. Vibrato: 5.5 Hz, 7 cents, starting after 160 ms and fading in over 300 ms. A 60 ms burst of band-passed noise at 4 kHz (gain 0.02) for the bow. |
+| **cello** | two sawtooth at -6 and +6 cents, low-pass `900 + 350 * level` Hz, a peaking filter at 220 Hz +5 dB. Attack 110 ms, release 220 ms. Vibrato 4.8 Hz, 8 cents, after 220 ms. |
+| **harp** | five sine partials at ratios 1, 2, 3, 4, 5.02 with amplitudes 1, .5, .3, .18, .1 and exponential decays of 1.8, 1.1, .7, .45, .3 s (all scaled by `1 - (midi - 60) / 80`); a 12 ms high-passed noise pluck at 2 kHz (gain 0.08). No sustain: it decays however long the note is; a note shorter than 0.4 s is damped over 150 ms. |
+| **flute** | sine at the fundamental, 2nd partial at .12, 3rd at .05; breath: band-passed noise at 2.2 kHz Q .8, gain 0.05 rising over the attack; attack 90 ms; vibrato 5 Hz, 6 cents, after 250 ms; low-pass 3.2 kHz. |
+| **clarinet** | a `PeriodicWave` with the odd harmonics 1, 3, 5, 7, 9, 11 at amplitudes 1/n; low-pass `1300 + 250 * level` Hz; attack 45 ms; breath noise gain .01. |
+| **horn** | sawtooth through a low-pass sweeping from 400 Hz to `700 + 300 * level` Hz over the 150 ms attack, plus a sine at the fundamental (.3); attack 140 ms, release 250 ms; no vibrato. |
+| **trumpet** | sawtooth plus a square at .3; low-pass sweeping from 900 Hz to `3200 + 400 * level` over 60 ms (the brassy blat); a peaking filter at 1.2 kHz +5 dB; pitch scoop of -30 cents to 0 over 50 ms; attack 40 ms. |
+| **timpani** | a sine whose pitch starts at 1.35 times the note and falls to it in 90 ms, with an exponential amplitude decay of time constant 1.1 s; a second partial at 1.5 times (.25, 0.5 s decay); a 20 ms band-passed noise thump at 180 Hz Q 1.2. A roll is the same hit repeated every 80 ms. |
+| **piano** | partials 1 to 8 at amplitudes 1, .62, .4, .28, .18, .12, .08, .05, partial n at `n * f * sqrt(1 + B * n^2)` with `B = 0.0004 * (midi - 21) / 87`; decay of partial n = `(1.6 - 0.6 * (midi - 21) / 87) / (1 + 0.45 * n)` s; a 4 ms noise click at 3 kHz (.06) for the hammer; release 250 ms when the note ends. |
+| **triangle** | five sine partials at 1250 Hz times 1, 2.76, 5.4, 8.93, 13.34 with amplitudes 1, .7, .5, .35, .2 and decays of 3.6, 2.6, 1.8, 1.2, .8 s; a 5 ms high-passed noise click (6 kHz, .1). The triangle has one pitch: its `midi` is ignored. |
+| **celesta** (not a chair: used for the music boxes in P08, the cards of P11, solved-chimes and the Music Desk's tick) | sine partials 1, 2.01, 3.99 at 1, .25, .12 and decays 1.1, .5, .25 s. |
+
+**UI sounds** (all at or below -24 dBFS): *pick* a 180 ms band-passed noise at 1.2 kHz, gain .02; *place (brass click)* sines at 2100 and 3400 Hz, 60 ms; *solved chime* celesta C6 then E6, 90 ms apart; *tock* (Tick) sine falling 220 to 140 Hz in 70 ms; *beat tick* 25 ms of noise high-passed at 2.5 kHz; *accent tick* a sine at 880 Hz, 40 ms; *page turn* a 300 ms soft noise sweep from 800 to 2500 Hz, gain .02.
+
+### 7.3 The ear puzzles are fair only if the voices are
+
+The ear is the test in chapters 1 and 5, and nobody can listen to a unit test, so `scripts/voice-check.mjs` (Playwright, headless, one browser) renders each voice in an `OfflineAudioContext` (44.1 kHz, 2 s, level 4, at its home note) and measures: **attack time** (10 to 90 percent of the RMS envelope in 10 ms windows), **spectral centroid** (mean over 0.3 to 1.2 s), **sustain ratio** (RMS at 1.0 to 1.2 s over peak RMS), **noisiness** (spectral flatness), and the **even-to-odd harmonic energy ratio**. Targets (tune the recipe, never the target):
+
+| Voice | Attack | Centroid | Sustain ratio | Other |
+|---|---|---|---|---|
+| violin | 60 to 120 ms | 1.6 to 2.8 kHz | at least 0.8 | |
+| cello | 80 to 150 ms | 0.5 to 1.1 kHz | at least 0.8 | |
+| harp | 15 ms or less | 0.8 to 1.8 kHz | 0.35 or less | |
+| flute | 70 to 130 ms | 1.2 to 2.2 kHz | at least 0.8 | flatness at least 0.02 |
+| clarinet | 30 to 80 ms | 0.9 to 1.8 kHz | at least 0.8 | even/odd 0.25 or less |
+| horn | 110 to 180 ms | 0.5 to 1.2 kHz | at least 0.8 | |
+| trumpet | 25 to 60 ms | 1.8 to 3.4 kHz | at least 0.8 | |
+| timpani | 8 ms or less | 0.15 to 0.6 kHz | 0.25 or less | |
+| piano | 8 ms or less | 0.5 to 1.8 kHz | 0.25 to 0.7 | |
+| triangle | 5 ms or less | 3.5 kHz or more | at least 0.4 | |
+
+Then a nearest-neighbour classifier on the z-scored features must name every voice correctly at three pitches (-5, 0, +3 semitones from home) and two levels (3 and 5), and no two voices may be closer than 0.6 in z-score distance. The script prints the table; the test fails otherwise. The ten peaks must all be within 4 dB of each other at level 4 so that loudness is never the clue.
+
+### 7.4 What each puzzle plays
+
+| Use | What plays |
+|---|---|
+| **Hall call** (booths, peel cards, Hall taps) | a short call in the instrument's home register: notes at 0, 4, 7 and 12 semitones above its home note, 1, 1, 1 and 2 beats at 100 bpm (the timpani: the tonic for 1.5 beats then the fifth for 2; the triangle: ting, ting, ting; the harp: a rippled chord, 0, 4, 7, 12, 7). Data in `music.mjs` as `CALL`. Level 4. |
+| **P03 cards** | the hall call |
+| **P04 to P06** ("Hear the orchestra") | one sustained C major chord (C, E, G) from every seated player in its own octave, level 4; a player in a shadow is attenuated by 12 dB and its lamp dims |
+| **P07, P13 phrases** | the phrase plays the first four bars of the Aurelia tune (phrase A then B), the soloist carrying the melody (the soloist plays the tune; the others play held chord tones C, E, G, C), at the faders' levels |
+| **P08 boxes** | phrase A of the Aurelia tune in celesta at the box's tempo (44, 70, 92, 132 and 184 bpm) |
+| **P09 scenes** | phrase A looped in a voice per scene (cat: celesta; hare: trumpet; heron: clarinet; gull: violin) at the dials' tempo and mark. Detent tempos: Largo 50, Larghetto 62, Adagio 70, Andante 92, Moderato 114, Allegro 138, Vivace 162, Presto 184 |
+| **P10 ribbon** | a woodblock tick on every beat: strong beats an accent tick at 880 Hz and level 5, medium level 4, weak level 3 (beat tick); at 100 bpm; plus a celesta note on strong beats |
+| **P11 cards** | the phrase in celesta at 100 bpm |
+| **P12 portraits** | tap a portrait: the first six seconds of that composer's recording through `createLibrary`, faded in 300 ms, out 400 ms (optional; a silent portrait is fine) |
+| **P14 strips** | `LAYERS` in `music.mjs` (eight beats at 100 bpm, C major) at level 4; a strip alone, or all five |
+| **P15 preview and piece** | the Aurelia finale (below) |
+
+### 7.5 The Aurelia tune and the finale
+
+**The tune** is three two-bar phrases, eight quarter notes each, MIDI numbers (C4 = 60):
+
+```
+A = 60 64 67 64 | 62 65 64 60      ends on C  (home)
+B = 67 71 74 71 | 69 72 71 67      ends on G  (away)
+C = 69 72 76 72 | 65 69 67 64      ends on E  (nearly home)
+```
+
+**The finale** (`FINALE` in `puzzles.mjs`): sixteen bars of 4/4 at 100 bpm, 38.4 s. Chords by bar (C = C E G, G = G B D, Am = A C E, F = F A C): C G | G C | Am F | C G | G C | Am F | C G | C | (rest). The tune sections: bars 1 to 2 A, 3 to 4 B (violin); bars 5 to 6 C, 7 to 8 A (flute, an octave up); bars 9 to 10 B, 11 to 12 C (trumpet); bars 13 to 14 A (trumpet, an octave up); bar 15 a held C chord; bar 16 silence, in which Wren's ting rings. Roles: the **violin** plays the tune in bars 1 to 4 and held chord tones afterward; the **cello** bass roots, whole notes; the **harp** eighth-note arpeggios of the bar's chord; the **flute** the tune in bars 5 to 8 and a doubling an octave above the trumpet in bars 9 to 14; the **clarinet** held chord thirds; the **horn** half notes on chord fifths from bar 10; the **trumpet** the tune from bar 9; the **timpani** the root on beats 1 and 3 from bar 12 (beat 1 only in bar 14); the **triangle** one ting at level 5 at the start of Wren's bar. Per-bar, per-player dynamic levels are `FINALE.bars[n].levels`; players absent from a bar's object are resting. Bar 15's chord lasts exactly the bar and releases in 300 ms; bar 16 is real silence (nothing sounding but the ting's ring).
+
+### 7.6 Ambient bed (Sound switch)
+
+- **Hall tone** (title, Hall, resting scenes): pink noise low-passed at 400 Hz at -44 dB with a 0.07 Hz tremolo of plus or minus 2 dB; every 25 to 40 s one soft "oboe A": two sines at 440 and 440.8 Hz, 600 ms attack, 2.5 s long, -42 dB, as an orchestra tuning in another room.
+- **Weather** (story scenes only): Spring rain (noise band-passed 3 to 7 kHz, slow random amplitude, -46 dB); The Fifth thunder (a 2.5 s low-passed noise swell at 120 Hz, -34 dB, with the soft flash), never more than once in 12 s; Nocturne and Night Music: nothing but the hall tone.
+- No ambient bed in boards, so that listening is not competing, and none in concerts.
+
+### 7.7 Voice (narration)
+
+Through `createSpeech(audio)`: `speak(text, { who })` with `who` as `narrator` (Maestra and narration), `audrey`, or `bella` for Wren. A line is spoken the moment it appears; a tap that advances cuts it off. `linesAhead()` returns the next three lines of the current beat (or the current puzzle's prompt and the first hint line) so they are made before they are needed, with each line's first sentence first (the existing `leadSentence` trick). A line never advances the story by itself. **RESPELL additions** (each to be checked by synthesising the line and transcribing it, as the existing list was; keep only the ones the check shows are needed): Maestra "Mice-tra", Aurelia "Aw-ree-lee-ah", Vale "Vail", Nocturne "Nok-turn", Largo "Lar-go", Larghetto "Lar-get-oh", Adagio "Ah-dah-jo", Andante "On-dahn-tay", Moderato "Mod-er-ah-toe", Allegro "Ah-leg-roh", Vivace "Vee-vah-chay", Presto "Press-toe", pianissimo "pee-ah-nee-see-mo", fortissimo "for-tee-see-mo", crescendo "kreh-shen-doh", diminuendo "dim-in-yoo-en-doh", timpani "tim-puh-nee", Mommy, Daddy and the cast names as they are today. Keep the existing four (Beethoven, Chopin, Maestro, CC BY-SA).
 
