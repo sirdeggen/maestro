@@ -48,10 +48,10 @@ export function programmeScreen(app, { back = 'title', page = 0, hallBack = null
       const k = pg.k; const ch = STORY[k + 1];
       if (k === 4) {
         const t = app.s.ting; const tl = t === 16 ? PROGRAMME.finale.silence : PROGRAMME.finale.other(t || 8);
-        return `<div class="pg"><div class="num">${k + 1}</div><h2 class="display">${ch.title}</h2><div class="comp">${ch.subtitle}</div><p>${PROGRAMME.finale.played}</p><p>${tl}</p><p class="by">${PROGRAMME.finale.closing}</p></div>`;
+        return `<div class="pg"><div class="orn">${miniSun(Math.min(15, app.s.solved.length), { w: 96, h: 50, glow: false })}</div><div class="num">${k + 1}</div><h2 class="display">${ch.title}</h2><div class="comp">${ch.subtitle}</div><p>${PROGRAMME.finale.played}</p><p>${tl}</p><p class="by">${PROGRAMME.finale.closing}</p></div>`;
       }
       const pc = pieceById(CHAPTER_PIECE[k]); const rec = recordingById(CHAPTER_PIECE[k]);
-      return `<div class="pg"><div class="num">${k + 1}</div><h2 class="display">${ch.title}</h2><div class="comp">${pc.composer}</div><p class="credit">${rec.title}. ${rec.performer}. ${rec.license}.</p><p>${choiceLine(k)}</p><p class="fact">${pc.fact}</p></div>`;
+      return `<div class="pg"><div class="orn">${miniSun(Math.min(15, app.s.solved.length), { w: 96, h: 50, glow: false })}</div><div class="num">${k + 1}</div><h2 class="display">${ch.title}</h2><div class="comp">${pc.composer}</div><p class="credit">${rec.title}. ${rec.performer}. ${rec.license}.</p><p>${choiceLine(k)}</p><p class="fact">${pc.fact}</p></div>`;
     }
     if (pg.id === 'pieces') {
       return `<div class="pg"><h2 class="display">My pieces</h2>${removed ? `<div class="undo-row"><span>${UI.free.removed}</span><button type="button" class="pback" data-id="putback">${icon('undo')}${UI.free.putBack}</button></div>` : ''}<div class="pieces">${app.s.pieces.map((pc, i) => `<div class="piece" data-i="${i}"><span class="emb">${icon(EMBLEMS[pc.emblem % 6])}</span><span class="pn">${UI.free.untitled.replace('{n}', pc.n)}</span><button type="button" class="pplay" data-id="play:${i}" aria-label="Play ${UI.free.untitled.replace('{n}', pc.n)}">${icon('play')}Play</button><button type="button" class="prem" data-id="remove:${i}" aria-label="Remove">${icon('remove')}${UI.free.remove}</button></div>`).join('')}</div></div>`;

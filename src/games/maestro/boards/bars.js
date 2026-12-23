@@ -22,16 +22,17 @@ export function createBoard(ctx, extras) {
     if (!geo) return;
     const r = cur(); const n = r.strength.length; const lines = ctx.state.lines[ctx.state.round];
     const perRow = n > 8 ? Math.ceil(n / 2) : n; const rows = Math.ceil(n / perRow);
-    const unit = Math.min(112, Math.floor((geo.w - 40) / perRow));
+    const unit = Math.min(150, Math.floor((geo.w - 40) / perRow));
     const startX = (geo.w - unit * perRow) / 2;
-    const rowH = Math.min(150, (geo.h - 60) / rows);
+    const rowH = Math.min(190, (geo.h - 56) / rows);
+    const barH = (s) => Math.round(Math.max(22, (rowH - 52)) * { 1: 0.34, 2: 0.64, 3: 1 }[s]);
     const hints = barHints(r, lines);
     let html = `<div class="bround">${rounds.length > 1 ? `Round ${ctx.state.round + 1} of ${rounds.length}` : ''}</div>`;
     for (let i = 0; i < n; i++) {
       const row = Math.floor(i / perRow); const col = i % perRow;
       const x = startX + col * unit; const y = 38 + row * rowH;
       const s = r.strength[i]; const isStart = lines.includes(i);
-      html += `<div class="bunit ${s === 3 ? 'strong' : s === 2 ? 'mid' : 'weak'}${hints.bumps.includes(i) ? ' bump' : ''}" data-i="${i}" style="left:${x}px;top:${y}px;width:${unit}px;height:${rowH - 8}px"><i class="bar" style="height:${H[s]}px"></i><span class="bl"></span>${hints.bumps.includes(i) ? '<em class="bumpmark" title="two strong beats in one bar">∩</em>' : ''}${s === 3 ? `<b class="lbl">${LABELS.bars.strong}</b>` : (i === 1 || (r.strength[i] === 1 && i === Math.min(n - 1, 1)) ? `<b class="lbl dimlbl">${LABELS.bars.weak}</b>` : '')}</div>`;
+      html += `<div class="bunit ${s === 3 ? 'strong' : s === 2 ? 'mid' : 'weak'}${hints.bumps.includes(i) ? ' bump' : ''}" data-i="${i}" style="left:${x}px;top:${y}px;width:${unit}px;height:${rowH - 8}px"><i class="bar" style="height:${barH(s)}px"></i><span class="bl"></span>${hints.bumps.includes(i) ? '<em class="bumpmark" title="two strong beats in one bar">∩</em>' : ''}${s === 3 ? `<b class="lbl">${LABELS.bars.strong}</b>` : (i === 1 || (r.strength[i] === 1 && i === Math.min(n - 1, 1)) ? `<b class="lbl dimlbl">${LABELS.bars.weak}</b>` : '')}</div>`;
       html += `<button type="button" class="gap${isStart ? ' set' : ''}${hints.lonely.includes(i) ? ' lonely' : ''}" data-id="gap:${i}" data-i="${i}" aria-label="Bar line before beat ${i + 1}" style="left:${x - 32}px;top:${y - 6}px;height:${rowH}px"><i></i>${hints.lonely.includes(i) ? '<u class="lonely-lantern"></u>' : ''}</button>`;
     }
     root.innerHTML = html;
