@@ -53,7 +53,7 @@ export function createBoard(ctx) {
   }
   function layout(w, h, mode) {
     const small = mode === 'S'; const port = mode === 'P';
-    const hs = small ? 84 : 170; const cw = small ? 64 : (port ? 84 : 90); const ch = small ? 80 : (port ? 104 : 112);
+    const hs = small ? 84 : 170; const cw = small ? 64 : (port ? 122 : 90); const ch = small ? 80 : (port ? 150 : 112);
     geo = { w, h, hs, cw, ch, small, port };
     hoops.forEach((hh) => kit.resize(`hoop:${hh}`, hs, hs));
     cards.forEach((c) => { const placed = Object.values(ctx.state.hoops).flat().includes(c); kit.resize(`card:${c}`, placed ? 56 : cw, placed ? 56 : ch); });

@@ -23,7 +23,7 @@ export function tableDress(w, h, { small = false } = {}) {
   o += line(14, ry, w - 14, ry, { stroke: 'url(#goldH)', strokeWidth: 3.4, opacity: 0.4 });
   for (let x = 14 + step / 2; x < w - 14; x += step) o += line(x, ry, x, fy, { stroke: '#C9A24B', strokeWidth: 3, opacity: 0.3 }) + circle(x, ry - 1, 4.5, { fill: '#E3C27A', opacity: 0.45 });
   // a music stand at each end: a tilted desk with a leaf of music, on a tall stem and three feet
-  if (!small) for (const [x, s] of [[w * 0.045, 1], [w * 0.955, -1]]) {
+  if (!small && w >= 900) for (const [x, s] of [[w * 0.045, 1], [w * 0.955, -1]]) {
     const sh = Math.min(h * 0.46, 190); const top = fy - sh;
     o += g({ opacity: 0.55 }, line(x, top + 26, x, fy + 8, { stroke: '#C9A24B', strokeWidth: 4 })
       + path(`M${num(x - 34)} ${num(top + 24)}L${num(x + 34)} ${num(top + 24)}L${num(x + 28)} ${num(top - 22)}L${num(x - 28)} ${num(top - 22)}Z`, { fill: '#17100F', stroke: '#C9A24B', strokeWidth: 2 })

@@ -70,7 +70,10 @@ export function createBoard(ctx, extras) {
 
   function layout(w, h, mode) {
     const small = mode === 'S';
-    const bw = small ? 80 : (n <= 2 ? 200 : 150); const bh = small ? 104 : 190; const cw = small ? 80 : (n <= 2 ? 132 : 120); const ch = small ? 100 : Math.round(cw * 1.22);
+    // booths and cards grow with the table, so a tall or wide table is not left mostly empty
+    const bw0 = n <= 2 ? 200 : 150; const cw0 = n <= 2 ? 132 : 120;
+    const f = small ? 1 : Math.max(0.92, Math.min(2.1, (h - 48) / (190 + 42 + cw0 * 1.22), (w - 40) / (n * bw0 + (n - 1) * 30)));
+    const bw = small ? 80 : Math.round(bw0 * f); const bh = small ? 104 : Math.round(190 * f); const cw = small ? 80 : Math.round(cw0 * f); const ch = small ? 100 : Math.round(cw * 1.22);
     const gap = Math.min(small ? 14 : 36, (w - 24 - n * bw) / Math.max(1, n - 1));
     const total = n * bw + (n - 1) * gap;
     const topPad = Math.max(10, (h - (bh + ch + 36)) / 2);
