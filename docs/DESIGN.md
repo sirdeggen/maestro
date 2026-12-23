@@ -847,7 +847,7 @@ Two families only. Installed from `npm pack` in a temp folder, files copied to `
 
 Licences: copy each package's `LICENSE` to `public/fonts/OFL-poiret-one.txt` and `OFL-andika.txt`; delete `fredoka-700.woff2`, `OFL.txt` and every `Fredoka` reference. In `public/sw.js` replace `'/fonts/fredoka-700.woff2'` in `REQUIRED` with the three new paths, and confirm each is in `dist/` (the gate fails the service worker if one is missing).
 
-Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. Longest line of the game ("The strings sit at the front. Some are bowed, and some are plucked." is a fact line; the longest line of the whole game is P06's prompt, 86 characters) must be tested in every text holder at every viewport: the caption plate grows to three lines before it ever clips; never an ellipsis.
+Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. The longest line of the whole game (P06's prompt, 86 characters) must be tested in every text holder at every viewport: the caption plate grows to three lines before it ever clips; never an ellipsis.
 
 ### 6.3 Layout system
 
@@ -1200,4 +1200,181 @@ C = 69 72 76 72 | 65 69 67 64      ends on E  (nearly home)
 ### 7.7 Voice (narration)
 
 Through `createSpeech(audio)`: `speak(text, { who })` with `who` as `narrator` (Maestra and narration), `audrey`, or `bella` for Wren. A line is spoken the moment it appears; a tap that advances cuts it off. `linesAhead()` returns the next three lines of the current beat (or the current puzzle's prompt and the first hint line) so they are made before they are needed, with each line's first sentence first (the existing `leadSentence` trick). A line never advances the story by itself. **RESPELL additions** (each to be checked by synthesising the line and transcribing it, as the existing list was; keep only the ones the check shows are needed): Maestra "Mice-tra", Aurelia "Aw-ree-lee-ah", Vale "Vail", Nocturne "Nok-turn", Largo "Lar-go", Larghetto "Lar-get-oh", Adagio "Ah-dah-jo", Andante "On-dahn-tay", Moderato "Mod-er-ah-toe", Allegro "Ah-leg-roh", Vivace "Vee-vah-chay", Presto "Press-toe", pianissimo "pee-ah-nee-see-mo", fortissimo "for-tee-see-mo", crescendo "kreh-shen-doh", diminuendo "dim-in-yoo-en-doh", timpani "tim-puh-nee", Mommy, Daddy and the cast names as they are today. Keep the existing four (Beethoven, Chopin, Maestro, CC BY-SA).
+
+## 8. Save schema and migration
+
+**Key:** `sparkle-games:maestro` (unchanged). **Version:** 2. The payload is JSON. Every field is validated by type and range on load; unknown fields are dropped; an invalid field becomes its default (it never throws and never discards the rest).
+
+```js
+{
+  v: 2,
+  chapter: 0,            // integer 0..5, an index into STORY (0 = prologue)
+  beat: 0,               // integer 0..beats.length-1 of that chapter: the next thing to show
+  solved: ['P01'],       // known puzzle ids, unique, in puzzle order
+  choices: { bow: 'point', lamp: 'wren', trumpet: 'ask', cold: 'scarf', 'bow-finale': 'share' },
+  mended: { bow: true, lamp: true, trumpet: true, 'bow-finale': true },
+  heard: ['vivaldi-spring'],   // the four recording ids and 'aurelia', unique
+  ting: 0,               // 0, or 1..16: the bar of Wren's ting once P15 is solved
+  puzzle: null,          // or { id: 'P05', state: { ... } } the board she is in the middle of
+  desk: { notes: [-1,-1,-1,-1,-1,-1,-1,-1], inst: 'celesta'|<chair id>, pad: false, tempo: 3, dyn: 4 },
+  pieces: [],            // up to 8 of { n, notes: [8 ints -1..4], inst, pad, tempo: 0..7, dyn: 1..6, emblem: 0..5 }
+  settings: { voice: true, sound: true },
+  t: 0                   // last save, ms since epoch
+}
+```
+
+Derived, never stored (so they cannot disagree): the **rays** are `solved.length`; the **seats** are the arrivals told in every beat before `(chapter, beat)` (so a seat appears when its arrival scene has played, even if the puzzle was solved a moment before the game closed); the **programme pages** come from `heard`, `choices`, `mended`, `ting`, `pieces`; the **pause** counter is in memory only.
+
+**Mid-puzzle restore.** `puzzle.state` is one small object per board, containing only ids, small integers and coordinates from the puzzle's own data. It is written after every placement, every dial change and every Undo, and it is restored when `beat` points at that puzzle and `puzzle.id` matches. It is sanitised against the puzzle data (an id must be one of its cards, a placement must be on one of its chairs, a level must be 1 to 6, a bar must be 1 to 16, and no id may be placed twice); anything invalid is simply dropped, and what remains is kept.
+
+| Board | `state` |
+|---|---|
+| booths, peel | `{ placed: [cardId | null, ...] }` in booth (strip) order |
+| sort | `{ hoops: { bowed: [ids], plucked: [ids], blown: [ids], struck: [ids] } }` (cards not listed are in the tray) |
+| seating | `{ placed: { id: [row, col] } }` |
+| faders | `{ phrase: 0, levels: [ { id: 1..6 } ] }` |
+| shelf | `{ order: [bpm | null, ...] }` |
+| moods | `{ set: { mood: [tempoWord, mark] } }` |
+| bars | `{ round: 0, lines: [ [beat indices], ... ] }` |
+| form | `{ round: 0, slots: [ ['A', null, ...] ] }` |
+| timeline | `{ order: [composerId | null, ...] }` |
+| cue | `{ bar: 0 }` |
+
+A solved puzzle clears `puzzle`, appends to `solved`, and moves `beat` to the scene that follows, so a reload after solving shows the done scene. A concert is not restored mid-piece: reload returns to its introduction (`beat` stays on the concert beat). A choice is saved the moment she makes it. The resting scene saves `beat` at itself, so Continue returns to the same three plates.
+
+**Continue and New game.** A save with `chapter` 0, `beat` 0, no `solved` and no `pieces` is "no save": the title shows **Begin**. Otherwise **Continue** (primary, with "Chapter N, Title", or "The Dark Hall" for the prologue) and **New game**, which asks once (section 6.9) and then writes a fresh save (it keeps `settings` and drops everything else, including `desk` and `pieces`, as the plate said it would).
+
+**Migration from v1.** v1 is `{ v: 1, difficulty: 'easy'|'medium', played: [pieceIds], finished: [pieceIds] }`. Load it with the old sanitiser rules (only the four known piece ids), then produce `freshSave()` with `heard = finished` (so the programme already knows which recordings she has heard) and nothing else: `difficulty` and `played` are dropped (the lanes are gone) and the story starts at the prologue. Do not write the migrated form back until something changes (so a reload before any action leaves her old data untouched). `finished` ids that are not one of the four are dropped.
+
+**Robustness (the gate attacks these).** `parseSave` returns `freshSave()` for: not a string, empty, a JSON error (`{"v":99,"x":[1,`), a non-object, an array, `v` neither 1 nor 2, or `v` above 2. A `v: 2` object with junk fields (`{"v":2,"chapter":"zz","done":7,"progress":null}`) loads as a fresh v2 save with its valid fields kept (none, here). `loadProgress` and `saveProgress` wrap `localStorage` in `try`: when storage throws (blocked, full), progress is held in memory for the session, nothing is shown to her, and the game plays on. Writes are debounced 250 ms, and flushed on `pagehide` and `visibilitychange` to hidden. Choosing New game while storage throws still works (memory only).
+
+## 9. Module plan and test plan
+
+### 9.1 What the repo looks like
+
+```
+src/main.js                      unchanged
+src/games/maestro/
+  game.js        mount(root, {audio, onHome}): builds the root, the router, lifecycle, shutdown
+  router.js      screen state machine; curtain transitions; reduced-motion fallbacks
+  state.js       the one store: load, derive (rays, seats, pages), autosave, subscribe
+  save.js        v2 schema, sanitize, migrate, storage wrappers (section 8)
+  meta.js        hub tile (new art)
+  pieces.js      composer facts only          speech.js   narrator + RESPELL additions
+  credits.js  audio-files.js  CREDITS.md  audio/*.mp3     UNTOUCHED (byte-identical)
+  story/
+    script.js    trimmed copy of docs/design/story.mjs (STORY, ARRIVE, PUZZLE_TEXT, HINTS, HALL, UI)
+    director.js  runs beats: scene, arrive, puzzle, concert, choice, rest, pause; writes state
+    scene.js     the caption plate, portraits, advancing taps, Hear again
+    hall.js      visit mode      programme.js  the booklet      pause.js
+  puzzles/
+    data.js      trimmed copy of docs/design/puzzles.mjs (PUZZLES, FINALE, music facts)
+    check.js     the ten pure checkers (section 4)
+    hints.js     rung 2 target finders and rung 3 "show me" plans (pure, tested)
+    boards/      booths sort seating faders shelf moods bars form timeline peel cue
+                 + shared: pieces.js (drag and tap-tap), table.js (frame, tray), lamps.js, undo.js
+  concert/
+    library.js   (was concert.js, unchanged)   clock.js  (songTimeAt etc. from play.js)
+    conduct.js   swellGain only                pulse.js  nearestBeat, pulseAt
+    listening.js the concert screen             finale.js the live finale
+  music/
+    theory.js    trimmed docs/design/music.mjs  voices.js  ten voices + celesta + UI sounds
+    schedule.js  schedule(notes, {bpm, levels, at})  ambient.js  rng.js  clock.js (performance.now fallback)
+  art/
+    palette.js defs.js motifs.js figure.js characters.js instruments.js floors.js light.js
+    atmosphere.js ui.js icons.js  scenes/{title,dark-hall,dusk-stage,lamplit-stage,storm-dome,moon-foyer,gala-hall}.js
+  desk/desk.js   the Music Desk       grownups.js   testhook.js  (window.__sparkleTest)
+  game.css       new, tokens from section 6
+scripts/play.mjs  scripts/voice-check.mjs  scripts/layout-check.mjs  scripts/make-icons.mjs (redrawn)
+test/support/solvers.js   (searchers from docs/design/solvers.mjs, tests only)
+docs/DESIGN.md  docs/design/*   (kept in the repo, they are the source of the data)
+```
+
+**Delete:** `art.js`, `pictures.js`, `hall.js`, `stage.js`, old `conduct.js`, `samples.js`, old `instruments.js`, old `lines.js`, old `save.js`, old `game.css`, `src/kit/wood.js`, `test/kit-wood.test.js`, `test/maestro-stage.test.js`, the Fredoka font and `public/fonts/OFL.txt`; the lane code in `play.js`; `medium` and `easyPeriod` from `charts.js`. Update `test/maestro*.test.js` to the new modules (keep the voice, library, clock and credit tests as they are).
+
+**Bundle.** Total JS under 900 kB (today 96 kB plus the voice engine); art and data add under 250 kB. No new runtime dependency.
+
+### 9.2 Order of work (a suggested sixty to ninety commits, one finished thing each)
+
+1. Fonts, tokens, `game.css` shell, Home button, empty title. 2. `save.js` v2 with tests. 3. `music/theory.js`, `schedule.js`, one voice at a time (each voice is its own commit, with its row in `voice-check`). 4. `puzzles/data.js`, `check.js`, each checker with its test. 5. Art kit: defs, motifs, gold, velvet, floors, light, atmosphere (one commit each, with a screenshot looked at). 6. Characters: Audrey (each pose a commit), Maestra, Wren, orchestra, Tick, audience. 7. Scenes: title, then one per chapter. 8. Story scene and director; prologue playable. 9. Boards in puzzle order, each with its hints. 10. Concerts and the finale. 11. Resting scene, choices, Hall, Programme. 12. Music Desk. 13. Grown-ups, Thanks, icons, `meta.js`, manifest, README. 14. `__sparkleTest`, `scripts/play.mjs`, the gate. 15. Four look-and-improve rounds on every scene in both orientations. 16. Defect sweep (section 9.5).
+
+### 9.3 `window.__sparkleTest` (in every build)
+
+A small read-only hook. It copies; it never mutates, never navigates, never moves a piece, and it does not exist as a shortcut for a player.
+
+```js
+window.__sparkleTest = {
+  version: 1,
+  state(),     // { screen, chapter, beat, canContinue, solvedCount, rays, seats: [ids],
+               //   line: { who, text } | null,
+               //   puzzle: null | { id, board, diff, placed: <the board's save state>, solved, done, hintRung } }
+               // screen: 'title' | 'story' | 'board' | 'choice' | 'concert' | 'rest' | 'hall'
+               //       | 'programme' | 'desk' | 'grownups' | 'confirm'
+  next(),      // null or { kind: 'tap' | 'drag' | 'wait', label, at: {x,y} | from: {x,y}, to: {x,y}, dueMs? }
+               // the one real pointer action that moves the game on from here. In a puzzle it follows
+               // the stored solution with the same rule as hint rung 2 (so it never disagrees with Help),
+               // choosing placements that keep what she has already placed.
+               // 'wait' means animation is settling: do nothing for dueMs.
+  plan(),      // the remaining actions of the current puzzle, positions as of now
+  rect(name),  // { x, y, w, h, cx, cy } in viewport pixels, or null. Names: 'home', 'begin', 'continue',
+               // 'newgame', 'newgame-keep', 'newgame-again', 'plate', 'hear', 'help', 'undo', 'next',
+               // 'hall', 'freeplay', 'programme', 'grownups', 'play', 'rest-stay', 'rest-next', 'rest-free',
+               // 'choice:<id>', 'card:<id>', 'booth:<n>', 'strip:<A..E>', 'hoop:<name>', 'chair:<r>,<c>',
+               // 'fader:<id>', 'notch:<id>:<level>', 'box:<bpm>', 'slot:<n>', 'gap:<n>', 'dial:<mood>:<tempo|vol>',
+               // 'niche:<n>', 'bar:<n>', 'flag'
+  solution(),  // a deep copy of the current puzzle's stored solution, for the test only
+};
+```
+
+All positions are fresh on each call (layouts animate and rotate). Timed things never block the hook: no puzzle has a clock; concerts and previews are started by `play` and are never needed to progress.
+
+### 9.4 `scripts/play.mjs` (the gate's contract)
+
+`export async function play({ page, shot, reload, assert, tap, drag, viewport, browser })` returns `{ solved: number >= 2, continued: true, reset: true }`. It uses **real pointer input** (`tap` and `drag` from the gate: mouse move, down, wait 40 ms, up), only the positions from `__sparkleTest`, and **never taps Home** (that navigates to another origin, and the gate fails on external requests). Four cells run it in parallel (Chrome and WebKit, landscape and portrait); the whole gate must finish in six minutes, so the script uses no concert (60 to 80 s) and no waiting longer than 400 ms between actions. Muted and suspended audio must not matter (nothing in a board waits on a sound).
+
+```
+1  shot('title'); assert there is a 'begin' and no 'continue'.
+2  tap begin. while state().screen is 'story': tap plate (wait 300 ms between taps; at most 60 taps).
+3  P01: while !state().puzzle.done: s = next(); if drag: drag(s.from, s.to); wait 450 ms. shot('p01').
+   tap next; story taps again to P02. P02 the same way. solved = state().solvedCount (2).
+4  Story to P03 (taps). Place one card by next(). Check state().puzzle.placed has exactly one entry. shot('p03').
+5  reload(). assert rect('continue') and no rect('begin'). tap continue.
+   assert state().puzzle.id === 'P03' and one card is still placed (restore), and the screen is 'board'.
+6  reload(). tap newgame; assert state().screen === 'confirm'; tap newgame-again;
+   assert state().solvedCount === 0 and the screen is 'story' (prologue).
+7  return { solved, continued: true, reset: true }.
+```
+
+If the first run shows a state the script does not expect, it throws with the state in the message (the gate prints it).
+
+### 9.5 Tests (`npm test`) and checks
+
+| File | What it proves |
+|---|---|
+| `test/puzzles.test.js` | each stored solution passes its checker; for seating, faders, moods, form and cue a second valid answer passes (take the middle one of the solver's list); named wrong answers fail with the expected rule (all mezzo-forte; trumpet in front of the flute in P05; a flag in bar 12; the cards of P11 in the order B A A); the solver counts equal the numbers in section 4 (using `test/support/solvers.js`); every puzzle has text; the ten arrivals are unique. |
+| `test/story.test.js` | a port of the verifier's text checks: every sentence at most twelve words (facts 17), no banned words, no ellipsis; every beat names a real puzzle, concert, arrival or choice; the story's puzzle order is the puzzle order. |
+| `test/save.test.js` | v2 round trip; v1 migration (`finished` becomes `heard`; `difficulty` gone; no write-back); the gate's junk strings; non-object, array, `v` 3; storage that throws on get and on set; every board's state sanitiser (an unknown card id dropped, a double placement dropped, an off-grid chair dropped, a level of 9 clamped away); eight pieces at most; derived seats for each `(chapter, beat)`. |
+| `test/music.test.js` | tempo words tile 40 to 208; dynamic gain table (4 dB a step); Aurelia phrases end on C, G, E; `schedule()` start times at each tempo word; the finale's per-bar `loud` and `entries` give exactly bars 8 and 16; the hall-call lengths. |
+| `test/voices.test.js` | with a fake `AudioContext` that records nodes: each of the eleven voices creates nodes, connects to the bus, schedules a stop, and `stopAll()` fades them; the level-to-gain mapping; the triangle ignores pitch. |
+| `test/concert.test.js` | the existing library, `armConcert`, clock and credit tests (moved, not rewritten); `swellGain` range; `pulseAt` on a known beat list. |
+| `test/hints.test.js` | for each board and each starting state in a small table, rung 2 returns a move that keeps her placements and appears in a valid solution; rung 3's plan, applied in order, solves the puzzle. |
+| `test/voice-*.test.js`, `test/audio-session.test.js`, `test/press.test.js`, `test/kit-*.test.js` (except wood) | unchanged. |
+| `scripts/voice-check.mjs` | section 7.3 (a browser, run by hand and before release; not in `npm test`). |
+| `scripts/layout-check.mjs` | a browser against `vite dev`, using the dev-only deep links (`?maestro=<screen>`) to open every screen at 1024 by 768, 768 by 1024, 1366 by 1024, 744 by 1133 and 390 by 844: no horizontal or vertical page scroll, every control at least 64 px (84 for main actions), no label touching or crossing its plate (measure text ranges against the plate box), the longest line in every text holder not clipped, no element past a screen edge. |
+| the gate | `npm run build && node ../sparkle-studio/qa/gate.mjs maestro`. |
+
+### 9.6 Acceptance checklist (the repeated defects, checked last)
+
+1. Every label at least 15 px (controls 18), text 24 or more, and no label crossing or touching its plate at any of the five viewports.
+2. Audrey is a quarter of the screen's height or more wherever the board allows it, and is the same girl everywhere: golden-blonde ponytail, burgundy jacket, about five.
+3. The longest line is shown without an ellipsis in every holder (P06's prompt and the Hall's trumpet line are the ones to check).
+4. All clothes fully cover; no eyelash wings, no lipstick; check Audrey, Wren and the eight players in every pose at full size.
+5. The title has the name lettered into the picture, nothing covers a face or the sunburst's centre, and the buttons are on their own strip.
+6. Each chapter looks like its own place, hour and weather (dusk rain, lamp midnight, storm dome, snowy moonlit foyer, gala).
+7. Reload in the middle of every one of the eleven boards restores it. Storage that throws: the game plays. Broken or old saves: no crash.
+8. Both orientations at 1024 by 768, 768 by 1024, 1366 by 1024, 744 by 1133, and usable at 390 by 844; no page scroll; safe-area insets respected.
+9. Reduced motion: no dust drift, no lightning, no grain shift, curtains become fades; the game still plays. Hidden page: loops stop.
+10. `npm test` and `npm run build` pass; `node docs/design/verify.mjs` prints ALL GOOD; every path in `REQUIRED` of `public/sw.js` exists in `dist/`; the gate prints GATE PASS; `credits.js`, `CREDITS.md`, `audio-files.js` and the four mp3s are byte-identical to the first commit (`git diff bff0673 -- src/games/maestro/credits.js src/games/maestro/CREDITS.md src/games/maestro/audio-files.js src/games/maestro/audio` is empty).
+11. Four full look-and-improve rounds on the art, each with a screenshot you actually looked at.
+12. Commits: one finished thing each, a message that says what changed for the player or the code, no squash, no amend, no push.
 
