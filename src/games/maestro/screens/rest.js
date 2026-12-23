@@ -8,7 +8,11 @@ import { portrait } from '../art/hud.js';
 export function restScreen(app, { chapter, id }) {
   const ch = STORY[chapter];
   const screen = document.createElement('div'); screen.className = 'screen rest';
-  const box = hallBase(app, { sceneOpts: { mode: 'rest', gala: chapter === 5 }, back: null, cast: [{ who: 'audrey', pose: 'glad', at: 'podium' }] });
+  // each chapter rests in its own place, with the players who have arrived so far; only the Finale is the gala hall
+  const own = chapter >= 1 && chapter <= 4 && ch.place;
+  let stack = null;
+  const floorLine = own ? () => { if (!stack || !box?.box.isConnected) return null; const r = stack.getBoundingClientRect(); const b = box.box.getBoundingClientRect(); return r.height ? r.top - b.top - 6 : null; } : null;
+  const box = hallBase(app, { floorLine, place: own ? ch.place : 'hall', sceneOpts: { mode: 'rest', gala: chapter === 5 }, back: null, cast: [{ who: 'audrey', pose: 'glad', at: own ? 'gap' : 'podium' }] });
   screen.appendChild(box.box);
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);
@@ -29,7 +33,7 @@ export function restScreen(app, { chapter, id }) {
   mk('rest-free', plate({ label: UI.rest.play, icon: 'note', id: 'rest-free', size: 'main', onPress: async () => { const m = await import('./desk.js'); app.go(m.deskScreen, { back: 'rest' }); } }));
   const lectern = plate({ label: 'Programme', icon: 'book', id: 'programme', onPress: async () => { const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'rest' }); } });
   rects.programme = lectern;
-  const stack = document.createElement('div'); stack.className = 'rest-stack';
+  stack = document.createElement('div'); stack.className = 'rest-stack';
   ui.appendChild(stack);
   stack.append(row, cap);
   const lec = document.createElement('div'); lec.className = 'rest-lectern'; lec.appendChild(lectern); ui.appendChild(lec);
@@ -55,10 +59,11 @@ export function restScreen(app, { chapter, id }) {
     setTimeout(() => app.say(PAUSE.lines.map((l) => l.text).join(' '), 'maestra'), 900);
   } else setTimeout(() => app.say(line, 'narrator'), 900);
   app.ambient.set(app.s.settings.sound ? 'hall' : null);
+  if (own) { requestAnimationFrame(() => box.resize(false)); setTimeout(() => box.resize(false), 400); }
   return {
     el: screen,
     destroy() { box.destroy(); },
-    resize(c) { box.resize(c); },
+    resize(c) { box.resize(c); if (own) requestAnimationFrame(() => box.resize(false)); },
     info: () => ({ screen: 'rest' }),
     rect: (name) => rects[name]?.getBoundingClientRect() || null,
   };

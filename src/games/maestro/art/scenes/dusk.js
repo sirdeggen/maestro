@@ -34,7 +34,7 @@ function booth(x, y, w, h, n, lit) {
     + g({ transform: `translate(${cx} ${y - h - 12})` }, circle(0, 0, 10, { fill: lit ? 'url(#lampOn)' : 'url(#lampOff)', stroke: 'url(#gold)', strokeWidth: 2.4 }) + (lit ? circle(0, 0, 30, { fill: 'url(#glowWarm)' }) : '')));
 }
 
-export function dusk(W, H, o) {
+export function dusk(W, H, o, opts = {}) {
   const L = o === 'l';
   const wallY = L ? H * 0.6 : H * 0.55;
   const floorY = L ? H * 0.76 : H * 0.72;
@@ -70,7 +70,7 @@ export function dusk(W, H, o) {
   const front = footlights(W, floorY + 14, L ? 12 : 9)
     + tabCurtain(-1, W, H * 0.9, { width: cw }) + tabCurtain(1, W, H * 0.9, { width: cw }) + valance(W, 64)
     + `<rect width="${W}" height="${H}" fill="url(#vignette)"/>`;
-  const foreground = blossomVase(W * (L ? 0.225 : 0.3), floorY - 4, L ? 0.62 : 0.55);
+  const foreground = blossomVase(W * (opts.mode === 'rest' ? (L ? 0.1 : 0.14) : (L ? 0.225 : 0.3)), floorY - 4, L ? 0.62 : 0.55);
   let light = '';
   winX.forEach((cx, i) => {
     const fx = cx + (L ? 150 : 110); const fy = floorY + 4 + i * 6;

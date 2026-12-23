@@ -106,19 +106,29 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   const place1 = (who, poseName, slot, opts = {}) => {
     const [sx0, base, h] = opts.at === 'podium' && scene.audrey ? [scene.audrey.x, scene.audrey.podiumTop ?? scene.audrey.base + 2, scene.audrey.h * 1.04] : slot;
     let sx = sx0;
+    // in a chapter's own place she stands in the gap of the seating plan, on a small gold podium
+    const gap = opts.at === 'gap' && !scene.audrey;
     let kind = 'audrey'; let inner = '';
     if (who === 'audrey') inner = audreyFront(poseName, { cast: CAST.audrey });
     else if (who === 'maestra') { kind = 'maestra'; inner = maestra(poseName); }
     else if (who === 'wren') { kind = 'wren'; inner = wren(poseName); }
     const edge = storyEdges && opts.at !== 'podium' ? (who === 'audrey' ? W * (L0 ? 0.125 : 0.19) : who === 'maestra' ? W * (L0 ? 0.875 : 0.81) : null) : null;
     if (edge != null) sx = edge;
+    if (gap) sx = scene.stage.cx;
     const dim = opts.dim ? 'dim' : '';
     const fe = figureEl(kind, inner, { x: sx + (opts.dx || 0), base: base + (opts.dy || 0), h: h * (opts.scale || 1), cls: `who-${who} ${dim}` });
     const f = FRAME[kind]; const kk = h * (opts.scale || 1) / f.body; const F = (f.feet - f.vb[1]) * kk;
     const refl = fe.cloneNode(true); refl.classList.add('refl'); refl.style.cssText += `transform-origin:0 ${F}px;transform:scaleY(-1);opacity:.2;-webkit-mask-image:linear-gradient(to top,#000 0,transparent 42%);mask-image:linear-gradient(to top,#000 0,transparent 42%);pointer-events:none;`;
     const shadow = document.createElement('div');
     shadow.style.cssText = `position:absolute;left:${sx + (opts.dx || 0) - h * 0.2}px;top:${base + (opts.dy || 0) - h * 0.025}px;width:${h * 0.4}px;height:${h * 0.05}px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);`;
-    const wrap = document.createElement('div'); wrap.className = 'fig-wrap'; wrap.append(shadow, refl, fe);
+    const wrap = document.createElement('div'); wrap.className = 'fig-wrap'; wrap.append(shadow, refl);
+    if (gap) {
+      const pw = h * 0.62; const ph = h * 0.07; const pod = document.createElement('div');
+      pod.style.cssText = `position:absolute;left:${sx - pw / 2}px;top:${base - ph * 0.55}px;width:${pw}px;height:${ph}px;pointer-events:none;`;
+      pod.innerHTML = `<svg viewBox="0 0 100 12" width="${pw}" height="${ph}" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L6 0H94L100 12Z" fill="url(#gold)"/><path d="M6 0H94L97 4H3Z" fill="#fff" opacity=".28"/><rect x="0" y="9" width="100" height="3" fill="#000" opacity=".35"/></svg>`;
+      wrap.append(pod);
+    }
+    wrap.append(fe);
     if (who === 'wren' && poseName === 'hiding') {
       // she stands half behind the big drum
       const drum = document.createElement('div'); const dw = h * 0.95;
