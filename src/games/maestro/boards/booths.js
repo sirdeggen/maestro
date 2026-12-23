@@ -67,7 +67,7 @@ export function createBoard(ctx, extras) {
 
   function layout(w, h, mode) {
     const small = mode === 'S';
-    const bw = small ? 80 : 150; const bh = small ? 104 : 190; const cw = small ? 80 : 104; const ch = small ? 100 : 130;
+    const bw = small ? 80 : (n <= 2 ? 200 : 150); const bh = small ? 104 : 190; const cw = small ? 80 : 104; const ch = small ? 100 : 130;
     const gap = Math.min(small ? 14 : 36, (w - 24 - n * bw) / Math.max(1, n - 1));
     const total = n * bw + (n - 1) * gap;
     const topPad = Math.max(10, (h - (bh + ch + 36)) / 2);

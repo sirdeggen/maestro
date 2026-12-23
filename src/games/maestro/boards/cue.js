@@ -15,7 +15,7 @@ export function createBoard(ctx, extras) {
   function render() {
     if (!geo) return;
     const { w, h, mode } = geo; const S = mode === 'S'; const perRow = S ? 4 : 8; const rows = 16 / perRow;
-    const nw = Math.min(104, Math.floor((w - 28) / perRow) - 6); const rowH = Math.floor((h - 76) / rows);
+    const nw = Math.min(104, Math.floor((w - 28) / perRow) - 6); const rowH = Math.floor((h - (S ? 112 : 78)) / rows);
     const tower = Math.max(24, rowH - 78); const bar = ctx.state.bar;
     const issues = bar ? cueIssues(F, bar) : [];
     let html = '';
@@ -35,14 +35,15 @@ export function createBoard(ctx, extras) {
     }
     // Wren's spotlight and the line that says why
     const heard = bar && !issues.length;
-    const reason = !bar ? 'Tap a bar to set Wren\'s ting.' : heard ? (bar === 16 ? CUE_WHY.silence : CUE_WHY.heard) : CUE_WHY[issues[0]];
+    // the reason a bar does not suit the ting is a hint, not a freebie: it appears once she asks for help
+    const reason = !bar ? 'Tap a bar to set Wren\'s ting.' : heard ? (bar === 16 ? CUE_WHY.silence : CUE_WHY.heard) : (ctx.hintRung >= 1 ? CUE_WHY[issues[0]] : 'Listen to that bar again. Is the ting heard?');
     html += `<div class="whyline${heard ? ' good' : ''}"><span class="wlamp${heard ? ' on' : ''}"></span><span>${reason}</span></div><div class="archnote">${LABELS.cue.arch}</div>`;
     root.innerHTML = html; root.style.cssText = 'position:absolute;inset:0;';
     root.querySelectorAll('.barn').forEach((n) => n.addEventListener('pointerdown', (e) => {
       e.preventDefault(); const b = Number(n.dataset.b); ctx.commit({ bar: b }); synth.finale(b, { from: Math.max(1, b - 1), to: b, tail: 3 }); ctx.reaction('listen');
     }));
-    const wl = root.querySelector('.whyline'); wl.style.cssText = `position:absolute;left:14px;right:14px;bottom:8px;`;
-    const an = root.querySelector('.archnote'); an.style.cssText = `position:absolute;right:16px;top:${S ? 4 : 2}px;`;
+    const wl = root.querySelector('.whyline'); wl.style.cssText = `position:absolute;left:14px;right:${S ? 14 : 190}px;bottom:8px;`;
+    const an = root.querySelector('.archnote'); an.style.cssText = S ? 'position:absolute;right:18px;bottom:66px;' : 'position:absolute;right:20px;bottom:20px;width:160px;text-align:right;';
   }
   return {
     layout, render,

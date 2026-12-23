@@ -56,23 +56,34 @@ export function createBoard(ctx, extras) {
   function chairRect(r, c) { const k = cellRect(r, c); return { x: k.x + 2, y: k.y + 2, w: k.w - 4, h: k.h - 4 }; }
   function trayRect() { return { x: geo.tx - 6, y: geo.ty - 6, w: geo.tw + 12, h: geo.th + 12 }; }
   function layout(w, h, mode) {
-    const S = mode === 'S'; const P = mode === 'P';
+    const S = mode === 'S'; const P = mode === 'P'; const Lm = mode === 'L';
     const many = rules.length > 5; rulePanel.classList.toggle('many', many);
     rulePanel.classList.toggle('overlay-mode', S); rulesBtn.hidden = !S; if (!S) rulePanel.classList.remove('open');
     const panelW = S ? 0 : many ? 336 : P ? 204 : 190;
-    const tok = 72; const perRow = Math.max(1, Math.floor((w - 28) / (tok + 8)));
-    const trayRows = Math.ceil(players.length / perRow);
-    const trayH = trayRows * (tok + 8) + 16;
-    const cell = Math.floor(Math.min((h - trayH - 56) / R, (w - panelW - 40) / Cc, 96));
+    const tok = 72;
+    let perRow; let trayH; let cell; let x0; let y0; let tx; let ty; let tw;
+    if (Lm) {
+      // wide table: the wings are a column of chips at the left, the plan in the middle, the rules at the right
+      perRow = 3; tw = perRow * (tok + 8) + 8; tx = 16; ty = 40;
+      trayH = Math.ceil(players.length / perRow) * (tok + 8) + 12;
+      cell = Math.floor(Math.min((h - 72) / R, (w - panelW - tw - 90) / Cc, 104));
+      const planW = cell * Cc;
+      x0 = tx + tw + Math.max(24, (w - tx - tw - panelW - planW - 24) / 2); y0 = 34;
+    } else {
+      perRow = Math.max(1, Math.floor((w - 28) / (tok + 8)));
+      trayH = Math.ceil(players.length / perRow) * (tok + 8) + 16;
+      cell = Math.floor(Math.min((h - trayH - 64) / R, (w - panelW - 40) / Cc, 96));
+      x0 = Math.max(18, (w - panelW - cell * Cc) / 2); y0 = 30; tx = 14; tw = w - 28;
+    }
     const planW = cell * Cc; const planH = cell * R;
-    const x0 = Math.max(18, (w - panelW - planW) / 2); const y0 = 26;
-    geo = { cell, x0, y0, planW, planH, tx: 14, ty: y0 + planH + 34, tw: w - 28, th: trayH, perRow, tok, w, h, panelW, S };
+    if (!Lm) ty = y0 + planH + 40;
+    geo = { cell, x0, y0, planW, planH, tx, ty, tw, th: trayH, perRow, tok, w, h, panelW, S, Lm };
     plan.style.cssText = `position:absolute;left:${x0}px;top:${y0}px;width:${planW}px;height:${planH}px;`;
     for (const [r, c] of chairs) { const el = chairEls.get(`${r},${c}`); const k = cellRect(r, c); el.style.cssText = `position:absolute;left:${k.x - x0 + 3}px;top:${k.y - y0 + 3}px;width:${cell - 6}px;height:${cell - 6}px;`; }
-    labels[0].style.display = 'none'; labels[1].style.cssText = `left:${x0}px;top:${y0 - 24}px;`; labels[1].style.display = '';
-    labels[2].style.cssText = `left:${x0 + planW / 2 - 28}px;top:${y0 + planH + 2}px;`; labels[2].style.display = '';
-    wings.style.cssText = `left:16px;top:${geo.ty - 26}px;`;
-    rulePanel.style.cssText = S ? '' : `position:absolute;left:${x0 + planW + 16}px;top:${y0}px;width:${panelW - 6}px;`;
+    labels[0].style.display = 'none'; labels[1].style.cssText = `left:${x0 + planW / 2 - 22}px;top:${Math.max(2, y0 - 26)}px;`; labels[1].style.display = '';
+    labels[2].style.cssText = `left:${x0 + planW / 2 - 36}px;top:${y0 + planH + 6}px;`; labels[2].style.display = '';
+    wings.style.cssText = Lm ? `left:${tx + 8}px;top:${ty - 30}px;` : `left:${tx + 6}px;top:${ty - 28}px;`;
+    rulePanel.style.cssText = S ? '' : `position:absolute;left:${x0 + planW + 18}px;top:${y0}px;width:${panelW - 6}px;`;
     players.forEach((id) => { kit.resize(`tok:${id}`, tok, tok); });
   }
   function render() {

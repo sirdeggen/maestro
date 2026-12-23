@@ -399,14 +399,14 @@
 .mx .chandelier svg { width: 100%; }
 .mx .chandelier.sway { animation: swing 1.4s ease-in-out infinite; }
 @keyframes swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-.mx .funit { width: 120px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; flex: 0 1 120px; }
+.mx .funit { width: var(--fcol, 120px); display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; flex: 0 1 var(--fcol, 120px); }
 .mx .funit .spot { position: relative; height: 54px; width: 100%; text-align: center; --b: 0; }
 .mx .funit .spot b { position: absolute; left: 0; right: 0; bottom: 0; font-size: 15px; color: var(--champagne); }
 .mx .funit .spot .lampbulb { position: absolute; left: calc(50% - 11px); top: 0; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #FFF0C0, #C9A24B); box-shadow: 0 0 calc(4px + 22px * var(--b)) calc(1px + 8px * var(--b)) rgba(255, 240, 192, calc(0.15 + 0.8 * var(--b))); opacity: calc(0.35 + 0.65 * var(--b)); }
 .mx .funit .spot .beam { position: absolute; left: calc(50% - 30px); top: 16px; width: 60px; height: 38px; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255, 243, 214, calc(0.75 * var(--b))), transparent); }
 .mx .funit .spot.none { visibility: hidden; }
 .mx .ficon { display: flex; flex-direction: column; align-items: center; font-weight: 700; font-size: 17px; line-height: 1; color: var(--ivory); }
-.mx .ficon svg { width: 52px; height: 52px; }
+.mx .ficon svg { width: 60px; height: 60px; }
 .mx .track { position: relative; flex: 1; min-height: 140px; width: 100%; touch-action: none; }
 .mx .track .rail { position: absolute; left: calc(50% - 5px); top: 20px; bottom: 20px; width: 10px; border-radius: 5px; background: linear-gradient(90deg, #0B0A0C, #3A2B38, #0B0A0C); box-shadow: 0 0 0 2px #5E4514; }
 .mx .notch { position: absolute; left: 0; right: 0; height: 32px; background: none; display: flex; align-items: center; justify-content: center; gap: 0; }
@@ -454,7 +454,7 @@
 @media (prefers-reduced-motion: reduce) { .mx .mood .march, .mx .mood .stride, .mx .mood .glide, .mx .mood .circ, .mx .mood .calm .zz { animation: none; } }
 
 /* ---- bars ---- */
-.mx .bars .bround { position: absolute; left: 14px; top: 8px; font-family: 'Poiret One'; font-size: 24px; color: var(--ivory-dim); -webkit-text-stroke: 0.03em currentColor; }
+.mx .bround { position: absolute; left: 26px; top: 14px; font-family: 'Poiret One'; font-size: 22px; letter-spacing: 0.05em; color: var(--champagne); -webkit-text-stroke: 0.03em currentColor; pointer-events: none; z-index: 2; }
 .mx .bunit { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; pointer-events: none; }
 .mx .bunit .bar { display: block; width: 44%; border-radius: 22px 22px 6px 6px; background: linear-gradient(180deg, #8A6A24, #3A2B18); box-shadow: inset 0 0 0 2px #5E4514; transition: filter 200ms, background 200ms; }
 .mx .bunit.strong .bar { background: linear-gradient(180deg, #FFF0C0, #C9A24B 60%, #8A6A24); }
@@ -537,3 +537,6 @@
 .mx .undo-row .pback { min-width: 96px; min-height: 64px; padding: 4px 12px; background: #6E1426; color: var(--gold-hi); border: 2px solid #C9A24B; font-weight: 700; font-size: 16px; display: flex; gap: 8px; align-items: center; justify-content: center; }
 .mx .undo-row .pback .ico { width: 24px; height: 24px; }
 .mx .pieces { padding-bottom: 12px; }
+.mx .strip-glass.ask { animation: stripask 0.7s ease-in-out 2; }
+@keyframes stripask { 50% { box-shadow: 0 0 0 3px var(--gold-hi), 0 0 22px 6px rgba(255, 240, 192, 0.7); } }
+.mx .card-i .nm { letter-spacing: -0.01em; }

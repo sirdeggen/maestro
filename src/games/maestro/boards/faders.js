@@ -25,12 +25,13 @@ export function createBoard(ctx, extras) {
   extras.appendChild(hear);
   const arrow = document.createElement('div'); arrow.className = 'jumparrow'; arrow.hidden = true; arrow.textContent = '»'; if (multi) root.appendChild(arrow);
 
+  const ph0 = () => { const ph = phrases[ctx.state.phrase]; return [ph.solo, ...ph.others]; };
   function build() {
     stage.innerHTML = ''; units = [];
     const ph = phrases[ctx.state.phrase]; const ids = [ph.solo, ...ph.others];
     ids.forEach((id, k) => {
       const u = document.createElement('div'); u.className = `funit${id === ph.solo ? ' solo' : ''}`; u.dataset.id = `fader:${id}`;
-      u.innerHTML = `${id === ph.solo ? `<div class="spot"><i class="beam"></i><i class="lampbulb"></i><b>${LABELS.faders.tune}</b></div>` : '<div class="spot none"></div>'}<div class="ficon">${instrumentSvg(id, { size: 52 })}<span>${NAMES[id]}</span></div><div class="track"><div class="rail"></div>${MARKS.map((m, i) => `<button type="button" class="notch" data-id="notch:${id}:${i + 1}" data-l="${i + 1}" aria-label="${NAMES[id]} ${m}"><i></i><b>${m}</b></button>`).join('')}<div class="handle" data-id="handle:${id}"></div></div><div class="readout"></div>`;
+      u.innerHTML = `${id === ph.solo ? `<div class="spot"><i class="beam"></i><i class="lampbulb"></i><b>${LABELS.faders.tune}</b></div>` : '<div class="spot none"></div>'}<div class="ficon">${instrumentSvg(id, { size: 52 })}<span>${NAMES[id]}</span></div><div class="track" role="slider" tabindex="0" aria-label="${NAMES[id]} volume" aria-valuemin="1" aria-valuemax="6"><div class="rail"></div>${MARKS.map((m, i) => `<div class="notch" aria-hidden="true" data-id="notch:${id}:${i + 1}" data-l="${i + 1}"><i></i><b>${m}</b></div>`).join('')}<div class="handle" data-id="handle:${id}"></div></div><div class="readout"></div>`;
       stage.appendChild(u);
       const track = u.querySelector('.track');
       const setFromY = (e) => { const r = track.getBoundingClientRect(); const pad = 32; const f = 1 - (e.clientY - r.top - pad) / Math.max(1, r.height - 2 * pad); const level = Math.max(1, Math.min(6, Math.round(f * 5) + 1)); if (level !== ctx.state.levels[ctx.state.phrase][id]) { ctx.commit({ phrase: ctx.state.phrase, id, level }); synth.ui('pick'); } };
@@ -39,6 +40,7 @@ export function createBoard(ctx, extras) {
       track.addEventListener('pointermove', (e) => { if (drag) setFromY(e); });
       const end = () => { drag = false; };
       track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+      track.addEventListener('keydown', (e) => { const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const lv = ctx.state.levels[ctx.state.phrase][id]; const nl = Math.max(1, Math.min(6, lv + d)); if (nl !== lv) ctx.commit({ id, level: nl }); });
       units.push({ id, el: u, track, handle: u.querySelector('.handle'), readout: u.querySelector('.readout'), spot: u.querySelector('.spot') });
     });
     for (const u of units) positionHandle(u);
@@ -47,13 +49,17 @@ export function createBoard(ctx, extras) {
     const lv = ctx.state.levels[ctx.state.phrase][u.id]; const h = u.track.clientHeight; const pad = 32;
     const y = pad + (1 - (lv - 1) / 5) * (h - 2 * pad);
     u.handle.style.transform = `translate(-50%, ${y - 32}px)`;
-    u.readout.textContent = MARKS[lv - 1];
+    u.readout.textContent = MARKS[lv - 1]; u.track.setAttribute('aria-valuenow', String(lv)); u.track.setAttribute('aria-valuetext', `${DYNAMICS[lv - 1].word}`);
     u.el.querySelectorAll('.notch').forEach((n) => n.classList.toggle('on', Number(n.dataset.l) === lv));
   }
   function layout(w, h, mode) {
     geo = { w, h, mode };
     root.style.cssText = `position:absolute;inset:0;display:grid;grid-template-rows:${multi ? 'auto ' : ''}1fr;`;
-    stage.style.cssText = `display:flex;gap:${mode === 'S' ? 4 : 16}px;justify-content:center;padding:8px 10px 6px;min-height:0;`;
+    const n = ph0().length; const gap = mode === 'S' ? 4 : 16;
+    // the faders spread over the whole table, each in a column as wide as the room allows
+    const colW = Math.max(mode === 'S' ? 64 : 120, Math.min(210, Math.floor((w - 24 - (n - 1) * gap) / n)));
+    root.style.setProperty('--fcol', `${colW}px`);
+    stage.style.cssText = `display:flex;gap:${gap}px;justify-content:center;padding:8px 10px 6px;min-height:0;`;
     build();
   }
   let sway = false;

@@ -55,6 +55,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     get state() { return state; },
     get mode() { return mode(); },
     get done() { return done; },
+    get hintRung() { return rung; },
     say: (t, who) => app.say(t, who),
     finale: FINALE,
     /** Apply a move (a placement, a dial, a level). Returns the new state. */
@@ -128,7 +129,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     app.unlock();
     const plan = planMoves(p, state);
     if (!plan.length) return;
-    rung = Math.min(3, rung + 1); setRung(rung);
+    rung = Math.min(3, rung + 1); setRung(rung); board?.render?.();
     const move = plan[0];
     const vars = hintVars(p, state, move);
     const lines = HINTS[p.board];

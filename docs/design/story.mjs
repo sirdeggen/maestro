@@ -465,7 +465,7 @@ export const LABELS = {
   bars: { play: 'Play', one: 'ONE', strong: 'Strong', weak: 'Weak' },
   form: { play: 'Play all', home: 'Home', slot: (n) => `Place ${n}` },
   timeline: { left: 'Long ago', right: 'Nearer now' },
-  peel: { strip: (l) => `Strip ${l}`, all: 'All together', cards: 'Players' },
+  peel: { strip: (l) => `Strip ${l}`, all: 'All together', cards: 'Players', listenFirst: 'Tap the strip and listen first.' },
   cue: { hear: 'Hear the whole piece', flag: 'Wren\'s ting', bar: (n) => `Bar ${n}`, arch: 'A line ends here' },
 };
 

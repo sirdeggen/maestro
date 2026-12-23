@@ -42,7 +42,7 @@ export function createBoard(ctx) {
     const cH = L ? 84 : 64;
     geo = { w, h, L, S, nw, nh, ng: 10, cluesW, cH };
     if (L) { geo.nx = 14 + (areaW - (4 * nw + 30)) / 2; geo.ny = 44; geo.ty = geo.ny + nh + 40; geo.cx = w - cluesW - 8; geo.cy = 10; }
-    else { geo.cx = 10; geo.cy = 6; geo.ny = 6 + 4 * (cH + 6) + 30; geo.nx = (w - (4 * nw + 30)) / 2; geo.ty = geo.ny + nh + 14; }
+    else { geo.cx = 10; geo.cy = 6; geo.ny = 6 + 4 * (cH + 6) + 30; geo.nx = (w - (4 * nw + 30)) / 2; geo.ty = geo.ny + nh + 42; }
     kit.resize; comps.forEach((id) => kit.resize(`port:${id}`, Math.min(92, nw - 8), Math.min(112, nh - 8)));
   }
   function render() {
