@@ -54,7 +54,7 @@ export function seatPlan(stage, W, o, squeeze = 1) {
   return out;
 }
 
-export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null, pose = {}, sceneOpts = {}, audreyBack: back = null, reduced = false, phone = false } = {}) {
+export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null, pose = {}, sceneOpts = {}, audreyBack: back = null, reduced = false, phone = false, edges = false } = {}) {
   const [W, H] = SIZES[o];
   const scene = (SCENES[place] || SCENES.hall)(W, H, o, sceneOpts);
   const el = document.createElement('div');
@@ -87,7 +87,7 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   // In a story scene the players sit a little closer together so that Audrey and Maestra stand at the stage
   // edges and never hide a player; at the resting scene, the Hall and the concerts the plan is the full width.
   const L0 = o === 'l';
-  const storyEdges = place !== 'dark-hall' && cast.some((c) => c.who === 'maestra');
+  const storyEdges = !scene.audrey && place !== 'dark-hall' && (edges || cast.some((c) => c.who === 'maestra'));
   state.plan = seatPlan(scene.stage, W, o, storyEdges ? (phone ? 0.44 : o === 'l' ? 0.72 : 0.6) : 1);
   state.drawSeats = (list, arriving = null, poses = {}) => {
     // players seated on the stage, in the middle ground, back row first
@@ -112,7 +112,7 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
     if (who === 'audrey') inner = audreyFront(poseName, { cast: CAST.audrey });
     else if (who === 'maestra') { kind = 'maestra'; inner = maestra(poseName); }
     else if (who === 'wren') { kind = 'wren'; inner = wren(poseName); }
-    const edge = storyEdges && opts.at !== 'podium' ? (who === 'audrey' ? W * (L0 ? 0.125 : phone ? 0.285 : 0.19) : who === 'maestra' ? W * (L0 ? 0.875 : phone ? 0.725 : 0.81) : null) : null;
+    const edge = storyEdges && opts.at !== 'podium' ? (who === 'audrey' ? W * (L0 ? 0.14 : phone ? 0.285 : 0.19) : who === 'maestra' ? W * (L0 ? 0.86 : phone ? 0.725 : 0.81) : null) : null;
     if (edge != null) sx = edge;
     if (gap) sx = scene.stage.cx;
     const dim = opts.dim ? 'dim' : '';

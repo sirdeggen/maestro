@@ -10,7 +10,7 @@ export function choiceScreen(app, { choice, chapter, onDone, mend = false }) {
   const ch = STORY[chapter];
   const screen = document.createElement('div'); screen.className = 'screen choice';
   const place = ch.place;
-  const box = stageBox(app, { place, seats: app.seats(), cast: [{ who: 'audrey', pose: 'glad' }], ...(place === 'gala-hall' ? { sceneOpts: { gala: true } } : {}) });
+  const box = stageBox(app, { place, seats: app.seats(), edges: true, cast: [{ who: 'audrey', pose: 'glad' }], ...(place === 'gala-hall' ? { sceneOpts: { gala: true } } : {}) });
   screen.appendChild(box.box);
   const iris = document.createElement('div'); iris.className = 'iris'; screen.appendChild(iris);
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
