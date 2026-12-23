@@ -64,8 +64,8 @@ export function deskScreen(app, { back = 'title' }) {
   });
   const pad = document.createElement('button'); pad.type = 'button'; pad.className = 'padsw'; pad.dataset.id = 'pad'; pad.textContent = 'With strings';
   pad.addEventListener('pointerdown', (e) => { e.preventDefault(); d.pad = !d.pad; save(); paint(); });
-  const speed = dialEl({ label: 'Speed', values: TEMPO.map((t) => t.word), index: d.tempo, id: 'dial:speed', onChange: (i) => { d.tempo = i; save(); } });
-  const vol = dialEl({ label: 'Volume', values: DYNAMICS.map((m) => m.mark), index: d.dyn - 1, id: 'dial:vol', onChange: (i) => { d.dyn = i + 1; save(); } });
+  const speed = dialEl({ label: 'Speed', size: 76, values: TEMPO.map((t) => t.word), index: d.tempo, id: 'dial:speed', onChange: (i) => { d.tempo = i; save(); } });
+  const vol = dialEl({ label: 'Volume', size: 76, values: DYNAMICS.map((m) => m.mark), index: d.dyn - 1, id: 'dial:vol', onChange: (i) => { d.dyn = i + 1; save(); } });
   dialsEl.append(pad, speed, vol);
   // controls
   const msg = document.createElement('div'); msg.className = 'deskmsg'; msg.setAttribute('aria-live', 'polite');

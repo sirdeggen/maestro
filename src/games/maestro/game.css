@@ -93,10 +93,15 @@
 
 /* ---- overlay cards ---- */
 .mx .overlay { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(5, 4, 6, 0.72); padding: calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) calc(18px + var(--safe-b)) calc(18px + var(--safe-l)); }
-.mx .card { position: relative; width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 18px 26px 22px; border: 20px solid transparent; border-image: var(--plate-ink) 30 fill / 20px stretch; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.7)); }
+.mx .card { position: relative; width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 26px 30px 28px; overflow: hidden; background: linear-gradient(165deg, #241B21, #120D11); box-shadow: inset 0 0 0 3px #C9A24B, inset 0 0 0 9px #140E12, inset 0 0 0 10px rgba(227, 194, 122, 0.85), 0 14px 30px rgba(0, 0, 0, 0.75);
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); }
+.mx .card > .tabs, .mx .card > .row, .mx .card > h2 { flex: none; }
+.mx .card > .scroll { flex: 1 1 auto; min-height: 0; }
 .mx .card h2 { margin: 0; font-family: 'Poiret One', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05; color: var(--champagne); letter-spacing: 0.04em; -webkit-text-stroke: 0.035em currentColor; }
 .mx .card p { margin: 0; font-size: 24px; line-height: 1.35; }
-.mx .card .scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; max-height: 60vh; padding-right: 6px; -webkit-overflow-scrolling: touch; }
+.mx .card .scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding-right: 6px; -webkit-overflow-scrolling: touch; }
+.mx .card .scroll h2 { margin-bottom: 8px; }
+.mx .card .scroll p { margin-bottom: 10px; }
 .mx .card .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .mx .tabs { display: flex; gap: 10px; }
 .mx .tabs .plate { min-height: 72px; }
@@ -239,7 +244,7 @@
 .mx .hit:active { background: rgba(255, 240, 192, 0.12); }
 .mx .fam { position: absolute; left: calc(14px + var(--safe-l)) !important; min-height: 64px; min-width: 168px; --bw: 16px; }
 .mx .lectern { position: absolute; left: calc(18px + var(--safe-l)); bottom: calc(26px + var(--safe-b)); }
-.mx .hall-hint { position: absolute; left: 50%; top: calc(94px + var(--safe-t)); transform: translateX(-50%); font-size: 22px; color: var(--champagne); text-shadow: 0 2px 6px #000; white-space: nowrap; }
+.mx .hall-hint { position: absolute; left: calc(100px + var(--safe-l)); top: calc(94px + var(--safe-t)); font-size: 22px; color: var(--champagne); text-shadow: 0 2px 6px #000; white-space: nowrap; }
 .mx .nameplate { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; padding: 6px 16px; background: linear-gradient(180deg, #5E4514, #2E2410); border: 2px solid var(--gold); color: var(--gold-hi); font-size: 18px; pointer-events: none; z-index: 8; }
 .mx .nameplate b { font-size: 22px; }
 .mx .hall-line { bottom: calc(14px + var(--safe-b)); min-height: 96px; }
@@ -309,7 +314,7 @@
 .mx .clamp.on { background: var(--gold-hi); box-shadow: 0 0 10px 3px rgba(255, 220, 140, 0.8); }
 .mx .sidecol { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .mx .voices { display: flex; flex-wrap: wrap; gap: 8px; max-width: 380px; justify-content: center; }
-.mx .voice { width: 80px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: linear-gradient(160deg, #3A2B38, #1E1620); border: 2px solid #5E4514; border-radius: 8px; font-size: 15px; font-weight: 700; color: var(--ivory); }
+.mx .voice { width: 80px; height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: linear-gradient(160deg, #3A2B38, #1E1620); border: 2px solid #5E4514; border-radius: 8px; font-size: 15px; font-weight: 700; color: var(--ivory); }
 .mx .voice svg.inst { width: 52px; height: 52px; }
 .mx .voice.sel { border-color: var(--gold-hi); background: linear-gradient(160deg, #6E1426, #3C0A14); box-shadow: 0 0 12px rgba(255, 220, 140, 0.6); }
 .mx .dials { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; justify-content: center; max-width: 380px; }
@@ -501,3 +506,6 @@
 .mx[data-size='s'] .sunbtn { min-width: 0; width: 96px; min-height: 64px; margin: 0 auto 0 0; }
 .mx[data-size='s'] .sunbtn svg { width: 96px; height: auto; }
 .mx[data-size='s'] .controls { min-height: 72px; }
+
+.mx .desk .dials .dial { --ds: 76px; }
+.mx .desk .dials { gap: 10px; }
