@@ -485,3 +485,332 @@ Concerts vamp: they start when she taps **Play** (84 px), never by themselves; i
 
 After about three chapters in one sitting (counted in memory only, never saved) the story offers one soft pause at the next resting scene: Maestra's two lines, then "Rest" (back to the title) or "Keep going". Once per sitting.
 
+## 4. The puzzles
+
+Fifteen puzzles in five chapters, difficulty 1 to 10, ordered so that every chapter begins easier than the last one ended (a new board is always met at its gentlest) and the last two make an adult pause. All data is in `docs/design/puzzles.mjs`; the tables below are generated from it and replayed by `docs/design/verify.mjs`. The verifier output at the time of writing:
+
+```
+P04 seating   4 valid arrangements      P09 moods    192 valid settings
+P05 seating   6450 valid arrangements   P11 form     1 and 2 valid orders
+P06 seating   932 valid arrangements    P13 faders   80 valid settings
+P07 faders    3 valid settings          P15 cue      bars 8 and 16
+```
+
+| Puzzle | Board | Diff | Chapter | The one new idea | Valid answers |
+|---|---|---|---|---|---|
+| P01 | booths | 1 | Spring | Every instrument has a voice of its own | 1 |
+| P02 | booths | 2 | Spring | Voices differ by how they begin | 1 |
+| P03 | sort | 3 | Spring | Four ways to begin a sound | 1 |
+| P04 | seating | 3 | Night Music | A family sits together | 4 |
+| P05 | seating | 5 | Night Music | A loud player casts a shadow on a gentle one | 6450 |
+| P06 | seating | 7 | Night Music | Everything at once: families, shadows, fixed chairs | 932 |
+| P07 | faders | 4 | The Fifth | To let the quiet shine, hush the loud | 3 |
+| P08 | shelf | 4 | The Fifth | Tempo is the speed of the beat, and has names | 1 |
+| P09 | moods | 6 | The Fifth | Speed and volume together make a feeling | 192 |
+| P10 | bars | 5 | Nocturne | Strong beats open bars (waltz, march, pickup) | 1 per round |
+| P11 | form | 6 | Nocturne | A tune goes away and comes home (A B A) | 1, then 2 |
+| P12 | timeline | 6 | Nocturne | Composers lived in different times | 1 |
+| P13 | faders | 8 | The Finale | Make room in turn, inside a budget | 80 |
+| P14 | peel | 9 | The Finale | Hear one voice inside many | 1 |
+| P15 | cue | 10 | The Finale | The quiet place for one note | 2 (8 and 16) |
+
+**Why this is not under-challenging.** P05 hides a principle (the loud ones stand back) she can find by playing; P06 asks for ten players, six rules and a fixed harp and piano and has 932 answers in a space of billions; P09 has 192 answers and asks for feeling; P13 has sixteen faders, a budget, a smoothness rule and a crescendo, and 80 answers among 6^16; P14 asks for five voices out of ten by ear, two of which (violin and flute) hold the same high register; and P15 hides a silence as the best answer among sixteen bars with three decoys (a quiet bar just before an entrance, a loud one, a bar mid-phrase). An adult will stop and think at P13 and P15.
+
+**How the board's answer is checked.** Each board has one pure checker in `src/games/maestro/puzzles/check.js`:
+
+| Board | Function | Receives | Returns |
+|---|---|---|---|
+| booths, peel | `matchIssues(puzzle, placed)` | `placed[slot] = cardId` | the slots whose card is not that voice |
+| sort | `sortIssues(puzzle, hoops)` | `hoops[hoop] = [cardId]` | cards in a hoop that is not their way of beginning |
+| seating | `seatingIssues(data, placed)` | `placed[id] = [row, col]` | broken rules (ported from `solvers.mjs`) |
+| faders | `phrasesIssues(data, levels)` | `levels[phrase][id]` | per-phrase problems (ported) |
+| shelf | `shelfIssues(boxes, order)` | bpm per slot | slots out of order |
+| moods | `moodIssues(data, set)` | `set[mood] = [word, mark]` | scenes that do not fit, taken words |
+| bars | `barIssues(round, starts)` | bar starts | missing, extra and uneven bars |
+| form | `formIssues(round, slots)` | cards in order | rule broken |
+| timeline | `timelineIssues(data, order)` | composers in order | clue ids that are not true |
+| cue | `cueIssues(finale, bar)` | bar 1 to 16 | reasons the ting is lost |
+
+All ten are copied from `docs/design/solvers.mjs` and the checks in `verify.mjs`. The searchers (`solveSeating`, `solvePhrases`) stay in `test/support/` only.
+
+### 4.1 Board layouts and rules of each puzzle
+
+Pieces in the tray are always laid out in the order of the data (a fixed, deliberately mixed order, so the first thing on the left is never the answer). All text on pieces is Andika Bold 18 px or more with the picture beside it (instrument cards carry a drawing of the instrument and its name).
+
+- **booths** (P01, P02): velvet booths in a row under a proscenium arch, each with a numbered lamp. Tap a booth to hear the instrument play the *hall call* (section 7). Cards in a tray below. Piece sizes: booth 150 by 200 px, card 104 by 136 px.
+- **sort** (P03): four hoops drawn as brass rings with a pictogram each (a bow across a string, a finger plucking, a puffed cheek blowing, a mallet striking). Ten cards in a tray; the cards start face-down with a "?" (the name and picture appear when placed; she can tap a card to hear it first). Hoop 200 px.
+- **seating** (P04 to P06): the stage plan seen from the podium (front row at the bottom). Chairs are gold-edged discs 96 px on a black-and-champagne marble floor; the family zones are painted as arcs. Player tokens are 88 px portraits with the instrument.
+- **faders** (P07, P13): one brass fader (62 by 200 px, notches pp to ff with the marks printed) per player, beneath a spotlight rig and a chandelier. P13 has four tabs (phrase 1 to 4) with a little arrow between each, and keeps her settings in each. A lamp on the tab shows the phrase heard.
+- **shelf** (P08): a shelf with five slots and five music boxes (brass cylinders with a crank, 120 px). A ribbon of three arrowheads above the shelf.
+- **moods** (P09): four small scene frames (the cat on a cushion, the hare in a parade, the heron in a pond, the gull in a storm) each with two dials 88 px.
+- **bars** (P10): a long ribbon of beat lamps with a bar-line gap between each pair; the lamps scale 24 to 72 px high for weak to strong.
+- **form** (P11): three or five slots on a staff; cards A (circle), B (square), C (diamond) as 104 px playing-card plates that show a little melody contour.
+- **timeline** (P12): the rail along the bottom; four portrait niches; clue cards stacked on the right (portrait: above).
+- **peel** (P14): five horizontal glass strips of light, each 80 px high, stacked; ten instrument cards in a tray.
+- **cue** (P15): sixteen bar-niches in a row (two rows of eight on portrait), each 60 by 140 px, with Wren's flag (a triangle on a cord, 88 px) to place; below, the breath towers.
+
+### 4.2 Rule of mixed answers
+
+Where there is more than one valid answer, the **stored solution** exists only for the hint ladder (rung 2 and 3) and for the test; the game never prefers it. The verifier prints the count; the unit tests assert both "stored passes" and "a different valid one passes" (for each seating, fader and cue puzzle) and "obvious wrong things fail" (all-mezzo-forte for the faders, a flag in bar 12 for the cue, the flute placed directly behind the trumpet for P05).
+
+### 4.3 The puzzle sheets (generated)
+
+<!-- GEN:puzzles -->
+#### P01 · Chapter 1 · booths · difficulty 1/10
+- **New idea:** Every instrument has a voice of its own.
+- **Prompt (shown and spoken):** "Two booths, two voices. Tap a booth, then match its card."
+- **Fact line (said once on solving):** "Every instrument has a voice of its own, like a person."
+- **Seat that arrives:** violin (mia).
+- **Booths, left to right:** timpani, violin. **Card tray, left to right:** violin, timpani.
+- **Stored solution:** booth 1=timpani, 2=violin. Unique.
+
+#### P02 · Chapter 1 · booths · difficulty 2/10
+- **New idea:** Voices can be matched by how they begin: pluck, breath, bow.
+- **Prompt (shown and spoken):** "Four booths now. Listen, then give each voice its card."
+- **Fact line (said once on solving):** "The harp is plucked, the trumpet buzzed, the cello bowed, the flute breathed across."
+- **Seat that arrives:** cello (luke).
+- **Booths, left to right:** flute, harp, cello, trumpet. **Card tray, left to right:** trumpet, flute, cello, harp.
+- **Stored solution:** booth 1=flute, 2=harp, 3=cello, 4=trumpet. Unique.
+
+#### P03 · Chapter 1 · sort · difficulty 3/10
+- **New idea:** A sound begins in four ways: bow, pluck, breath, strike.
+- **Prompt (shown and spoken):** "Sound begins in four ways. Sort each card by how it starts."
+- **Fact line (said once on solving):** "A bow, a finger, a breath, a mallet: four ways to start a sound."
+- **Seat that arrives:** harp (bella).
+- **Hoops:** bowed, plucked, blown, struck. **Card tray:** trumpet, piano, violin, flute, timpani, harp, clarinet, triangle, cello, horn.
+- **Stored solution:** bowed: violin, cello; plucked: harp; blown: flute, clarinet, horn, trumpet; struck: piano, timpani, triangle. Unique.
+
+#### P04 · Chapter 2 · seating · difficulty 3/10
+- **New idea:** Players of one family sit together.
+- **Prompt (shown and spoken):** "Players from one family sit together. Seat each family in its row."
+- **Fact line (said once on solving):** "An orchestra has families: strings, woodwinds, brass and percussion."
+- **Seat that arrives:** flute (olivia).
+- **Chairs:** 6; **tray:** horn, violin, timpani, flute, cello, clarinet.
+- **Rules:**
+  - Strings sit in row 1
+  - Woodwinds sit in row 2
+  - Brass and Percussion sit in row 3
+  - violin sits somewhere left of cello, in the same row
+- **Valid arrangements:** 4 (the checker accepts any of them). **Stored "show me" arrangement:**
+```
+row 3  horn     timpani  
+row 2  flute    clarinet 
+row 1  violin   cello    
+front  (columns 1..2 left to right, seen from the podium)
+```
+
+#### P05 · Chapter 2 · seating · difficulty 5/10
+- **New idea:** A loud player casts a sound shadow on a gentle one behind.
+- **Prompt (shown and spoken):** "A loud player casts a shadow on a gentle one behind. Seat everyone so all are heard."
+- **Fact line (said once on solving):** "Real orchestras put the loud brass and drums at the back."
+- **Seat that arrives:** clarinet (hugh).
+- **Chairs:** 12; **tray:** trumpet, harp, clarinet, timpani, violin, flute, horn, cello.
+- **Rules:**
+  - harp has a marked chair at row 1, column 1
+  - shadow: a gentle player (harp, flute) never sits behind a loud one (horn, trumpet, timpani) in the same column
+  - violin sits right next to cello, on its left
+  - clarinet sits directly behind flute
+- **Valid arrangements:** 6450 (the checker accepts any of them). **Stored "show me" arrangement:**
+```
+row 3  trumpet  horn     timpani  .        
+row 2  .        .        .        clarinet 
+row 1  harp     violin   cello    flute    
+front  (columns 1..4 left to right, seen from the podium)
+```
+
+#### P06 · Chapter 2 · seating · difficulty 7/10
+- **New idea:** Ten chairs: families stay together and nobody stands in a shadow.
+- **Prompt (shown and spoken):** "Ten chairs, ten players. Keep families together, and keep everyone out of the shadows."
+- **Fact line (said once on solving):** "The piano is a family of one: the keyboard."
+- **Seat that arrives:** horn (tristan).
+- **Chairs:** 16; **tray:** triangle, horn, piano, cello, harp, timpani, flute, violin, trumpet, clarinet.
+- **Rules:**
+  - every family with two or more players is one connected group of chairs
+  - shadow: a gentle player (harp, flute) never sits behind a loud one (horn, trumpet, timpani) in the same column
+  - harp has a marked chair at row 1, column 1
+  - piano has a marked chair at row 1, column 4
+  - triangle sits in row 4
+  - timpani sits in row 4
+  - violin sits somewhere left of cello, in the same row
+  - clarinet sits directly behind flute
+  - horn and trumpet sit side by side or front to back
+- **Valid arrangements:** 932 (the checker accepts any of them). **Stored "show me" arrangement:**
+```
+row 4  triangle timpani  horn     trumpet  
+row 3  clarinet .        .        .        
+row 2  flute    .        .        .        
+row 1  harp     violin   cello    piano    
+front  (columns 1..4 left to right, seen from the podium)
+```
+
+#### P07 · Chapter 3 · faders · difficulty 4/10
+- **New idea:** To let a quiet voice shine, make the loud ones softer.
+- **Prompt (shown and spoken):** "The flute has the tune. Set every volume so it can be heard."
+- **Fact line (said once on solving):** "Soft is piano, and loud is forte. They are Italian words."
+- **Seat that arrives:** trumpet (mommy).
+- **Rules:** a soloist is heard when its effective level (level + carry) is at least 1 above the loudest other player; every accompanist plays at 2 (p) or louder.
+- **Phrases:** 1. solo flute over trumpet, cello.
+- **Valid settings:** 3. **Stored "show me" settings (levels, 1 = pp … 6 = ff):**
+```
+phrase 1: flute ff, trumpet p, cello mp
+```
+
+#### P08 · Chapter 3 · shelf · difficulty 4/10
+- **New idea:** Tempo is how fast the beat goes, and it has names.
+- **Prompt (shown and spoken):** "Five music boxes play one tune. Line them up, slowest to fastest."
+- **Fact line (said once on solving):** "The speed of the beat is called the tempo."
+- **Seat that arrives:** timpani (daddy).
+- **Music boxes as first laid out (bpm):** 184, 70, 132, 44, 92. **Solution (slowest to fastest):** 44 Largo < 70 Adagio < 92 Andante < 132 Allegro < 184 Presto. Unique. The tune is phrase A of the Aurelia tune (section 7).
+
+#### P09 · Chapter 3 · moods · difficulty 6/10
+- **New idea:** Speed and volume together make a feeling.
+- **Prompt (shown and spoken):** "Every mood has a speed and a volume. Choose them to fit."
+- **Fact line (said once on solving):** "Andante means walking. Presto means very quick."
+- **Moods and what fits them:**
+  - lullaby: tempo Largo / Larghetto / Adagio; volume pp / p
+  - parade: tempo Andante / Moderato; volume mf / f
+  - walk: tempo Andante / Moderato; volume mp / mf
+  - storm: tempo Vivace / Presto; volume f / ff
+- **Rule:** no two moods use the same tempo word. **Valid settings:** 192. **Stored:** lullaby Adagio p; parade Moderato f; walk Andante mp; storm Presto ff.
+
+#### P10 · Chapter 4 · bars · difficulty 5/10
+- **New idea:** Strong beats open a bar. Count them to find where each bar begins.
+- **Prompt (shown and spoken):** "Strong beats open a bar. Put a bar line before each one."
+- **Fact line (said once on solving):** "A bar line marks the start of each bar. The first beat is usually the strongest."
+- **Seat that arrives:** piano (maestra).
+- **Round 1 (waltz):** beat strengths 3 1 1 3 1 1 3 1 1 3 1 1 (3 strong, 2 medium, 1 weak). Bar lines go before beats 0, 3, 6, 9 (counting from 0). Unique.
+- **Round 2 (march):** beat strengths 3 1 2 1 3 1 2 1 3 1 2 1 3 1 2 1 (3 strong, 2 medium, 1 weak). Bar lines go before beats 0, 4, 8, 12 (counting from 0). Unique.
+- **Round 3 (pickup):** beat strengths 1 3 1 2 1 3 1 2 1 3 1 2 1 (3 strong, 2 medium, 1 weak). Bar lines go before beats 1, 5, 9 (counting from 0). Unique.
+
+#### P11 · Chapter 4 · form · difficulty 6/10
+- **New idea:** A tune goes away and comes home: A, B, A.
+- **Prompt (shown and spoken):** "A tune goes away and comes home. Order the cards so it ends at home."
+- **Fact line (said once on solving):** "A tune that leaves and returns is in A, B, A form."
+- **Round 1:** 3 slots, cards B A A; rule: first and last card are the home phrase. Valid: A B A.
+- **Round 2:** 5 slots, cards C A B A A; rule: the home phrase is the refrain in slots 1, 3 and 5. Valid: A B A C A and A C A B A.
+- **Cards:** A ends on C (home). B ends on G (away). C ends on E (nearly home). Notes in section 7.
+
+#### P12 · Chapter 4 · timeline · difficulty 6/10
+- **New idea:** Composers lived in different times, and some never met.
+- **Prompt (shown and spoken):** "Four composers, four times. Use the clues to line them up, oldest first."
+- **Fact line (said once on solving):** "Vivaldi, Mozart, Beethoven and Chopin lived in four different times."
+- **Portraits in the tray:** mozart, chopin, vivaldi, beethoven. **Clue cards:** "Vivaldi was gone before Mozart was born." "Mozart was gone before Beethoven wrote the Fifth Symphony in 1808." "When Beethoven died, Chopin was already a teenager." "Mozart and Beethoven were both alive in the same years."
+- **Solution (oldest first):** Antonio Vivaldi (1678–1741) < Wolfgang Amadeus Mozart (1756–1791) < Ludwig van Beethoven (1770–1827) < Frédéric Chopin (1810–1849). Unique.
+
+#### P13 · Chapter 5 · faders · difficulty 8/10
+- **New idea:** Four phrases, four soloists: make room in turn, inside one hall.
+- **Prompt (shown and spoken):** "Four tunes, four soloists. Each must be heard, and the chandelier must not rattle."
+- **Fact line (said once on solving):** "Getting louder is a crescendo. Getting softer is a diminuendo."
+- **Rules:** a soloist is heard when its effective level (level + carry) is at least 1 above the loudest other player; every accompanist plays at 2 (p) or louder; the sum of levels in a phrase stays within the budget 10, 11, 10, 14 (the chandelier rattles above it); a player never changes by more than 2 steps between phrases; phrase 4 totals at least 1 more than phrase 3 (a crescendo into the finish).
+- **Phrases:** 1. solo flute over violin, horn; 2. solo horn over flute, violin, timpani; 3. solo violin over flute, trumpet; 4. solo trumpet over flute, violin, horn, timpani.
+- **Valid settings:** 80. **Stored "show me" settings (levels, 1 = pp … 6 = ff):**
+```
+phrase 1: flute f, violin p, horn p
+phrase 2: horn mp, flute mp, violin mp, timpani p
+phrase 3: violin f, flute mp, trumpet p
+phrase 4: trumpet mp, flute p, violin mp, horn mp, timpani mp
+```
+
+#### P14 · Chapter 5 · peel · difficulty 9/10
+- **New idea:** Many sounds at once can be peeled apart by listening to one at a time.
+- **Prompt (shown and spoken):** "Five players play at once. Listen to one strip at a time, and name each."
+- **Fact line (said once on solving):** "Musicians listen for one voice inside many. You just did too."
+- **Strips:** A, B, C, D, E. **Card tray (ten, all instruments):** harp, trumpet, flute, cello, horn, clarinet, violin, piano, timpani, triangle.
+- **Solution:** A=violin, B=flute, C=clarinet, D=horn, E=harp. Unique. Note tables in section 7 ("The chord").
+
+#### P15 · Chapter 5 · cue · difficulty 10/10
+- **New idea:** The quietest player shines when the room makes space: listen for it.
+- **Prompt (shown and spoken):** "Wren has one ting. Choose the bar where it will be heard."
+- **Fact line (said once on solving):** "A rest is silence that is written down. It counts as music."
+- **Seat that arrives:** triangle (wren).
+- **The finale, bar by bar** (level per player; "loud" = highest effective level; "enters" = players who begin in that bar):
+```
+bar  loud  enters               verdict for Wren's ting at the start of this bar
+ 1    2    violin+cello+harp    not where the music arrives; steps on an entrance
+ 2    2    -                    not where the music arrives
+ 3    2    -                    not where the music arrives
+ 4    2    -                    an entrance steps on the ring
+ 5    3    flute+clarinet       not where the music arrives; steps on an entrance
+ 6    3    -                    not where the music arrives
+ 7    4    -                    not where the music arrives
+ 8    3    -                    HEARD
+ 9    4    -                    not where the music arrives; ring buried; an entrance steps on the ring
+10    5    horn                 not where the music arrives; buried at the start; ring buried; steps on an entrance; an entrance steps on the ring
+11    6    trumpet              not where the music arrives; buried at the start; ring buried; steps on an entrance; an entrance steps on the ring
+12    7    timpani              buried at the start; ring buried; steps on an entrance
+13    8    -                    not where the music arrives; buried at the start; ring buried
+14    6    -                    not where the music arrives; buried at the start
+15    2    -                    not where the music arrives
+16    0    -                    HEARD
+```
+- **Rule:** the ting (triangle at level 5, +1 carry = 6) must beat the loudest other player by 2 in its bar, must not be below the loudest player in the next bar (its ring has faded to 4), may not land in or just before a bar where someone enters, and must start a bar where a phrase ends (bars 4, 8, 12, 16).
+- **Valid bars:** 8 and 16. Bar 16 is the silence after the last chord; the story marks it with its own scene.
+
+<!-- /GEN:puzzles -->
+
+## 5. What she builds, how it is kept, how it is visited, and free play
+
+### 5.1 Three things grow
+
+| What | Grows when | Where it shows |
+|---|---|---|
+| **The sunburst**: fifteen brass-and-gold rays fanned over the proscenium arch | one ray lights for every puzzle she solves (with or without help) | on every board (small, top centre), on the title, and large in the Hall |
+| **The orchestra**: ten chairs on the stage | a player arrives for the ten arrival puzzles (section 2); the chair, the person and a brass nameplate stay | the Hall, the title scene (seated players are in the picture), the resting scenes |
+| **The season programme**: a booklet | a page prints after each concert; it records who played, her choices, and each of her kept pieces | the Programme (tap the stand in the Hall, or "Programme" on the title) |
+
+Nothing shrinks, fades or is taken away, and nothing teases what is still to come: unsolved rays are dark brass, not "locked" (a ray is simply not lit yet), future seats are plain empty chairs (the room is empty at the start), and the programme shows only the pages already printed plus one blank cover page.
+
+### 5.2 The Hall (visit mode)
+
+The Hall is the stage seen from the podium, available from the title (**The Hall**) and from every resting scene (**Stay and look**). Audrey stands small at the bottom, back to us, the baton down. The ten chairs are filled as far as she has got.
+
+- **Tap a player**: they play their hall call (their real voice from section 7) and the narrator says their line. A brass nameplate lights below them: name, instrument and family. Lines:
+  - Mia: "Mia plays the violin. Four strings and a bow make its bright, singing voice."
+  - Luke: "Luke plays the cello. You sit to play it, with the cello between your knees."
+  - Bella: "Bella plays the harp. It has forty-seven strings, and fingers pluck them."
+  - Olivia: "Olivia plays the flute. It is silver now, but the first ones were wood."
+  - Hugh: "Hugh plays the clarinet. A thin reed buzzes when he blows across it."
+  - Tristan: "Tristan plays the French horn. Uncoiled, it is as long as two grown-ups lying down."
+  - Mommy: "Mommy plays the trumpet. Her lips buzz in the mouthpiece, and the tube does the rest."
+  - Daddy: "Daddy plays the timpani. These big drums can be tuned to different notes."
+  - Maestra: "Maestra plays the piano. Tiny hammers strike its strings when a key is pressed."
+  - Wren: "Wren plays the triangle. A steel bar, bent in three, rings when it is struck."
+- **Tap the family arc** painted on the floor (Strings, Woodwinds, Brass, Percussion, Keyboard): the whole family plays its call together, and the narrator says, for example: "The strings sit at the front. Some are bowed, and some are plucked."
+- **Tap the sunburst**: the rays shimmer in turn, and the number of lit rays is spoken: "Nine rays are lit."
+- **Tap the programme stand** (a lectern with a booklet): opens the Programme.
+- **Tap the lamp** on Wren's stand (only after the lamp choice): the "Move the lamp" mend (section 2).
+- **Tap "Thank the players"** (a plate that appears only after she chose to bow): the mend for chapters 1 and 5. After a mend, the plate disappears.
+- Facts in plain words, said once: see `PLAYERS` in `src/games/maestro/story/hall.js`.
+
+The Hall has a **Play my piece** plate if she has kept pieces: choose one in the programme and the chair she gave it plays it.
+
+### 5.3 The Programme (kept booklet)
+
+A Deco programme booklet, five printed pages and one cover, 3D page turn (600 ms), swipe or tap the corner. Pages are laid out from `saved.heard`, `saved.choices`, `saved.seats` and `saved.pieces`.
+
+| Page | Printed after | Contents |
+|---|---|---|
+| Cover | always | "Aurelia Hall: The Season", the sunburst with the lit rays, "Conducted by Audrey". |
+| 1 Spring | the Spring concert | Title and composer in Poiret One; the recording credit in Andika (verbatim from `credits.js`); the line from the choice ("Conducted by Audrey" or "Played by Mia, Luke and Bella"); the fact line (`pieces.js`). |
+| 2 Night Music | that concert | as above; plus "Lamp: Wren's stand" or "Lamp: the trumpet's stand". |
+| 3 The Fifth | that concert | as above; plus the trumpet line ("The trumpet helped the flute shine." or "The trumpet was told it was too loud, and was asked again" once mended). |
+| 4 Nocturne | that concert | as above; plus "Wren was kept warm by a scarf" or "by the old radiators". |
+| 5 The Finale | the finale | the finale's title, "Played by" all ten names with their chairs, Wren's bar ("The ting was in bar 16, in the silence." or "...in bar 8."), and the closing line. |
+| My pieces | any piece kept | one card per kept piece (section 5.4) with a Play button. |
+| Thanks | always | the existing credits for the four recordings, one card each, previous and next; the HALL_VOICES line; the voice credit line; the licences exactly as `credits.js` has them. |
+
+All names are drawn by the program from `cast.js` and the chair table. Printing a page is an animation (ink appears from the top, 1.2 s) and nothing else; there are no stamps, seals or stars.
+
+### 5.4 Free play: the Music Desk
+
+Available from the first title screen, with all ten voices. The Music Desk is a writing desk with an open music box and a roll of paper.
+
+- **Grid**: eight columns (the eight quarter-note beats of two bars) by five rows (C, D, E, G, A: a pentatonic scale, so any notes sound well together). Tap a square to put a note in that column (one note per column; tapping another row of the same column moves it; tapping it again makes a rest). Squares are 72 px; rows are labelled with the note names C D E G A and a picture of a ladder.
+- **Voice**: the ten instrument pictures in a row (tap one). The tune is played in that instrument's own register (its home note is the grid's C).
+- **Accompaniment**: a single switch, "With strings" (a soft held C, G pad) or none.
+- **Speed**: a dial of the eight tempo words (default Andante). **Volume**: a dial of the six marks (default mf).
+- **Play** (84 px) plays the eight columns once, with the column lamps following. It stops by itself.
+- **Keep it** stores the piece (an emblem is picked automatically from six Deco emblems in order: sun, fan, lyre, star-less diamond, chevron, shell) and puts it in the Programme. Up to eight pieces; when full, "The programme has eight pieces. Remove one to make room." with a small "Remove" on each card. No typing, no names.
+- Undo and "Clear" (a brass broom) are on the desk.
+- The Desk never saves a half-written tune as a piece, but it does keep the unfinished grid (`saved.desk`) so a reload shows it again.
+
