@@ -1538,3 +1538,30 @@ If the first run shows a state the script does not expect, it throws with the st
 11. Four full look-and-improve rounds on the art, each with a screenshot you actually looked at.
 12. Commits: one finished thing each, a message that says what changed for the player or the code, no squash, no amend, no push.
 
+
+## 10. As built: changes to this design, and the build status
+
+The spec was followed section by section; where building it showed a flaw, the design was changed and the change is written here (the rule: fix the design, note it).
+
+**Design changes**
+
+1. **No `DynamicsCompressor` on the bus** (section 7.1). At -18 dB, ratio 3, it softened every onset by about 80 ms, so the harp, the timpani, the piano and the triangle all began like bowed strings, and the ear puzzles of chapters 1 and 5 depend on exactly that attack. The bus is now voices, bus gain, the conductor's hand gain, and a transparent soft limiter (`tanh`, `WaveShaper`). `scripts/voice-check.mjs` measures attack, centroid, sustain, flatness and even/odd ratio of all ten voices against the table in 7.3 and prints `ALL WITHIN TARGETS`, with the eleven peaks within 0.1 dB at level 4 (the `TRIM` table in `music/voices.js`). Recipe changes made to hit the targets: the second string of the violin and cello is quieter (two equal detuned strings beat at 2 to 4 Hz and sink the sustain ratio), the cello has a darker low-pass, the harp has more upper partials, the timpani decays with a 0.8 s constant and has two more partials, the piano and triangle ring longer. The nearest-neighbour classifier of 7.3 was not built: the measured features are far apart for every pair of voices.
+2. **`reach` in the save** (section 8). Seats are derived from the furthest `[chapter, beat]` she has reached, not from the current beat, otherwise "Play a chapter again" after the Finale would take players off their chairs. `reach` is validated like the rest and never lowers.
+3. **Resting scene after the Finale**: "Play a chapter again" opens a card with the five chapter plates; the choice starts that chapter at its first beat. Solved puzzles stay solved (no second ray).
+4. **Cards** (Grown-ups, Thanks, New game) are drawn with CSS box-shadow frames and a chamfered clip, not the nine-slice plate image: the image path drew its corners at several times the border width on a tall, flex-laid-out box.
+5. **The phone** (390 wide): plates stack their icon over their word, the board's Undo, Help and Hear sit in the top bar beside Home (Help is 72 high there, not 84), and the Next plate floats above the controls. The family arcs of the Hall are a column of plates on the left, so they never overlap.
+6. **Boards** all share one frame (`screens/board.js`); each board is `boards/<kind>.js` with the same small contract (`layout`, `render`, `hintRects`, `hintSound`, `action`, `rect`). The pure logic of every board (state, moves, issues, plan) is `puzzles/logic.js`, used by the screens, the hint ladder, `__sparkleTest.next()/plan()` and the tests, so the three cannot disagree.
+7. **Shipped searchers**: Help needs "a valid answer that keeps what she has placed", so `puzzles/solve.js` ships `solveSeating` and `solvePhrases` (125 ms for the 1272 answers of P05, cached). `test/support/solvers.js` still counts with the design's own copy.
+8. **Respellings added** to `speech.js` (Maestra, Aurelia, Vale, Nocturne, the eight tempo words, pianissimo, fortissimo, crescendo, diminuendo, timpani, Brandt, "Mr." as "Mister") follow the design's list. They were not confirmed by synthesising and transcribing each line in this run (the voice model is 150 MB and was blocked in the test browser); "Mr." matters because the sentence splitter otherwise breaks "Mr. Brandt" after the title.
+9. Dev-only deep links (`?maestro=<screen>`, `devlinks.js`) and `window.__mx` exist only when `import.meta.env.DEV` is true.
+10. `scripts/layout-check.mjs` and `scripts/voice-check.mjs` export functions that run inside a page; the runners that open the dev server and call them live outside the repo (Playwright is not a dependency of the game).
+
+**Build status** (all done unless listed)
+
+- Fonts, manifest, theme colours, icons (redrawn), favicon, hub tile, README: done.
+- Save v2 and v1 migration, board state sanitisers: done, tested.
+- Fifteen puzzles on eleven boards, hint ladder, Undo, tap-tap and drag, restore after reload: done. `node scripts/sync-design.mjs` regenerates the shipped data; `test/design-sync.test.js` fails if it is stale.
+- Six places in both compositions (dark hall, dusk stage, lamplit stage, storm dome, moon foyer, gala hall), the title, the Hall, concerts, choices, resting scenes, programme, Music Desk, Grown-ups and Thanks, New game question and the pause: done.
+- Ten voices and the celesta, the live finale, the ambient bed: done; the voices are measured.
+- `npm test`: passes. `node docs/design/verify.mjs`: ALL GOOD. The gate: see the last commit message of the build.
+- Not done: nothing is a placeholder. Known limits: the respellings above are unconfirmed; the audience, the foyer staircase and the dome are simpler drawings than the title; the composers' portraits are small cameos.
