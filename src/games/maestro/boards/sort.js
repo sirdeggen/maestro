@@ -75,10 +75,14 @@ export function createBoard(ctx) {
       done[hh].forEach((c, k) => {
         const t = kit.get(`card:${c}`); if (!t.chip) { t.chip = true; chip(c); }
         kit.resize(`card:${c}`, chipS, chipS);
-        const cols = 2; const gx = chipS + 4;
-        const cx = x0 + i * (hs + gap) + hs / 2 + ((k % cols) - 0.5) * gx;
-        const cy = hy + hs * 0.64 + Math.floor(k / cols) * (chipS + 2) - (done[hh].length > 2 ? chipS * 0.55 : 0);
-        kit.place(`card:${c}`, cx - chipS / 2, cy - chipS / 2, { z: 5, scale: 1 });
+        // the placed cards lie in an arc in the lower half of the hoop, so its picture clue stays in view
+        const n = done[hh].length; const cs = Math.min(chipS, Math.round(hs * 0.22));
+        kit.resize(`card:${c}`, cs, cs);
+        const ang = n === 1 ? Math.PI / 2 : Math.PI * (0.18 + 0.64 * (k / (n - 1)));
+        const R = hs * 0.34;
+        const cx = x0 + i * (hs + gap) + hs / 2 + R * Math.cos(ang) * (n === 1 ? 0 : 1);
+        const cy = hy + hs * 0.5 + R * Math.sin(ang) + (n === 1 ? hs * 0.04 : 0);
+        kit.place(`card:${c}`, cx - cs / 2, cy - cs / 2, { z: 5, scale: 1 });
         t.el.style.pointerEvents = 'none';
       });
     });

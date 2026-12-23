@@ -60,8 +60,11 @@ export function createBoard(ctx, extras) {
       setTimeout(() => { busy = false; ctx.commit({ card, slot: i }); ctx.reaction('fit'); synth.ui('place'); }, 650);
     } else {
       booths[i].lamp.classList.add('half');
+      // seen without sound: the card shakes, an amber lamp pulses above it and the booth's velvet dims
+      const miss = document.createElement('i'); miss.className = 'miss-lamp'; b.el.appendChild(miss);
+      t.el.classList.add('wobble'); b.el.classList.add('misfit');
       ctx.reaction('think');
-      setTimeout(() => { booths[i].lamp.classList.remove('half'); busy = false; render(); }, 900);
+      setTimeout(() => { booths[i].lamp.classList.remove('half'); t.el.classList.remove('wobble'); b.el.classList.remove('misfit'); miss.remove(); busy = false; render(); }, 900);
     }
   }
 
