@@ -14,6 +14,27 @@ export const RESPELL = {
   Chopin: 'Sho-pan',
   Maestro: 'Mice-tro',
   'CC BY-SA': 'Creative Commons Attribution Share Alike',
+  // Added for the story and the puzzles. Chosen for how the voice reads Italian and French words;
+  // each should be confirmed by synthesising the line and transcribing it, as the four above were.
+  Maestra: 'Mice-tra',
+  Aurelia: 'Aw-ree-lee-ah',
+  Vale: 'Vail',
+  Nocturne: 'Nok-turn',
+  Largo: 'Lar-go',
+  Larghetto: 'Lar-get-oh',
+  Adagio: 'Ah-dah-jo',
+  Andante: 'On-dahn-tay',
+  Moderato: 'Mod-er-ah-toe',
+  Allegro: 'Ah-leg-roh',
+  Vivace: 'Vee-vah-chay',
+  Presto: 'Press-toe',
+  pianissimo: 'pee-ah-nee-see-mo',
+  fortissimo: 'for-tee-see-mo',
+  crescendo: 'kreh-shen-doh',
+  diminuendo: 'dim-in-yoo-en-doh',
+  timpani: 'tim-puh-nee',
+  'Mr.': 'Mister',
+  Brandt: 'Brant',
 };
 
 /**

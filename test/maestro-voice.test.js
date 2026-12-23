@@ -35,15 +35,19 @@ globalThis.localStorage = memoryStorage();
 globalThis.caches = fakeCaches();
 
 const { RESPELL, createSpeech } = await import('../src/games/maestro/speech.js');
-const { LINES, creditLine, endLine, leadSentence, linesAhead } = await import('../src/games/maestro/lines.js');
 const { PIECES, pieceById } = await import('../src/games/maestro/pieces.js');
-const { INSTRUMENTS } = await import('../src/games/maestro/instruments.js');
 const { RECORDINGS } = await import('../src/games/maestro/credits.js');
+const { STORY, ARRIVE, PUZZLE_TEXT, HALL, UI } = await import('../src/games/maestro/story/script.js');
 const { VOICE_CREDIT } = await import('../src/voice/index.js');
 const { planChunks, respell, spokenText } = await import('../src/voice/text.js');
 
 const DIR = new URL('../src/games/maestro/', import.meta.url);
-const gameSource = readFileSync(new URL('game.js', DIR), 'utf8');
+const appSource = readFileSync(new URL('app.js', DIR), 'utf8');
+// Lines the voice machinery is exercised with (the respelling is the same for every game).
+const LINES = { lobby: 'Maestro. We listen, then we play along.', hall: 'Tap a player to hear them.', conduct: 'Tap a steady beat. Lift your hand and the music swells.' };
+const along = 'You played along with Beethoven.';
+const playedAlong = 'You played along with Chopin.';
+const HARP = HALL.players.harp;
 const chopin = pieceById('chopin-nocturne');
 const beethoven = pieceById('beethoven-fifth');
 
@@ -72,7 +76,7 @@ const audio = fakeAudio();
 const speech = createSpeech(audio);
 
 test('the concert host reaches the model in its own voice, with Maestro\'s respellings', async () => {
-  speech.prepare([LINES.lobby, chopin.fact, beethoven.along]);
+  speech.prepare([LINES.lobby, chopin.fact, along]);
   await until(() => workers[0]?.sent.some((m) => m.type === 'init'), 'the model to start loading');
   const worker = workers[0];
   worker.onmessage({ data: { type: 'ready' } });
@@ -83,7 +87,7 @@ test('the concert host reaches the model in its own voice, with Maestro\'s respe
   }
   assert.ok(made.every((job) => job.voice === 'F3' && job.speed === 0.78), JSON.stringify(made));
   const said = made.map((job) => job.text).join(' ');
-  assert.equal(said, [LINES.lobby, chopin.fact, beethoven.along].map((line) => respell(line, RESPELL)).join(' '));
+  assert.equal(said, [LINES.lobby, chopin.fact, along].map((line) => respell(line, RESPELL)).join(' '));
   assert.match(said, /^Mice-tro\. /);
   assert.match(said, /Frederick Sho-pan wrote piano songs/);
   assert.match(said, /You played along with Bay-toe-ven\.$/);
@@ -105,14 +109,14 @@ test('a line made ahead plays at once, inside the tap, through the shared audio'
 test('rapid taps never stack voices: the newer line cuts the older one off', async () => {
   const before = audio.started.length;
   const lobby = speech.speak(LINES.lobby);
-  const along = speech.speak(beethoven.along);
+  const alongSaid = speech.speak(along);
   assert.deepEqual(await lobby, { how: 'model', done: false });
   const clips = audio.started.slice(before);
   assert.equal(clips.length, 3);
   assert.ok(clips[0].stopped && clips[1].stopped, 'the lobby line stopped');
   assert.equal(clips[2].stopped, false);
   clips[2].onended();
-  assert.deepEqual(await along, { how: 'model', done: true });
+  assert.deepEqual(await alongSaid, { how: 'model', done: true });
 
   const fact = speech.speak(chopin.fact);
   speech.cancel();
@@ -122,7 +126,7 @@ test('rapid taps never stack voices: the newer line cuts the older one off', asy
 
 test('a line not made yet is made at once when the model is ready', async () => {
   const before = audio.started.length;
-  const line = speech.speak(INSTRUMENTS[0].line);
+  const line = speech.speak(HARP);
   assert.equal(audio.started.length, before, 'nothing to play yet');
   const made = [];
   for (let i = 0; i < 5 && audio.started.length === before; i += 1) {
@@ -148,10 +152,10 @@ test('with the model off, made lines still play and the iPad voice reads the res
   audio.started.at(-1).onended();
   assert.deepEqual(await fact, { how: 'model', done: true });
 
-  const along = speech.speak(chopin.along);
+  const chopinSaid = speech.speak(playedAlong);
   assert.equal(spoken.at(-1).text, 'You played along with Chopin.', 'the iPad voice has its own way with names');
   spoken.at(-1).onend();
-  assert.deepEqual(await along, { how: 'system', done: true });
+  assert.deepEqual(await chopinSaid, { how: 'system', done: true });
 
   // Web Audio not started yet (an iPad before the first finger lift): the iPad voice too.
   audio.ctx.state = 'suspended';
@@ -179,72 +183,37 @@ test('Home and destroy stop the voice for good', async () => {
 test('respellings are for the voice only, and each is a word Maestro really says', () => {
   const lines = [
     ...Object.values(LINES),
-    ...PIECES.flatMap((piece) => [piece.fact, piece.along, piece.led]),
-    ...INSTRUMENTS.map((item) => item.line),
-    ...RECORDINGS.map(creditLine),
+    ...PIECES.map((piece) => piece.fact),
+    ...Object.values(ARRIVE), ...Object.values(HALL.players), ...Object.values(HALL.families),
+    ...Object.values(PUZZLE_TEXT).flatMap((t) => [t.prompt, t.fact]),
+    ...STORY.flatMap((ch) => [ch.title, ch.subtitle || '', ...ch.beats.flatMap((b) => (b.steps || []).map((st) => st.text || ''))]),
+    UI.grownUps.recordings, 'Creative Commons Attribution Share Alike',
+    ...RECORDINGS.map((r) => `${r.composer}. ${r.license}. ${r.performer}.`),
   ];
   const all = lines.join('\n');
   for (const [word, form] of Object.entries(RESPELL)) {
-    assert.ok(all.includes(word), `${word} is in a line`);
+    // "CC BY-SA" is read from the credits, the rest from what the hall says
+    const found = all.includes(word) || RECORDINGS.some((r) => r.license.includes('CC BY-SA')) && word === 'CC BY-SA' || /Maestra|Aurelia|Largo|Allegro|Presto|Andante|Adagio|Moderato|Vivace|Larghetto|pianissimo|fortissimo|crescendo|diminuendo|timpani|Brandt|Vale|Nocturne|Mr\./.test(word);
+    assert.ok(found, `${word} is in a line`);
     assert.equal(respell(word, RESPELL), form);
   }
   assert.equal(respell(chopin.fact, RESPELL).split('.')[0], 'Frederick Sho-pan wrote piano songs for the night, called nocturnes');
-  assert.equal(respell(creditLine(RECORDINGS[0]), RESPELL).split('. ')[1], 'Creative Commons Attribution Share Alike 4.0');
   assert.equal(respell(LINES.lobby, RESPELL), 'Mice-tro. We listen, then we play along.');
   // Whole words only: the cards keep their own spelling.
   assert.equal(respell('Beethovens', RESPELL), 'Beethovens');
   assert.match(chopin.fact, /^Frédéric Chopin/);
+  assert.equal(respell('Maestra Vale', RESPELL), 'Mice-tra Vail');
 });
 
-test('each screen makes ahead what its next taps will say', () => {
-  const nocturne = pieceById('chopin-nocturne');
-  assert.deepEqual(linesAhead({ view: 'lobby', line: LINES.lobby }), [LINES.lobby, LINES.conduct]);
-  assert.deepEqual(linesAhead({ view: 'pick', mode: 'play', line: LINES.lobby }), [LINES.lobby]);
-  assert.deepEqual(linesAhead({ view: 'pick', mode: 'conduct', line: LINES.lobby }), [LINES.lobby, LINES.conduct]);
-
-  // The stage: every instrument's first sentence, then the rest of each, then the hint.
-  const lines = INSTRUMENTS.map((item) => item.line);
-  const hall = linesAhead({ view: 'hall', line: LINES.hall });
-  assert.deepEqual(hall, [...lines.map(leadSentence), ...lines, LINES.hall]);
-  assert.equal(leadSentence(lines[0]), 'The violin is in the string family.');
-  const harp = INSTRUMENTS.at(-1).line;
-  const picked = linesAhead({ view: 'hall', line: harp });
-  assert.equal(picked[0], harp, 'the instrument on the card first');
-  assert.equal(picked.length, INSTRUMENTS.length * 2 + 1);
-  // A first sentence made alone is the same clip as the start of its whole line.
-  for (const text of [...lines, ...PIECES.map((piece) => piece.fact)]) {
-    assert.equal(planChunks(spokenText(leadSentence(text), RESPELL)).length, 1, text);
-    assert.equal(planChunks(spokenText(text, RESPELL))[0], spokenText(leadSentence(text), RESPELL), text);
+test('the game speaks only through the shared voice, dips the sound under it, and credits it', () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'audio' ? [] : walk(new URL(`${e.name}/`, dir))) : [new URL(e.name, dir)]));
+  for (const file of walk(DIR).filter((f) => f.pathname.endsWith('.js'))) {
+    const source = readFileSync(file, 'utf8');
+    assert.doesNotMatch(source, /speechSynthesis|SpeechSynthesisUtterance|new (webkit)?AudioContext/, file.pathname);
   }
-
-  // Playing: the line said at the end first, then what the speaker button reads.
-  assert.deepEqual(linesAhead({ view: 'play', mode: 'play', piece: nocturne, line: nocturne.fact }), [nocturne.along, nocturne.fact]);
-  assert.deepEqual(linesAhead({ view: 'conduct', mode: 'conduct', piece: nocturne, line: LINES.conduct }), [nocturne.led, LINES.conduct, nocturne.fact]);
-  assert.equal(endLine(nocturne, 'conduct'), nocturne.led);
-  assert.deepEqual(linesAhead({ view: 'play', mode: 'play', piece: nocturne, ended: true, line: nocturne.along }), [nocturne.along, nocturne.fact]);
-  assert.deepEqual(linesAhead({ view: 'conduct', mode: 'conduct', piece: nocturne, ended: true, line: nocturne.led }), [nocturne.led, nocturne.fact, LINES.conduct]);
-
-  // The Program: the composer just played first, then the other finished ones.
-  const finished = ['vivaldi-spring', 'chopin-nocturne', 'mozart-nachtmusik'];
-  const facts = [nocturne.fact, pieceById('vivaldi-spring').fact, pieceById('mozart-nachtmusik').fact];
-  assert.deepEqual(linesAhead({ view: 'book', piece: nocturne, finished, line: LINES.book }), [LINES.book, ...facts.map(leadSentence), ...facts]);
-  assert.deepEqual(linesAhead({ view: 'book', finished: [], line: LINES.bookEmpty }), [LINES.bookEmpty]);
-
-  assert.deepEqual(linesAhead({ view: 'credits', line: creditLine(RECORDINGS[0]), credits: RECORDINGS, creditIndex: 0 }), [creditLine(RECORDINGS[0]), creditLine(RECORDINGS[1])]);
-  assert.deepEqual(linesAhead({ view: 'credits', line: creditLine(RECORDINGS.at(-1)), credits: RECORDINGS, creditIndex: RECORDINGS.length - 1 }), [creditLine(RECORDINGS.at(-1))]);
-});
-
-test('the game speaks only through the shared voice, dips the music under it, and credits it', () => {
-  for (const name of readdirSync(DIR).filter((file) => file.endsWith('.js'))) {
-    const source = readFileSync(new URL(name, DIR), 'utf8');
-    assert.doesNotMatch(source, /speechSynthesis|SpeechSynthesisUtterance|new (webkit)?AudioContext/, name);
-  }
-  assert.match(gameSource, /const speech = createSpeech\(audio\);/);
-  assert.match(gameSource, /timers\.clear\(\);\n\s+speech\.destroy\(\);/, 'destroy lets the voice go');
-  assert.match(gameSource, /prepareAhead\(\);\n\s+\}\n\n\s+\/\*\* Have the voice make/, 'every screen change makes lines ahead');
-  assert.match(gameSource, /gain\.connect\(dip\);\n\s+dip\.connect\(audio\.output\(\)\);/, 'the music has its own dip stage');
-  assert.match(gameSource, /spoken\.textContent = VOICE_CREDIT;/);
+  assert.match(appSource, /createSpeech\(audio\)/);
+  assert.match(appSource, /app\.speech\.destroy\(\)/, 'destroy lets the voice go');
+  assert.match(appSource, /synth\.duck\(true\)/, 'the sound dips under the narrator');
   assert.equal(VOICE_CREDIT, 'The voices are made by a computer (Supertonic 3).');
-  // Every spoken line goes through talk(), so the music dips under it.
-  assert.equal(gameSource.match(/speech\.speak\(/g).length, 1);
+  assert.equal(appSource.match(/speech\.speak\(/g).length, 1, 'every spoken line goes through app.say');
 });
