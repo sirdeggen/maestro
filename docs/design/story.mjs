@@ -295,6 +295,7 @@ export const STORY = [
         N('The ting rang out, clear and bright, and Wren glowed.'),
         W('Thank you for finding a place for it.', 'glad'),
         M('Some day, try the silence after the last chord.'),
+        { arrive: 'triangle' },
       ] },
       { id: 'p15-silence', cast: ['audrey', 'maestra', 'wren'], when: { is: 16 }, steps: [
         N('The whole hall held its breath. Then, one bright ting.'),
