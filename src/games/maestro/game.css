@@ -664,3 +664,6 @@
 .mx[data-size='s'] .ftabs { justify-content: flex-start; gap: 6px; flex-wrap: nowrap; max-width: 286px; }
 .mx[data-size='s'] .ftabs .plate { min-width: 60px; width: 60px; padding: 0; flex-direction: column; }
 .mx[data-size='s'] .chandelier { width: 92px; right: 6px; top: 6px; font-size: 15px; line-height: 1.05; }
+.mx[data-o='p'] .rest-plates .plate { font-size: 20px; }
+.mx[data-o='p'] .rest-plates .plate-label { white-space: normal; text-align: center; line-height: 1.1; }
+@media (prefers-reduced-motion: reduce) { .mx .bd .ray.new { animation: none; } .mx .strip-glass.ask { animation: none; } }
