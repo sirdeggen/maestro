@@ -25,7 +25,7 @@ export function stageBox(app, opts) {
   }
   function build() {
     world?.destroy?.(); world?.el.remove();
-    world = createWorld({ ...state.opts, sceneOpts: { lamp: app.s.choices.lamp || null, ...(state.opts.sceneOpts || {}) }, o: app.o, reduced: app.reduced });
+    world = createWorld({ ...state.opts, sceneOpts: { lamp: app.s.choices.lamp || null, ...(state.opts.sceneOpts || {}) }, o: app.o, reduced: app.reduced, phone: app.vw < 520 });
     // what the story has shown so far survives a turn of the screen
     const { setCast, drawSeats, setBack } = world;
     world.setCast = (list) => { state.opts.cast = list; setCast(list); };
