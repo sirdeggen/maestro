@@ -21,12 +21,14 @@ function blend(img, x, y, r, g, b, a) {
   img.data[i + 3] = out * 255;
 }
 
-const PAPER = [245, 239, 228, 255];
-const BIRCH = [230, 213, 184, 255];
-const OAK = [201, 167, 124, 255];
-const WALNUT = [94, 70, 50, 255];
-const SAGE = [157, 176, 143, 255];
-const OCHRE = [212, 168, 87, 255];
+// The Maestro icon: theatre black, a half-disc of burgundy velvet, eleven champagne rays, an ivory baton and a steel triangle on a thread.
+const BLACK = [11, 10, 12, 255];
+const BURGUNDY = [110, 20, 38, 255];
+const VELVET_HI = [166, 50, 72, 255];
+const CHAMPAGNE = [227, 194, 122, 255];
+const GOLD = [201, 162, 75, 255];
+const IVORY = [244, 233, 210, 255];
+const STEEL = [191, 198, 207, 255];
 
 function fillSolid(img, color) {
   const [r, g, b, a] = color;
@@ -115,34 +117,46 @@ function fillPoly(img, pts, color) {
   }
 }
 
+function strokeLine(img, x1, y1, x2, y2, w, color) {
+  const dx = x2 - x1; const dy = y2 - y1; const len = Math.hypot(dx, dy) || 1;
+  const nx = (-dy / len) * (w / 2); const ny = (dx / len) * (w / 2);
+  fillPoly(img, [[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]], color);
+}
+
 function drawScene(img, pad) {
   const s = img.w;
-  const u = (n) => pad + (n / 100) * (s - pad * 2);
   const span = s - pad * 2;
-  fillCircle(img, u(68), u(28), span * 0.1, OCHRE);
-  fillEllipse(img, u(50), u(74), span * 0.4, span * 0.14, SAGE);
-  fillPoly(img, [
-    [u(30), u(58)],
-    [u(70), u(58)],
-    [u(70), u(82)],
-    [u(30), u(82)],
-  ], PAPER);
-  fillPoly(img, [
-    [u(24), u(60)],
-    [u(50), u(36)],
-    [u(76), u(60)],
-  ], OAK);
-  fillPoly(img, [
-    [u(45), u(68)],
-    [u(55), u(68)],
-    [u(55), u(82)],
-    [u(45), u(82)],
-  ], WALNUT);
+  const u = (n) => pad + (n / 100) * span;
+  const cx = u(50); const cy = u(80);
+  // eleven rays from the horizon of the velvet, fanning to the corners
+  for (let i = 0; i < 11; i += 1) {
+    const mid = (180 + (i * 180) / 10) * (Math.PI / 180);
+    const half = 3.6 * (Math.PI / 180);
+    const r0 = span * 0.3; const r1 = span * 1.3;
+    const pts = [mid - half, mid + half].flatMap((a) => [[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0]]);
+    for (const a of [mid + half, mid - half]) pts.push([cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]);
+    fillPoly(img, [pts[0], pts[1], pts[2], pts[3]], i % 2 ? GOLD : CHAMPAGNE);
+  }
+  // the velvet half-disc, with a gold rim and a sheen
+  const half = [];
+  for (let k = 0; k <= 40; k += 1) { const a = Math.PI + (k / 40) * Math.PI; half.push([cx + Math.cos(a) * span * 0.3, cy + Math.sin(a) * span * 0.3]); }
+  fillPoly(img, [[cx - span * 0.34, cy], ...half.map(([x, y]) => [x * 1 + (x - cx) * 0.1, y - (cy - y) * 0.1]), [cx + span * 0.34, cy]], GOLD);
+  fillPoly(img, [...half, [cx + span * 0.3, cy], [cx - span * 0.3, cy]], BURGUNDY);
+  fillPoly(img, [[cx - span * 0.18, cy - span * 0.2], [cx - span * 0.06, cy - span * 0.27], [cx - span * 0.1, cy - span * 0.2]], VELVET_HI);
+  fillPoly(img, [[0, cy], [img.w, cy], [img.w, img.h], [0, img.h]], BLACK);
+  // the baton, with a gold tip, and the triangle hanging from it
+  strokeLine(img, u(18), u(92), u(74), u(30), span * 0.034, IVORY);
+  fillCircle(img, u(75), u(28.6), span * 0.03, GOLD);
+  strokeLine(img, u(75), u(31), u(75), u(44), span * 0.008, STEEL);
+  const ty = u(44); const tw = span * 0.07; const th = span * 0.12; const t = span * 0.016;
+  strokeLine(img, u(75), ty, u(75) - tw, ty + th, t, STEEL);
+  strokeLine(img, u(75), ty, u(75) + tw, ty + th, t, STEEL);
+  strokeLine(img, u(75) - tw, ty + th, u(75) + tw, ty + th, t, STEEL);
 }
 
 function render(size, maskable) {
   const img = create(size, size);
-  fillSolid(img, BIRCH);
+  fillSolid(img, BLACK);
   drawScene(img, maskable ? size * 0.18 : size * 0.08);
   return img;
 }

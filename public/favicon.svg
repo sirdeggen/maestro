@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#E6D5B8"/>
-  <circle cx="46" cy="18" r="7" fill="#D4A857"/>
-  <ellipse cx="32" cy="50" rx="24" ry="10" fill="#9DB08F"/>
-  <rect x="20" y="34" width="24" height="18" fill="#F5EFE4"/>
-  <polygon points="16,36 32,20 48,36" fill="#C9A77C"/>
-  <rect x="29" y="42" width="6" height="10" fill="#5E4632"/>
+  <rect width="64" height="64" rx="14" fill="#0B0A0C"/>
+  <g fill="#E3C27A"><path d="M32 52L6 30L10 22Z"/><path d="M32 52L14 18L22 12Z" fill="#C9A24B"/><path d="M32 52L26 9L34 8Z"/><path d="M32 52L42 10L50 14Z" fill="#C9A24B"/><path d="M32 52L50 20L58 30Z"/></g>
+  <path d="M12 56A20 20 0 0 1 52 56Z" fill="#6E1426" stroke="#C9A24B" stroke-width="2"/>
+  <rect x="0" y="52" width="64" height="12" fill="#0B0A0C"/><path d="M12 56A20 20 0 0 1 52 56" fill="none" stroke="#C9A24B" stroke-width="2"/>
+  <path d="M10 56L44 18" stroke="#F4E9D2" stroke-width="3.4" stroke-linecap="round"/><circle cx="45" cy="17" r="2.4" fill="#C9A24B"/>
+  <path d="M45 19V27M45 27L40 38H50Z" fill="none" stroke="#BFC6CF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
