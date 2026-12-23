@@ -58,7 +58,7 @@ export function createBoard(ctx, extras) {
     if (!geo) return;
     if (built !== ctx.state.round) build();
     compute();
-    const r = rd(); const S = geo.mode === 'S'; const cw = S ? 68 : geo.mode === 'P' ? 128 : 112; const ch = Math.round(cw * 1.25);
+    const r = rd(); const S = geo.mode === 'S'; const cw = S ? 68 : Math.max(112, Math.min(210, Math.floor((geo.h - 104) / 2.5), Math.floor((geo.w - 130) / (r.slots + 0.8)))); const ch = Math.round(cw * 1.25);
     const gap = Math.min(14, (geo.w - 100 - r.slots * cw) / Math.max(1, r.slots - 1));
     const x0 = (geo.w - 80 - (r.slots * cw + (r.slots - 1) * gap)) / 2 + 10;
     geo = { ...geo, cw, ch, gap, x0, sy: 52 };

@@ -1589,3 +1589,29 @@ The spec was followed section by section; where building it showed a flaw, the d
 12. Dialogs are stepped-corner enamel plates, centred, with the text fading into the Close row. The P09 moods are deco posters; the P12 composers have recognisable cameos; programme pages have corner brackets and a sunburst; the Desk grid is a piano roll.
 
 **Not done, on purpose**: the sixteen chairs of P06 stay (the empty chairs are part of the shadow puzzle); the board header's Maestra bust is small at 1024 wide because the table needs the height; the phone board has no figures (the header is 154 px and the prompt plate needs all of it).
+
+### 10.2 Round three (after the second review): what changed and why
+
+**Start and flow**
+
+1. `src/ready.js` and `test/ready.test.js` are copied from the studio; `src/main.js` starts through `whenStyled(...)`. The stage already relaid from a `ResizeObserver` (`app.js`).
+2. Stop in a concert is never a dead end: Play and Continue sit together as soon as she has stopped. The finale caption says the orchestra listens to her hand.
+3. Free play can have a second bar: the Bar 1 and Bar 2 tabs, sixteen notes. A kept piece is eight or sixteen notes (the save sanitiser accepts exactly those two); the programme and the Hall play pieces by their own length. A save with only kept tunes is still "no story": `isEmptySave` ignores pieces, the title keeps Begin, and a Programme plate appears on it when she has pieces.
+4. Facts and hints match what she did: P02 says the flute and the trumpet are blown (as P03 files them), P05's first hint no longer points at shadows that are not there yet, P13's "You just did too" is only said when she solved it herself (`praise` in `PUZZLE_TEXT`), P14's fact is about balance, the Beethoven card says "the opening knocks".
+5. P10: the pillars are one height until a beat sounds. Each beat shows its own strength while it is heard; any help lifts the veil. The Strong and Weak words appear only then.
+6. A card that does not fit shakes, an amber lamp pulses above it and the booth dims (the cue no longer depends on sound). A card that fits sends gold arcs of sound out of the booth and a spotlight cone falls on it.
+7. Seating rule cards carry a picture (the players named, an arrow, a shadow wedge); a tap says the rule and lights its players. P12 clues carry a portrait of each composer they name and are spoken on a tap.
+
+**Art**
+
+8. Maestra is 1.35 times Audrey, not twice: shorter body, bigger head, long coat tails. Her bust in the board header is as large as Audrey's.
+9. In story and choice scenes the players sit closer (`squeeze` in `seatPlan`), Audrey stands at the left edge and Maestra at the right edge, so nobody is covered. On a phone both are inside the cropped picture and Audrey is about 22 percent of the height. The prologue's Maestra is clear of the stage door.
+10. A resting scene is the chapter's own place with the players who have arrived (the gala hall only for the Finale). Audrey stands on a gold podium in the gap of the seating plan. The picture's floor line lands just above the plates (`floorLine` in `stagebox.js`), and on a phone the picture grows to fill the height the sheet leaves.
+11. Boards sit in a dressed set (`art/tabledress.js`): a stage floor in perspective with a brass rail, music stands at the ends of a wide table, velvet corners and spotlight cones, over a fan marquetry on the lacquer. Booths, sort cards and form cards grow with the table.
+12. Paper: rule and clue plates are black enamel with gold text; programme pages are champagne gold metal with a black border and corner sunbursts. Cream remains only on instrument cards (gold-bordered).
+13. Players wear a gold chevron on the lapels, a bow tie and a pocket square in their own jewel colour.
+14. The Music Desk is in the gala hall: sunburst and spotlight behind a lacquered piano roll, jewel notes (a colour for each note), larger voices, the chosen instrument in a gold medallion.
+15. Chapter names (rest, Hall, concert) and the Hall hint are enamel plates with stepped corners, centred and clear of Home.
+16. Smaller: P07 and P14's lamp hangs from a stem; the scale is 16 px; the P03 cards lie in an arc under the hoop's picture; P13 has four columns of cards; P15 bars are 64 px high on a phone; Hear again is the speaker alone in a phone's board header; Beethoven's cameo has level brows.
+
+**Not done, on purpose**: P04 to P06 keep the round chair plan (the board is a plan, not a drawing of the stage); the title keeps its proscenium picture between curtains; hair is not redrawn as angular blocks (the touches are in the clothes); the prologue has no chandelier.
