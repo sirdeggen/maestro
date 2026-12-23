@@ -85,12 +85,12 @@ export function audreyFront(poseName = 'idle', { cast, scarf = false } = {}) {
   const jacketC = C.burgundy;
   const armP = (side, [s, e, f], prop) => arm({ side, sx: 44, sy: sy + 6, s, e, f: f || 1, L1: 64, L2: 56, w: 24, sleeve: jacketC, cuff: C.ivory, trim: C.gold, skin: C.skin, prop, handScale: 0.95 });
   const sq = P.bow ? 'scale(1,.8)' : '';
-  const upper = g({ style: `${TR(0, hipY + (P.bow ? 16 : 0), 0)} ${sq}`, class: 'torso' },
+  const upper = g({ style: `${TR(0, hipY + (P.bow ? 16 : 0), 0)} ${sq}` }, g({ class: 'breath' },
     g({ transform: `translate(0 ${-hipY})` },
       jacket({ sy, hw: 46, hem: hipY + 8, hemW: 40, color: jacketC, collar: C.ivory, buttons: 4, trim: C.gold })
       + path('M-12 98L12 98L10 110L-10 110Z', { fill: C.skinShade })
       + g({ style: `transform-origin:0 98px;${TR(0, P.bow ? 20 : 0, P.head)}${P.bow ? ' scale(1,.82)' : ''}`, class: 'head' }, face({ kind: 'child', ...fc, blink: true }) + hairFront('ponytail', hair))
-      + armP(-1, P.l, '') + armP(1, P.r, baton(86))));
+      + armP(-1, P.l, '') + armP(1, P.r, baton(86)))));
   return `<g class="fig audrey pose-${poseName}">`
     + g({ class: 'shadow-wrap' }, '')
     + hairBack('ponytail', hair)
@@ -113,14 +113,14 @@ export function maestra(poseName = 'idle') {
   const sy = 124; const hipY = 330; const fc = FACE[P.face];
   const coat = '#15101A';
   const armP = (side, [s, e]) => arm({ side, sx: 56, sy: sy + 8, s, e, L1: 108, L2: 94, w: 28, sleeve: coat, cuff: C.champagne, trim: C.champagne, skin: C.skin, handScale: 0.95 });
-  const upper = g({ style: TR(0, hipY, 0), class: 'torso' }, g({ transform: `translate(0 ${-hipY})` },
+  const upper = g({ style: TR(0, hipY, 0) }, g({ class: 'breath' }, g({ transform: `translate(0 ${-hipY})` },
     jacket({ sy, hw: 58, hem: 440, hemW: 70, color: coat, collar: C.ivory, lapel: C.champagne, buttons: 5, trim: C.champagne })
     + path('M-12 112L12 112L10 128L-10 128Z', { fill: C.skinShade })
     + g({ style: `transform-origin:0 112px;${TR(0, 8, P.head)} scale(1.12)`, class: 'head' },
       g({ transform: 'translate(0 0)' }, hairBack('bob', '#C9C6CF', 'adult')) + face({ kind: 'adult', ...fc, glasses: 'gold' }) + hairFront('bob', '#C9C6CF', 'adult'))
     // spectacle chain
     + path('M-34 62C-42 120-20 140 0 142C20 140 42 120 34 62', { fill: 'none', stroke: C.gold, strokeWidth: 1.4, opacity: 0.0 })
-    + armP(-1, P.l) + armP(1, P.r)));
+    + armP(-1, P.l) + armP(1, P.r))));
   return `<g class="fig maestra pose-${poseName}">`
     + legs({ hipY: 420, endY: 660, w0: 38, w1: 30, gap: 8, color: '#1B1620', shoeColor: '#0E0C0E' })
     + upper
@@ -142,7 +142,7 @@ export function wren(poseName = 'idle') {
   const sleeve = '#F1E7D2'; const pin = C.emerald;
   const tri = g({}, path('M-14 24L14 24L0 -4Z', { fill: 'none', stroke: 'url(#steelG)', strokeWidth: 3.2, strokeLinejoin: 'round' }) + path('M-4 -4L-1 -16', { stroke: C.steel, strokeWidth: 1 }));
   const armP = (side, [s, e], prop) => arm({ side, sx: 40, sy: sy + 6, s, e, L1: 60, L2: 52, w: 22, sleeve, cuff: sleeve, skin: C.skin, prop, handScale: 0.9 });
-  const upper = g({ style: TR(0, hipY, 0), class: 'torso' }, g({ transform: `translate(0 ${-hipY})` },
+  const upper = g({ style: TR(0, hipY, 0) }, g({ class: 'breath' }, g({ transform: `translate(0 ${-hipY})` },
     // polo neck and pinafore
     jacket({ sy, hw: 40, hem: hipY + 4, hemW: 38, color: sleeve, collar: null, buttons: 0 })
     + path(`M-26 ${sy + 10}L-30 ${sy + 4}L-14 ${sy - 2}L14 ${sy - 2}L30 ${sy + 4}L26 ${sy + 10}L26 ${hipY + 4}L-26 ${hipY + 4}Z`, { fill: pin })
@@ -154,7 +154,7 @@ export function wren(poseName = 'idle') {
     // the triangle on a cord
     + path(`M-12 ${sy - 4}L-5 ${sy + 70}M12 ${sy - 4}L5 ${sy + 70}`, { stroke: C.steel, strokeWidth: 1, opacity: 0.8, fill: 'none' })
     + g({ transform: `translate(0 ${sy + 70})` }, tri)
-    + armP(-1, P.l, '') + armP(1, P.r, P.ting ? path('M0 0L0 22', { stroke: C.steel, strokeWidth: 2.4 }) : path('M0 0L0 22', { stroke: C.steel, strokeWidth: 2.4 }))));
+    + armP(-1, P.l, '') + armP(1, P.r, P.ting ? path('M0 0L0 22', { stroke: C.steel, strokeWidth: 2.4 }) : path('M0 0L0 22', { stroke: C.steel, strokeWidth: 2.4 })))));
   return `<g class="fig wren pose-${poseName}">`
     + hairBack('braid', C.copper)
     + legs({ hipY: hipY - 6, endY: 398, w0: 30, w1: 24, gap: 6, color: '#2A2530', shoeColor: '#0E0C0E', skirt: { color: pin, w0: 34, w1: 44, hem: hipY + 90 } })

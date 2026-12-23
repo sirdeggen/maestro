@@ -89,7 +89,7 @@ export function seated(id, poseName = 'rest', { hairOverride } = {}) {
     + shoe(s, s * 40, 372, '#0E0C0E')).join('');
   const front = H.front || H.low || H.hang || id === 'timpani' || id === 'cello';
   const lowInst = id === 'cello' || id === 'timpani' || id === 'piano' || id === 'harp';
-  const bowPart = playing && H.bow ? g({ class: 'bow', transform: `translate(${H.bowAt[0]} ${H.bowAt[1]})` }, BOW(-40, 6, 40, -6)) : '';
+  const bowPart = playing && H.bow ? g({ transform: `translate(${H.bowAt[0]} ${H.bowAt[1]})` }, g({ class: 'bow' }, BOW(-40, 6, 40, -6))) : '';
   const mallets = playing && H.mallets ? path('M-60 150L-36 214M60 150L36 214', { stroke: '#3A2418', strokeWidth: 3, strokeLinecap: 'round' }) + circle(-60, 148, 6, { fill: C.ivory, stroke: C.ivoryDim }) + circle(60, 148, 6, { fill: C.ivory, stroke: C.ivoryDim }) : '';
   const hangTri = id === 'triangle' ? '' : '';
   const hairB = hairBack(style, hair, kind === 'adult' ? 'adult' : 'child');

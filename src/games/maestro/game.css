@@ -193,7 +193,7 @@
 @keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
 .mx .world .tail { animation: tailswing 3.6s ease-in-out infinite alternate; }
 @keyframes tailswing { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
-.mx .world .torso { animation: breathe3 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.mx .world .breath, .mx .world .torso { animation: breathe3 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes breathe3 { 50% { transform: scaleY(1.012); } }
 .mx .world .conduct { animation: conductwave 1.2s ease-in-out infinite alternate; }
 @keyframes conductwave { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
@@ -204,7 +204,7 @@
 @keyframes bowing { from { transform: translate(-6px, 4px); } to { transform: translate(6px, -4px); } }
 .mx .fig-box.dim { opacity: 0.9; filter: brightness(0.82); }
 .mx .fig-box { transition: opacity 250ms; }
-@media (prefers-reduced-motion: reduce) { .mx .world .tab, .mx .world .tail, .mx .world .torso, .mx .world .conduct, .mx .world .play-l, .mx .world .play-r, .mx .world .bow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mx .world .tab, .mx .world .tail, .mx .world .torso, .mx .world .breath, .mx .world .conduct, .mx .world .play-l, .mx .world .play-r, .mx .world .bow { animation: none; } }
 
 /* ---- rest ---- */
 .mx .rest-stack { position: absolute; left: calc(18px + var(--safe-l)); right: calc(18px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
