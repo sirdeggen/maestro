@@ -42,7 +42,8 @@ export function concertScreen(app, { piece: id, onDone }) {
   const plaque = document.createElement('div'); plaque.className = 'plaque';
   plaque.innerHTML = live ? `<b>${UI.concert.credit}</b><span>The Aurelia Finale</span><span>Played live, in this browser</span>` : `<b>${UI.concert.credit}</b><span>${pc.composer}</span><span>${pc.title}</span><span class="small">${rec.performer.split(';')[0]}</span>`;
   const thanks = plate({ label: 'Thanks', icon: 'star', id: 'thanks', onPress: () => openThanks() });
-  const plaqueWrap = document.createElement('div'); plaqueWrap.className = 'plaque-wrap'; plaqueWrap.append(plaque, ...(live ? [] : [thanks]));
+  const plaqueWrap = document.createElement('div'); plaqueWrap.className = 'plaque-wrap'; plaqueWrap.append(plaque);
+  if (!live) right.prepend(thanks);
   ui.appendChild(plaqueWrap);
   if (id === 'beethoven-fifth') { const l = document.createElement('div'); l.className = 'listenfor'; l.innerHTML = `<b>${UI.concert.listenCard}</b> the pause after the two knocks.`; ui.appendChild(l); }
   const hand = document.createElement('div'); hand.className = 'handhint'; hand.textContent = live ? UI.concert.finish : UI.concert.hand; ui.appendChild(hand);

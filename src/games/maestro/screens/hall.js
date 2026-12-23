@@ -38,18 +38,17 @@ export function hallScreen(app, { back = 'title' }) {
       const p = plan[id]; const sc = box.toScreen(p.x, p.y);
       const w = Math.max(72, 150 * p.s * sc.s * 1.1); const h = Math.max(96, 392 * p.s * sc.s * 0.9);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'hit'; b.dataset.id = `player:${id}`; b.setAttribute('aria-label', `${PLAYER_NAME[id]}, ${INSTRUMENTS[id].name}`);
-      b.style.cssText = `left:${sc.x - w / 2}px;top:${sc.y - h}px;width:${w}px;height:${h}px;`;
+      b.style.cssText = `left:${Math.max(0, Math.min(app.vw - w, sc.x - w / 2))}px;top:${sc.y - h}px;width:${w}px;height:${h}px;`;
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); tapPlayer(id, sc, h); });
       layer.appendChild(b); hitBtns.push(b);
     }
     // family arcs: labels on the floor
     const fams = { Strings: ['violin', 'cello', 'harp'], Woodwinds: ['flute', 'clarinet'], Brass: ['horn', 'trumpet'], Percussion: ['timpani', 'triangle'], Keyboard: ['piano'] };
+    let fy = 118;
     for (const [fam, ids] of Object.entries(fams)) {
       const here = ids.filter((i) => seats.includes(i)); if (!here.length) continue;
-      const pts = here.map((i) => box.toScreen(plan[i].x, plan[i].y));
-      const cx = pts.reduce((a, b) => a + b.x, 0) / pts.length; const cy = Math.max(...pts.map((q) => q.y)) + 14;
       const b = plate({ label: fam, icon: null, id: `family:${fam}`, onPress: () => tapFamily(fam, here) });
-      b.classList.add('fam'); b.style.left = `${cx}px`; b.style.top = `${cy}px`; layer.appendChild(b);
+      b.classList.add('fam'); b.style.top = `${fy}px`; fy += 76; layer.appendChild(b);
     }
     // the lectern
     const lec = plate({ label: 'Programme', icon: 'book', id: 'programme', onPress: async () => { const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'hall' }); } });

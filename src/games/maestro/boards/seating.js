@@ -58,32 +58,33 @@ export function createBoard(ctx, extras) {
   function trayRect() { return { x: geo.tx - 6, y: geo.ty - 6, w: geo.tw + 12, h: geo.th + 12 }; }
   function layout(w, h, mode) {
     const S = mode === 'S'; const P = mode === 'P';
-    rulePanel.classList.toggle('overlay-mode', S); rulesBtn.hidden = !S; if (!S) rulePanel.classList.remove('open');
     const many = rules.length > 5; rulePanel.classList.toggle('many', many);
-    const trayH = S ? 78 : 92; const panelW = S ? 0 : many ? 370 : P ? 200 : 190;
-    const cell = Math.floor(Math.min((h - trayH - 40) / R, (w - panelW - 52) / Cc, 84));
+    rulePanel.classList.toggle('overlay-mode', S); rulesBtn.hidden = !S; if (!S) rulePanel.classList.remove('open');
+    const panelW = S ? 0 : many ? 336 : P ? 204 : 190;
+    const tok = 72; const perRow = Math.max(1, Math.floor((w - 28) / (tok + 8)));
+    const trayRows = Math.ceil(players.length / perRow);
+    const trayH = trayRows * (tok + 8) + 16;
+    const cell = Math.floor(Math.min((h - trayH - 56) / R, (w - panelW - 40) / Cc, 96));
     const planW = cell * Cc; const planH = cell * R;
-    const x0 = Math.max(24, (w - panelW - planW) / 2 + (S ? 0 : 10)); const y0 = 22;
-    geo = { cell, x0, y0, planW, planH, tx: 14, ty: y0 + planH + 36, tw: w - 28, th: trayH - 10, w, h, panelW, S };
+    const x0 = Math.max(18, (w - panelW - planW) / 2); const y0 = 26;
+    geo = { cell, x0, y0, planW, planH, tx: 14, ty: y0 + planH + 34, tw: w - 28, th: trayH, perRow, tok, w, h, panelW, S };
     plan.style.cssText = `position:absolute;left:${x0}px;top:${y0}px;width:${planW}px;height:${planH}px;`;
     for (const [r, c] of chairs) { const el = chairEls.get(`${r},${c}`); const k = cellRect(r, c); el.style.cssText = `position:absolute;left:${k.x - x0 + 3}px;top:${k.y - y0 + 3}px;width:${cell - 6}px;height:${cell - 6}px;`; }
-    labels[0].style.cssText = `left:${x0 - 8}px;top:${y0 + planH + 2}px;`; labels[1].style.cssText = `left:${x0 - 8}px;top:${y0 - 22}px;`;
-    labels[2].style.cssText = `left:${x0 + planW / 2 - 28}px;top:${y0 + planH + 2}px;`; labels[0].style.display = 'none'; labels[1].style.display = ''; labels[2].style.display = '';
-    wings.style.cssText = `left:16px;top:${geo.ty - 28}px;`;
-    rulePanel.style.cssText = S ? '' : `position:absolute;left:${x0 + planW + 20}px;top:${y0}px;width:${panelW - 10}px;`;
-    players.forEach((id) => { kit.resize(`tok:${id}`, 72, 72); });
+    labels[0].style.display = 'none'; labels[1].style.cssText = `left:${x0}px;top:${y0 - 24}px;`; labels[1].style.display = '';
+    labels[2].style.cssText = `left:${x0 + planW / 2 - 28}px;top:${y0 + planH + 2}px;`; labels[2].style.display = '';
+    wings.style.cssText = `left:16px;top:${geo.ty - 26}px;`;
+    rulePanel.style.cssText = S ? '' : `position:absolute;left:${x0 + planW + 16}px;top:${y0}px;width:${panelW - 6}px;`;
+    players.forEach((id) => { kit.resize(`tok:${id}`, tok, tok); });
   }
   function render() {
     if (!geo) return;
     const placed = ctx.state.placed; const sh = shadowCells(placed);
     for (const [r, c] of chairs) { chairEls.get(`${r},${c}`).classList.toggle('shadow', sh.has(`${r},${c}`)); }
     const free = players.filter((id) => !placed[id]);
-    const gap = Math.min(12, (geo.tw - free.length * 72) / Math.max(1, free.length));
-    const total = free.length * 72 + (free.length - 1) * gap; const sx = geo.tx + (geo.tw - total) / 2;
     players.forEach((id) => {
       const at = placed[id]; const t = kit.get(`tok:${id}`);
       if (at) { const k = chairRect(at[0], at[1]); kit.place(`tok:${id}`, k.x + (k.w - 72) / 2, k.y + (k.h - 72) / 2, { z: 5 }); }
-      else { const i = free.indexOf(id); kit.place(`tok:${id}`, sx + i * (72 + gap), geo.ty + 4, { z: 5 }); }
+      else { const i = free.indexOf(id); const r = Math.floor(i / geo.perRow); const inRow = Math.min(geo.perRow, free.length - r * geo.perRow); const rw = inRow * 80 - 8; kit.place(`tok:${id}`, geo.tx + (geo.tw - rw) / 2 + (i % geo.perRow) * 80, geo.ty + 4 + r * 80, { z: 5 }); }
       const dim = at && !INSTRUMENTS[id].loud && sh.has(`${at[0]},${at[1]}`);
       t.el.querySelector('.token').classList.toggle('shaded', Boolean(dim));
     });

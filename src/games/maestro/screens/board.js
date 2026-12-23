@@ -112,7 +112,6 @@ export function boardScreen(app, { puzzle, onNext }) {
   nextBtn.hidden = true;
   controls.append(undoBtn, helpWrap, extras, spacer, nextBtn);
   const setRung = (n) => L3.forEach((l, i) => l.classList.toggle('on', i < n));
-  if (mode() === 'S') { topright.prepend(undoBtn); }
 
   // ---- the hint ladder --------------------------------------------------------------------------------
   function dimAndRing(rects, ms = 3200) {
@@ -206,7 +205,7 @@ export function boardScreen(app, { puzzle, onNext }) {
   function layout() {
     const m = mode();
     screen.dataset.mode = m;
-    if (m === 'S') { if (!topright.contains(undoBtn)) topright.prepend(undoBtn); } else if (!controls.contains(undoBtn)) controls.prepend(undoBtn);
+    if (m === 'S') { if (!topright.contains(undoBtn)) topright.prepend(undoBtn, helpWrap); } else if (!controls.contains(undoBtn)) controls.prepend(undoBtn, helpWrap);
     requestAnimationFrame(() => {
       if (!alive) return;
       const b = table.getBoundingClientRect();
