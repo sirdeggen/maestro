@@ -89,7 +89,7 @@ export function audreyFront(poseName = 'idle', { cast, scarf = false } = {}) {
     g({ transform: `translate(0 ${-hipY})` },
       jacket({ sy, hw: 46, hem: hipY + 8, hemW: 40, color: jacketC, collar: C.ivory, buttons: 4, trim: C.gold })
       + path('M-12 98L12 98L10 110L-10 110Z', { fill: C.skinShade })
-      + g({ style: `transform-origin:0 98px;${TR(0, P.bow ? 20 : 0, P.head)}${P.bow ? ' scale(1,.82)' : ''}`, class: 'head' }, face({ kind: 'child', ...fc, blink: true, iris: '#4F82BE' }) + hairFront('ponytail', hair))
+      + g({ style: `transform-origin:0 98px;${TR(0, P.bow ? 20 : 0, P.head)}${P.bow ? ' scale(1,.82)' : ''}`, class: 'head' }, face({ kind: 'child', ...fc, blink: true }) + hairFront('ponytail', hair))
       + armP(-1, P.l, '') + armP(1, P.r, baton(86)))));
   return `<g class="fig audrey pose-${poseName}">`
     + g({ class: 'shadow-wrap' }, '')

@@ -45,7 +45,7 @@ export function createBoard(ctx, extras) {
   function layout(w, h, mode) {
     const L = mode === 'L'; const S = mode === 'S';
     const sh = S ? 52 : Math.max(56, Math.min(64, Math.floor((h - 20) / 5.6)));
-    const cw = S ? 72 : L ? 92 : 88; const ch = Math.round(cw * (S ? 1.12 : 1.22));
+    const cw = S ? 72 : L ? 92 : 88; const ch = Math.round(cw * (S ? 1.25 : 1.22));
     const sw = L ? Math.min(520, w - 3 * (cw + 8) - 40) : w - 20; const sx = 12; const sg = L ? 10 : S ? 6 : 8;
     geo = { w, h, L, S, sh, sw, sx, sy: 10, sg, cw, ch };
     cards.forEach((c) => kit.resize(`card:${c}`, cw, ch));
@@ -58,7 +58,7 @@ export function createBoard(ctx, extras) {
     free.forEach((c, k) => {
       let x; let y;
       if (L) { const cols = 3; x = geo.sx + geo.sw + 24 + (k % cols) * (cw + 8); y = 6 + Math.floor(k / cols) * (ch + 6 - 14); }
-      else { const perRow = 5; x = (geo.w - (perRow * (cw + 2) - 2)) / 2 + (k % perRow) * (cw + 2); y = geo.sy + 5 * (geo.sh + geo.sg) + 8 + Math.floor(k / perRow) * (ch + 4); }
+      else { const perRow = 5; x = (geo.w - (perRow * (cw + 2) - 2)) / 2 + (k % perRow) * (cw + 2); y = geo.sy + 5 * (geo.sh + geo.sg) + 6 + Math.floor(k / perRow) * (ch + 2); }
       kit.place(`card:${c}`, x, y, { z: 2 }); kit.get(`card:${c}`).el.style.pointerEvents = '';
     });
     placed.forEach((c, i) => { if (!c) { strips[i].got.textContent = ''; strips[i].lamp.classList.remove('on'); return; } strips[i].got.textContent = NAMES[c]; strips[i].lamp.classList.add('on'); const r = stripRect(i); kit.place(`card:${c}`, r.x + r.w - geo.cw * 0.6 - 6, r.y + 2, { z: 5, scale: 0.5 }); kit.get(`card:${c}`).el.style.pointerEvents = 'none'; });

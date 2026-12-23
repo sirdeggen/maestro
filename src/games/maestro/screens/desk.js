@@ -59,7 +59,7 @@ export function deskScreen(app, { back = 'title' }) {
     const name = v === 'celesta' ? 'Music box' : INSTRUMENTS[v].name;
     b.setAttribute('aria-label', name);
     b.innerHTML = v === 'celesta' ? `<svg viewBox="0 0 100 100" class="inst"><rect x="14" y="40" width="72" height="44" rx="6" fill="#6E1426" stroke="#C9A24B" stroke-width="4"/><path d="M14 52H86" stroke="#C9A24B" stroke-width="2"/><circle cx="50" cy="30" r="10" fill="none" stroke="#E3C27A" stroke-width="4"/><path d="M50 40V16" stroke="#E3C27A" stroke-width="4"/></svg><span>${name}</span>` : `${instrumentSvg(v, { size: 52 })}<span>${name}</span>`;
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); app.unlock(); undo.push(JSON.stringify(d)); d.inst = v; save(); paint(); playNote(2); });
+    b.addEventListener('click', (e) => { e.preventDefault(); app.unlock(); undo.push(JSON.stringify(d)); d.inst = v; save(); paint(); playNote(2); });
     voicesEl.appendChild(b); return b;
   });
   const pad = document.createElement('button'); pad.type = 'button'; pad.className = 'padsw'; pad.dataset.id = 'pad'; pad.textContent = 'With strings';

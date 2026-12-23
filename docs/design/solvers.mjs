@@ -33,8 +33,8 @@ export function seatingIssues(p, placed) {
         if (INSTRUMENTS[l].loud && Math.abs(at(g)[1] - at(l)[1]) <= 1 && at(g)[0] > at(l)[0]) bad.push(`shadow ${l} over ${g}`);
       }
     }
-    if (r.t === 'loudBehind') {
-      for (const l of ids) if (INSTRUMENTS[l].loud) for (const q of ids) if (!INSTRUMENTS[q].loud && INSTRUMENTS[q].family !== 'Keyboard' && at(q)[0] > at(l)[0]) bad.push(`loudBehind ${l} in front of ${q}`);
+    if (r.t === 'notFront') {
+      for (const l of ids) if (INSTRUMENTS[l].loud && at(l)[0] === 1) bad.push(`notFront ${l}`);
     }
     if (r.t === 'familyOrder') {
       const rank = { Strings: 0, Woodwinds: 1, Brass: 2, Percussion: 3 };

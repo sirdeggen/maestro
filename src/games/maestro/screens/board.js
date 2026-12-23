@@ -97,7 +97,7 @@ export function boardScreen(app, { puzzle, onNext }) {
   const hear = plate({ label: UI.nav.hear, icon: 'hear', id: 'hear', onPress: () => app.say(T.prompt, 'narrator') });
   topright.appendChild(hear);
   const undoBtn = plate({ label: UI.nav.undo, icon: 'undo', id: 'undo', repeat: true, onPress: () => {
-    if (!undoStack.length || done) return;
+    if (!undoStack.length || (done && !practice)) return;
     state = undoStack.pop(); persist(); board?.render?.(); lampsOf(); check(); app.synth.ui('pick');
   } });
   const helpBtn = plate({ label: UI.nav.help, icon: 'help', id: 'help', size: 'main', onPress: () => help() });
@@ -177,7 +177,7 @@ export function boardScreen(app, { puzzle, onNext }) {
 
   // ---- finishing --------------------------------------------------------------------------------------------
   function check() {
-    if (practice) { if (!showing && isSolved()) practiceDone(); return; }
+    if (practice) { if (p.board === 'bars' || p.board === 'form') board?.roundCheck?.(); if (!showing && isSolved()) practiceDone(); return; }
     if (done || showing) return;
     if (p.board === 'bars' || p.board === 'form') { board?.roundCheck?.(); }
     if (isSolved()) finishPuzzle(false);
@@ -192,6 +192,8 @@ export function boardScreen(app, { puzzle, onNext }) {
   }
   // The picture of a solved board: a spotlight drops on the table, the board's own pieces light (the chairs one
   // by one on the seating plan), and a gold ray lights on the sunburst behind with a trail of sparks going to it.
+  // the lit chairs and opened booths of the first solution go out when the board starts again
+  function resetLights() { for (const c of table.querySelectorAll('.pool, .opened')) c.classList.remove('pool', 'opened'); }
   function solveMoment() {
     board?.celebrate?.();
     if (!alreadySolved) {
@@ -228,7 +230,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     nextBtn.hidden = false;
     if (withHelp) {
       // the board starts again so she can try it herself, if she likes
-      setTimeout(() => { if (!alive) return; state = initState(p); undoStack.length = 0; practice = true; board?.render?.(); lampsOf(); app.say(AFTER_SHOW[0].text, 'maestra'); }, 3600);
+      setTimeout(() => { if (!alive) return; state = initState(p); undoStack.length = 0; practice = true; resetLights(); board?.render?.(); lampsOf(); app.say(AFTER_SHOW[0].text, 'maestra'); }, 3600);
     }
   }
 

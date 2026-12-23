@@ -730,7 +730,7 @@ front  (columns 1..2 left to right, seen from the podium)
   - undefined
   - violin sits right next to cello, on its left
   - clarinet sits directly behind flute
-- **Valid arrangements:** 744 (the checker accepts any of them). **Stored "show me" arrangement:**
+- **Valid arrangements:** 1098 (the checker accepts any of them). **Stored "show me" arrangement:**
 ```
 row 3  trumpet  horn     timpani  .        
 row 2  .        .        .        clarinet 
@@ -1573,7 +1573,7 @@ The spec was followed section by section; where building it showed a flaw, the d
 **Logic and flow**
 
 1. "Show me" no longer leaves a dead board. After the board resets, `practice` mode lets her place things freely: nothing is saved, no ray is added, Next stays up, and finishing it only gives the glad figures and the fact again.
-2. P05 and P06 teach what they say. P05 has a rule card "Loud sit behind the quiet" (`loudBehind`) and P06 "Rows: strings, winds, brass" (`familyOrder`); the checkers, the design's solver, the verifier and the counts changed (P05 744 answers, P06 132). Help prefers the stored answer when several are equally close to what she has placed.
+2. P05 and P06 teach what they say. P05 has a rule card "Loud players: not in front" (`notFront`, so the shadows still decide where the quiet players may stand) and P06 "Rows: strings, winds, brass" (`familyOrder`); the checkers, the design's solver, the verifier and the counts changed (P05 1098 answers, P06 132). Help prefers the stored answer when several are equally close to what she has placed.
 3. The Programme's Back returns the way she came (rest, then Hall, then Programme, Back, Back lands on the resting scene). The Desk's "full" message opens My pieces.
 4. New game keeps her own tunes (`pieces` and `desk`); Keep it refuses a copy of a tune already kept; Remove can be undone with "Put it back" until she leaves the page.
 5. Facts made exact: P12 ("Vivaldi was born in 1678 and Chopin in 1810: over a hundred years apart"; "Each was born a little later than the one before") and the piano line in P06 and the Hall.

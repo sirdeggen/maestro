@@ -38,9 +38,9 @@ export function figureEl(kind, inner, { x, base, h, flip = false, cls = '' }) {
  * x is a fraction of the stage's opening, 0 at the middle.
  */
 const TIERS = {
-  violin: [0, -0.34], cello: [0, -0.19], harp: [0, 0.2], piano: [0, 0.38],
-  flute: [1, -0.27], clarinet: [1, -0.12], horn: [1, 0.15], trumpet: [1, 0.3],
-  timpani: [2, -0.2], triangle: [2, 0.12],
+  violin: [0, -0.34], cello: [0, -0.19], harp: [0, 0.24], piano: [0, 0.41],
+  flute: [1, -0.27], clarinet: [1, -0.12], horn: [1, 0.12], trumpet: [1, 0.325],
+  timpani: [2, -0.2], triangle: [2, 0.225],
 };
 export function seatPlan(stage, W, o) {
   const L = o === 'l';

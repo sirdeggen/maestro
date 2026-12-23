@@ -10,7 +10,7 @@ export function layoutProblems() {
   const name = (e) => (e.getAttribute('aria-label') || e.dataset.id || e.textContent || e.className || '?').toString().trim().replace(/\s+/g, ' ').slice(0, 30);
   const phone = W < 520;
   for (const e of document.querySelectorAll('.mx button, .mx .plate')) {
-    if (!visible(e) || e.closest('.tile.dragging')) continue;
+    if (!visible(e) || e.closest('.tile.dragging') || e.classList.contains('hit')) continue;   // a player on the stage: the family plates are the 64 px way in
     const r = e.getBoundingClientRect();
     const min = e.classList.contains('plate-main') ? 84 : 64;
     const floor = (e.classList.contains('notch') || e.classList.contains('gap') || e.classList.contains('cell')) ? 0 : (phone ? 60 : 64);

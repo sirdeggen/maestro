@@ -25,26 +25,29 @@ export function hallScreen(app, { back = 'title' }) {
   const layer = document.createElement('div'); layer.className = 'hit-layer'; ui.appendChild(layer);
   // on a phone the controls sit together on a sheet under the picture; elsewhere the sheet adds no box of its own
   const sheet = document.createElement('div'); sheet.className = 'hall-sheet'; ui.appendChild(sheet);
-  const nameplate = document.createElement('div'); nameplate.className = 'nameplate'; nameplate.hidden = true; ui.appendChild(nameplate);
   const line = document.createElement('div'); line.className = 'caption hall-line'; line.hidden = true;
   const mends = document.createElement('div'); mends.className = 'mends';
 
   async function goBack() {
     if (back === 'rest') { const d = await import('../story/director.js'); d.show(app); } else { const m = await import('./title.js'); app.go(m.titleScreen, {}); }
   }
-  function say(text, who = 'narrator') { line.hidden = false; line.innerHTML = `<div class="words"><div class="text">${text}</div></div>`; app.say(text, who); }
+  function say(text, who = 'narrator', name = '') { line.hidden = false; line.innerHTML = `<div class="words">${name ? `<div class="name">${name}</div>` : ''}<div class="text">${text}</div></div>`; app.say(text, who); }
   let hitBtns = [];
   function build() {
     layer.innerHTML = ''; hitBtns = [];
     const plan = box.world.plan;
-    for (const id of seats) {
+    // back tier first, so the players in front are on top where their boxes overlap
+    for (const id of [...seats].sort((a, b) => plan[a].y - plan[b].y)) {
       const p = plan[id]; const sc = box.toScreen(p.x, p.y);
-      const w = Math.max(72, 150 * p.s * sc.s * 1.1); const h = Math.max(96, 392 * p.s * sc.s * 0.9);
+      // a player's box covers the figure from the feet to above the head of the tallest (adults are drawn longer)
+      const ph = app.vw < 520; const w = Math.max(ph ? 34 : 72, 150 * p.s * sc.s * (ph ? 0.8 : 1.1)); const h = Math.max(ph ? 60 : 96, 392 * p.s * sc.s * 1.12);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'hit'; b.dataset.id = `player:${id}`; b.setAttribute('aria-label', `${PLAYER_NAME[id]}, ${INSTRUMENTS[id].name}`);
       b.style.cssText = `left:${Math.max(0, Math.min(app.vw - w, sc.x - w / 2))}px;top:${sc.y - h}px;width:${w}px;height:${h}px;`;
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); tapPlayer(id, sc, h); });
       layer.appendChild(b); hitBtns.push(b);
     }
+    // the sunburst button sits over the rays above the arch
+    { const open = box.world.scene.openRect; const c = box.toScreen(box.world.W / 2, open.top - 62); const k = c.s; sunBtn.style.cssText = `left:${c.x - 150 * k}px;top:${c.y - 50 * k}px;width:${300 * k}px;height:${Math.max(72, 100 * k)}px;transform:none;`; }
     // family arcs: labels on the floor
     const fams = { Strings: ['violin', 'cello', 'harp'], Woodwinds: ['flute', 'clarinet'], Brass: ['horn', 'trumpet'], Percussion: ['timpani', 'triangle'], Keyboard: ['piano'] };
     let fy = 140; const fams_ = [];
@@ -69,10 +72,7 @@ export function hallScreen(app, { back = 'title' }) {
   function tapPlayer(id, sc, h) {
     app.unlock();
     const len = app.synth.call(id, 4);
-    nameplate.hidden = false;
-    nameplate.innerHTML = `<b>${PLAYER_NAME[id]}</b><span>${INSTRUMENTS[id].name} · ${INSTRUMENTS[id].family}</span>`;
-    nameplate.style.left = `${sc.x}px`; nameplate.style.top = `${sc.y + 8}px`;
-    say(HALL.players[id]);
+    say(HALL.players[id], 'narrator', `${PLAYER_NAME[id]}, ${INSTRUMENTS[id].name} (${INSTRUMENTS[id].family})`);
     box.world.drawSeats(seats, null, { [id]: 'play' });
     setTimeout(() => { box.world.drawSeats(seats); }, len * 1000 + 200);
   }

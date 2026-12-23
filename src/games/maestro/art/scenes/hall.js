@@ -89,7 +89,11 @@ export function hall(W, H, o, opts = {}) {
       aud += g({ transform: `translate(${bx} ${by + 58})` }, audienceRow(W * 0.17, 0, 0.78, 4, null, 7 + t + (side > 0 ? 9 : 0)));
     }
   }
-  const frontRow = audienceRow(W, lip + (L ? 62 : 74), L ? 1.55 : 1.7, L ? 13 : 9, null, 31);
+  // rows of people, each nearer row larger and lower, so the pit is full to the bottom of the picture
+  const frontRow = audienceRow(W, lip + (L ? 62 : 74), L ? 1.55 : 1.7, L ? 13 : 9, null, 31)
+    + audienceRow(W, lip + (L ? 132 : 170), L ? 1.95 : 2.15, L ? 11 : 7, null, 47)
+    + (L ? '' : audienceRow(W, lip + 262, 2.7, 5, null, 59))
+    + `<linearGradient id="pitfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07050A" stop-opacity="0"/><stop offset="1" stop-color="#07050A" stop-opacity="0.92"/></linearGradient>` + rect(0, H - 120, W, 120, { fill: 'url(#pitfade)' });
   const pitFront = frontRow;
   // light
   let light = '';

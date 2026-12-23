@@ -495,7 +495,7 @@ export function ruleLabel(r, grid) {
     case 'behind': return `${NAME[r.a]} right behind ${NAME[r.b].toLowerCase()}`;
     case 'adjacent': return `${NAME[r.a]} next to ${NAME[r.b].toLowerCase()}`;
     case 'shadow': return 'Nobody in a shadow';
-    case 'loudBehind': return 'Loud sit behind the quiet';
+    case 'notFront': return 'Loud players: not in front';
     case 'familyOrder': return 'Rows: strings, winds, brass';
     case 'together': return 'Families stay together';
     default: return '';

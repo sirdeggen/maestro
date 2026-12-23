@@ -135,7 +135,7 @@
 
 /* instrument card */
 .mx .card-i { width: 104px; height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding: 6px 4px 4px; color: #1A1418; background: linear-gradient(160deg, #F8EFD9, #E8DBB8); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); box-shadow: inset 0 0 0 2px #C9A24B, inset 0 0 0 5px #F4E9D2, inset 0 0 0 6px #C9A24B; }
-.mx .card-i .nm { font-weight: 700; font-size: 18px; line-height: 1; font-family: 'Poiret One', Andika, sans-serif; -webkit-text-stroke: 0.04em currentColor; letter-spacing: 0.03em; }
+.mx .card-i .nm { font-weight: 700; font-size: 18px; line-height: 1; }
 .mx .card-i svg.inst { width: 80px; height: 80px; }
 .mx .card-wrap { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55)); }
 
@@ -280,9 +280,7 @@
 .mx .fam { position: absolute; left: calc(14px + var(--safe-l)) !important; min-height: 64px; min-width: 168px; --bw: 16px; }
 .mx .lectern { position: absolute; left: calc(18px + var(--safe-l)); bottom: calc(26px + var(--safe-b)); }
 .mx .hall-hint { position: absolute; left: calc(100px + var(--safe-l)); top: calc(92px + var(--safe-t)); font-size: 20px; color: var(--champagne); background: rgba(10, 7, 12, 0.86); border: 2px solid var(--gold); padding: 4px 16px; white-space: nowrap; }
-.mx .nameplate { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; padding: 6px 16px; background: linear-gradient(180deg, #5E4514, #2E2410); border: 2px solid var(--gold); color: var(--gold-hi); font-size: 18px; pointer-events: none; z-index: 8; }
-.mx .nameplate b { font-size: 22px; }
-.mx .hall-line { bottom: calc(14px + var(--safe-b)); min-height: 96px; }
+.mx .hall-line { bottom: calc(104px + var(--safe-b)); min-height: 84px; padding-top: 14px; padding-bottom: 12px; }
 .mx .mends { position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(20px + var(--safe-b)); display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 64%; }
 .mx .sunbtn { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); width: min(300px, 40%); height: 96px; margin: 0; background: transparent; border: 0; border-radius: 50%; z-index: 4; }
 .mx .sunbtn:active { background: radial-gradient(ellipse, rgba(255, 240, 192, 0.25), transparent 70%); }
@@ -667,3 +665,10 @@
 .mx[data-o='p'] .rest-plates .plate { font-size: 20px; }
 .mx[data-o='p'] .rest-plates .plate-label { white-space: normal; text-align: center; line-height: 1.1; }
 @media (prefers-reduced-motion: reduce) { .mx .bd .ray.new { animation: none; } .mx .strip-glass.ask { animation: none; } }
+.mx[data-size='s'] .card-i svg.inst { max-height: 54%; }
+/* the page is as tall as its row, padding included, so the tab row never covers a kept piece */
+.mx .leaf { box-sizing: border-box; }
+.mx .pg .pieces { flex: 1 1 0; min-height: 0; }
+.mx .pg { min-height: 0; }
+/* the strip of voices slides sideways: its right edge fades so it is plain that there are more */
+.mx[data-size='s'] .voices { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); padding-right: 24px; }

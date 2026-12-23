@@ -28,7 +28,7 @@ const HEAD = {
  * The face: head shape, ears, eyes, brows, nose, mouth, cheeks. `cy` shifts the whole head.
  * eyes: open | closed | crescent | up | side. mouth: smile | big | o | flat | talk.
  */
-export function face({ kind = 'child', skin = C.skin, eyes = 'open', mouth = 'smile', brows = 'soft', look = [0, 0], glasses = null, k = 1, blink = true, iris = '#6A4A2A' } = {}) {
+export function face({ kind = 'child', skin = C.skin, eyes = 'open', mouth = 'smile', brows = 'soft', look = [0, 0], glasses = null, k = 1, blink = true, iris = '#46321F' } = {}) {   // a dark warm iris for everyone: no colour is claimed for a real child
   const ey = kind === 'child' ? 57 : 52; const ex = kind === 'child' ? 18 : 15; const er = kind === 'child' ? 6.8 : 5.4;
   const my = kind === 'child' ? 80 : 77; const ny = kind === 'child' ? 70 : 66;
   const earX = kind === 'child' ? 47 : 39;

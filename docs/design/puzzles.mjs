@@ -63,13 +63,13 @@ export const PUZZLES = [
       players: ['trumpet', 'harp', 'clarinet', 'timpani', 'violin', 'flute', 'horn', 'cello'],
       rules: [
         { t: 'fixed', id: 'harp', at: [1, 1] },
-        { t: 'shadow' }, { t: 'loudBehind' },
+        { t: 'shadow' }, { t: 'notFront' },
         { t: 'nextTo', a: 'violin', b: 'cello' },
         { t: 'behind', a: 'clarinet', b: 'flute' },
       ],
     },
     solution: null, searched: true,
-    expectSolutions: 744,
+    expectSolutions: 1098,
   },
   {
     id: 'P06', chapter: 2, board: 'seating', diff: 7, arrives: 'horn',
