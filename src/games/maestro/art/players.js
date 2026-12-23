@@ -57,6 +57,13 @@ export function stand({ lit = false } = {}) {
 }
 
 const concertJacket = '#17121A';
+/** The Deco touches every player wears: a gold chevron down the lapels, a bow tie and a pocket square in the player's own jewel colour. */
+function deco(spec, sy) {
+  return path(`M-13 ${sy - 2}L0 ${sy + 40}L13 ${sy - 2}`, { fill: 'none', stroke: C.goldHi, strokeWidth: 1.6, opacity: 0.85, strokeLinejoin: 'round' })
+    + path(`M-8 ${sy + 4}L0 ${sy + 8}L8 ${sy + 4}L8 ${sy + 13}L0 ${sy + 9}L-8 ${sy + 13}Z`, { fill: spec.tie, stroke: lighten(spec.tie, -0.45), strokeWidth: 0.8 }) + circle(0, sy + 8, 2.4, { fill: spec.tie, stroke: C.gold, strokeWidth: 0.8 })
+    + path(`M-34 ${sy + 30}L-22 ${sy + 28}L-24 ${sy + 40}L-32 ${sy + 38}Z`, { fill: spec.tie, stroke: C.gold, strokeWidth: 0.9 })
+    + path(`M-30 ${sy + 31}L-24 ${sy + 33}`, { stroke: '#fff', strokeWidth: 0.9, opacity: 0.6 });
+}
 /**
  * A seated player. pose: rest | play | listen | glad. Coordinates: head top at (0,0), seat at y=262.
  * `lit` lights a small halo under the head (used while their voice sounds).
@@ -77,8 +84,8 @@ export function seated(id, poseName = 'rest', { hairOverride } = {}) {
   const sleeve = concertJacket;
   const armP = (side, [s, e, f]) => g({ class: playing ? `play-arm play-${side < 0 ? 'l' : 'r'}` : '', style: `transform-origin:${side * 44}px ${sy + 6}px` },
     arm({ side, sx: 44, sy: sy + 6, s, e, f: f || 1, L1: kind === 'adult' ? 74 : 64, L2: kind === 'adult' ? 64 : 56, w: 24, sleeve, cuff: C.ivory, trim: C.gold, skin: C.skin, handScale: 0.9 }));
-  const body = jacket({ sy, hw: 46 * wide, hem: 266, hemW: 42 * wide, color: sleeve, collar: C.ivory, buttons: 3, trim: C.gold })
-    + path(`M-8 ${sy + 4}L8 ${sy + 4}L5 ${sy + 12}L-5 ${sy + 12}Z`, { fill: spec.tie, stroke: lighten(spec.tie, -0.4), strokeWidth: 0.8 });
+  const body = jacket({ sy, hw: 46 * wide, hem: 266, hemW: 42 * wide, color: sleeve, collar: C.ivory, lapel: '#2A2030', buttons: 3, trim: C.gold })
+    + deco(spec, sy);
   const headG = g({ style: `transform-origin:0 98px;${TR(0, 0, poseName === 'listen' ? -3 : 0)}${kind === 'adult' ? ' scale(0.9)' : ''}`, class: 'head' },
     face({ kind: kind === 'adult' ? 'adult' : 'child', eyes, mouth: fc.mouth, brows: fc.brows, glasses: spec.glasses || null, k: 1, look: [0, 0] })
     + hairFront(style, hair, kind === 'adult' ? 'adult' : 'child')
@@ -119,8 +126,8 @@ export function standing(id, poseName = 'glad') {
   return `<g class="fig standing stand-${id} pose-${poseName}">`
     + hairBack(style, hair, kind)
     + [-1, 1].map((s) => shaded(`M${s * 6} ${hipY - 4}L${s * 40} ${hipY - 4}L${s * 34} 392L${s * 8} 392Z`, '#1B1620', { sw: 1 }) + shoe(s, s * 22 + s * 4, 396, '#0E0C0E')).join('')
-    + jacket({ sy, hw: 46 * wide, hem: hipY + 8, hemW: 40 * wide, color: concertJacket, collar: C.ivory, buttons: 3, trim: C.gold })
-    + path(`M-8 ${sy + 4}L8 ${sy + 4}L5 ${sy + 12}L-5 ${sy + 12}Z`, { fill: spec.tie })
+    + jacket({ sy, hw: 46 * wide, hem: hipY + 8, hemW: 40 * wide, color: concertJacket, collar: C.ivory, lapel: '#2A2030', buttons: 3, trim: C.gold })
+    + deco(spec, sy)
     + path('M-12 98L12 98L10 110L-10 110Z', { fill: C.skinShade })
     + g({ class: 'head' }, face({ kind, eyes: 'open', mouth: fc.mouth, brows: 'up', glasses: spec.glasses || null }) + hairFront(style, hair, kind)
       + (spec.moustache ? path('M-17 72C-10 66 -2 70 0 72C2 70 10 66 17 72C12 80 4 78 0 76C-4 78-12 80-17 72Z', { fill: '#8E8E94' }) : ''))
