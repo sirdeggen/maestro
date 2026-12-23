@@ -4,20 +4,17 @@ export const meta = {
   tone: 'ochre',
   icon: `
     <svg viewBox="0 0 160 150" aria-hidden="true">
-      <path d="M8 28 H28 V118 H8 Z" fill="#C98A6A" stroke="#5E4632" stroke-width="3"/>
-      <path d="M132 28 H152 V118 H132 Z" fill="#C98A6A" stroke="#5E4632" stroke-width="3"/>
-      <path d="M18 118 H142 V132 H18 Z" fill="#C9A77C" stroke="#5E4632" stroke-width="3"/>
-      <path d="M70 96
-        C58 96 54 108 58 116
-        C54 122 62 132 70 132
-        C78 132 86 122 82 116
-        C86 108 82 96 70 96 Z" fill="#C9844A" stroke="#5E4632" stroke-width="3"/>
-      <path d="M66 78 V100 M74 74 V102" stroke="#F5EFE4" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M68 64 V92" stroke="#5E4632" stroke-width="4" stroke-linecap="round"/>
-      <path d="M64 62 C64 50 78 48 76 60" fill="none" stroke="#5E4632" stroke-width="4" stroke-linecap="round"/>
-      <path d="M40 108 L96 58" stroke="#5E4632" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="98" cy="54" r="7" fill="#F5EFE4" stroke="#5E4632" stroke-width="3"/>
-      <path d="M108 70 C118 62 132 70 128 84 C138 78 142 96 128 100 C132 112 116 114 112 100 C100 108 96 90 108 84 C102 74 108 66 108 70 Z" fill="#D4A857" stroke="#5E4632" stroke-width="3"/>
+      <defs>
+        <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C0"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8A6A24"/></linearGradient>
+        <linearGradient id="mv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E1426"/><stop offset="1" stop-color="#3C0A14"/></linearGradient>
+      </defs>
+      <rect x="4" y="4" width="152" height="142" rx="22" fill="#0B0A0C"/>
+      <path d="M80 118L12 60A96 96 0 0 1 36 28Z M80 118L40 24A96 96 0 0 1 64 12Z M80 118L68 10A96 96 0 0 1 92 10Z M80 118L96 12A96 96 0 0 1 120 24Z M80 118L124 28A96 96 0 0 1 148 60Z" fill="url(#mg)"/>
+      <path d="M80 118L26 40A96 96 0 0 1 40 24ZM80 118L54 16A96 96 0 0 1 68 10ZM80 118L110 14A96 96 0 0 1 120 24ZM80 118L134 40A96 96 0 0 1 148 60Z" fill="#1A1418" opacity=".001"/>
+      <path d="M24 130A56 56 0 0 1 136 130Z" fill="url(#mv)" stroke="url(#mg)" stroke-width="3"/>
+      <path d="M32 134L124 40" stroke="#F4E9D2" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="126" cy="38" r="5" fill="url(#mg)"/>
+      <path d="M126 44V54M118 74H134L126 54Z" fill="none" stroke="#BFC6CF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     </svg>
   `,
 };
