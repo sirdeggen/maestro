@@ -35,7 +35,12 @@ for (const p of PUZZLES) {
     note(`${sols.length} valid arrangements`);
     if (p.expectSolutions != null) ok(sols.length === p.expectSolutions, `${p.id} expected ${p.expectSolutions} solutions, found ${sols.length}`);
     ok(sols.length >= 2, `${p.id} has more than one solution`);
-    if (!p.solution) { p.solution = sols[Math.floor(sols.length / 2)]; stored[p.id] = p.solution; }
+    if (!p.solution) {
+      // the demo ("show me") arrangement: loud players as far back as the rules allow
+      const back = (s) => p.data.players.reduce((n, id) => n + (INSTRUMENTS[id].loud ? s[id][0] : 0), 0);
+      p.solution = sols.reduce((best, s) => (back(s) > back(best) ? s : best), sols[0]);
+      stored[p.id] = p.solution;
+    }
     ok(seatingIssues(p.data, p.solution).length === 0, `${p.id} stored solution replays: ${seatingIssues(p.data, p.solution)}`);
     // the wrong first guess must be diagnosable: swapping two players in the stored solution breaks something or is another solution
     const ids = p.data.players; const a = ids[0]; const b = ids[1];
@@ -123,6 +128,45 @@ for (const p of PUZZLES) {
     console.log('   bar loud entries | why not:');
     for (let b = 1; b <= 16; b++) console.log(`   ${String(b).padStart(2)}  ${loud[b]}   ${entries[b].join('+') || '-'}  | ${cueIssues(FINALE, b).join('; ') || 'OK'}`);
   }
+}
+// ---- every spoken or shown line: sentences are short, nothing scolds, nothing is cut off
+import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW } from './story.mjs';
+const lines = [];
+const SKIP = new Set(['pose', 'who', 'id', 'icon', 'place', 'time', 'weather', 'piece', 'cast', 'arrive', 'puzzle', 'concert', 'rest', 'board', 'title', 'subtitle', 'label']);
+const walk = (v, path) => {
+  if (typeof v === 'string') { if (v.length > 12) lines.push([path, v]); }
+  else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!SKIP.has(k)) walk(x, `${path}.${k}`); }
+};
+walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER');
+let longest = 0; let count = 0;
+const banned = /\b(wrong|incorrect|fail|failed|lives|score|stars?|smart|clever|good girl|hurry|timer)\b|\.\.\.|…/i;
+for (const [path, text] of lines) {
+  if (!/\s/.test(text)) continue;
+  count++;
+  ok(!banned.test(text), `${path} has a banned word or an ellipsis: ${text}`);
+  const plain = text.replace(/\{[a-z]+\}/g, 'word');
+  for (const sentence of plain.split(/(?<=[.!?])["']?\s+/)) {
+    const n = sentence.trim().split(/\s+/).length;
+    const isFact = /fact|credit/i.test(path);
+    const limit = path.includes('UI.grownUps') ? 40 : isFact ? 17 : 12;
+    if (!path.includes('UI.grownUps') && !isFact) longest = Math.max(longest, n);
+    if (n > limit) { fails++; console.log(`FAIL ${path}: ${n} words in a sentence (max ${limit}): ${sentence}`); }
+  }
+}
+note(`${count} lines checked, longest ordinary sentence ${longest} words`);
+const pids = new Set(PUZZLES.map((p) => p.id));
+const seenP = new Set();
+for (const ch of STORY) for (const b of ch.beats) {
+  if (b.puzzle) { ok(pids.has(b.puzzle), `story names ${b.puzzle}`); seenP.add(b.puzzle); }
+  for (const st of b.steps || []) if (st.arrive) ok(ARRIVE[st.arrive], `arrive ${st.arrive}`);
+}
+ok(seenP.size === PUZZLES.length, 'every puzzle is in the story');
+ok(PUZZLES.every((p) => PUZZLE_TEXT[p.id]), 'every puzzle has text');
+ok(JSON.stringify([...seenP]) === JSON.stringify(PUZZLES.map((p) => p.id)), 'story order = puzzle order');
+for (const p of PUZZLES.filter((q) => q.arrives)) {
+  const ch = STORY[p.chapter];
+  ok(ch && ch.beats.some((b) => (b.steps || []).some((s) => s.arrive === p.arrives)), `${p.id} arrival of ${p.arrives} told in chapter ${p.chapter}`);
 }
 // seats arrive once each
 const arrivals = PUZZLES.map((p) => p.arrives).filter(Boolean);
