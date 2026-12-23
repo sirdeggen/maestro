@@ -2,18 +2,17 @@
 // nothing happens by itself. After about three chapters in one sitting, a soft pause is offered once.
 import { STORY, UI, PAUSE } from '../story/script.js';
 import { plate } from '../art/ui.js';
-import { miniSun } from '../art/hud.js';
 import { hallBase } from './hallbase.js';
 import { portrait } from '../art/hud.js';
 
 export function restScreen(app, { chapter, id }) {
   const ch = STORY[chapter];
   const screen = document.createElement('div'); screen.className = 'screen rest';
-  const box = hallBase(app, { sceneOpts: { mode: 'rest', gala: chapter === 5 }, back: 'idle' });
+  const box = hallBase(app, { sceneOpts: { mode: 'rest', gala: chapter === 5 }, back: null, cast: [{ who: 'audrey', pose: 'glad', at: 'podium' }] });
   screen.appendChild(box.box);
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);
-  const top = document.createElement('div'); top.className = 'topbar'; top.innerHTML = `<span class="title">${ch.title}</span>${miniSun(app.s.solved.length)}`;
+  const top = document.createElement('div'); top.className = 'topbar'; top.innerHTML = `<span class="title">${ch.title}</span>`;
   ui.appendChild(top);
   const finale = chapter === 5;
   // she has reached the end of a chapter in this sitting

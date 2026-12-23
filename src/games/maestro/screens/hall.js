@@ -16,7 +16,7 @@ export function hallScreen(app, { back = 'title' }) {
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);
   const top = document.createElement('div'); top.className = 'topbar'; top.innerHTML = '<span class="title">The Hall</span>';
-  const sunBtn = document.createElement('button'); sunBtn.type = 'button'; sunBtn.className = 'sunbtn'; sunBtn.setAttribute('aria-label', 'Count the rays'); sunBtn.dataset.id = 'sunburst'; sunBtn.innerHTML = miniSun(app.s.solved.length, { w: 150, h: 78 });
+  const sunBtn = document.createElement('button'); sunBtn.type = 'button'; sunBtn.className = 'sunbtn'; sunBtn.setAttribute('aria-label', 'Count the rays'); sunBtn.dataset.id = 'sunburst'; sunBtn.innerHTML = '';
   top.appendChild(sunBtn);
   const right = document.createElement('div'); right.className = 'topright';
   const backBtn = plate({ label: UI.nav.back, icon: 'back', id: 'back', onPress: () => goBack() });
@@ -47,7 +47,7 @@ export function hallScreen(app, { back = 'title' }) {
     }
     // family arcs: labels on the floor
     const fams = { Strings: ['violin', 'cello', 'harp'], Woodwinds: ['flute', 'clarinet'], Brass: ['horn', 'trumpet'], Percussion: ['timpani', 'triangle'], Keyboard: ['piano'] };
-    let fy = 118; const fams_ = [];
+    let fy = 140; const fams_ = [];
     for (const [fam, ids] of Object.entries(fams)) {
       const here = ids.filter((i) => seats.includes(i)); if (!here.length) continue;
       const b = plate({ label: fam, icon: null, id: `family:${fam}`, onPress: () => tapFamily(fam, here) });

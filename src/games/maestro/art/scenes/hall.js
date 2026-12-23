@@ -19,7 +19,8 @@ function audienceRow(W, y, scale, n, hairs, seed) {
   const gap = W / n;
   for (let i = 0; i < n; i++) {
     const hair = hairs && hairs[i] ? hairs[i] : (rnd() < 0.35 ? ['#4A3224', '#A57C55', '#211B19', '#C29A62', '#6E4128'][Math.floor(rnd() * 5)] : null);
-    o += g({ transform: `translate(${num(gap * (i + 0.5) + (rnd() - 0.5) * gap * 0.3)} ${num(y + (rnd() - 0.5) * 6)}) scale(${(scale * (0.9 + rnd() * 0.2)).toFixed(2)})` }, audienceMember(hair));
+    const tone = ['#1A1418', '#2A1722', '#1B2230', '#24181A'][Math.floor(rnd() * 4)]; const q = rnd(); const arm = q < 0.13 ? 'up' : q < 0.3 ? 'prog' : null;
+    o += g({ transform: `translate(${num(gap * (i + 0.5) + (rnd() - 0.5) * gap * 0.3)} ${num(y + (rnd() - 0.5) * 6)}) scale(${(scale * (0.9 + rnd() * 0.2)).toFixed(2)})` }, audienceMember(hair, 1, { tone, arm }));
   }
   return o;
 }
@@ -31,7 +32,7 @@ export function hall(W, H, o, opts = {}) {
   // the proscenium opening
   const openW = L ? W * 0.72 : W * 0.86; const openL = cx - openW / 2; const openR = cx + openW / 2;
   const archTop = L ? H * 0.2 : (sign ? H * 0.345 : H * 0.3); const archSpring = L ? H * 0.34 : (sign ? H * 0.43 : H * 0.4);
-  const stageBack = L ? H * 0.5 : H * 0.54; const lip = L ? H * 0.755 : H * 0.7;
+  const stageBack = L ? H * 0.5 : H * 0.54; const lip = L ? H * (mode === 'title' ? 0.735 : 0.755) : H * 0.7;
   const floorY = lip - 18;
   let back = '';
   // 1. the wall: a sunburst of fifteen rays. Lit ones are gold; the others wait in dark brass.
@@ -94,20 +95,22 @@ export function hall(W, H, o, opts = {}) {
   let light = '';
   const spots = L ? [[W * 0.12, 20, W * 0.36, floorY - 30, 90], [W * 0.88, 20, W * 0.64, floorY - 30, 90], [W * 0.3, 20, W * 0.5, floorY - 20, 70], [W * 0.7, 20, W * 0.5, floorY - 20, 70]] : [[W * 0.1, 30, W * 0.34, floorY - 30, 80], [W * 0.9, 30, W * 0.66, floorY - 30, 80]];
   const tintBeam = gala ? 1 : 0.8;
-  for (const [lx, ly, fx, fy, fr] of spots) light += g({ filter: 'url(#soft3)' }, beam(lx, ly, fx, fy, fr, { lamp: false, strength: tintBeam }));
+  let lightBack = '';
+  // the beams fall behind the players, so the light lies on the floor and the curtain and never washes a face
+  for (const [lx, ly, fx, fy, fr] of spots) lightBack += g({ filter: 'url(#soft3)' }, beam(lx, ly, fx, fy, fr, { lamp: false, strength: tintBeam }));
   for (const [lx, ly] of spots) light += g({}, circle(lx, ly, 8, { fill: 'url(#lampOn)', stroke: C.goldDeep, strokeWidth: 2 }) + circle(lx, ly, 20, { fill: 'url(#glow)' }));
   const tabs = tabCurtain(-1, W, H * 0.86, { width: W * (L ? 0.1 : 0.07) }) + tabCurtain(1, W, H * 0.86, { width: W * (L ? 0.1 : 0.07) });
   const front = (gala ? aud : '') + pit + (mode === 'title' || mode === 'hall' || mode === 'concert' ? pitFront : '') + podium(cx, lip - (L ? 28 : 18), L ? 1.1 : 1.05)
     + footlights(W, lip - 24, L ? 13 : 8, { glow: true }) + tabs + valance(W, 64) + signMarkup + `<rect width="${W}" height="${H}" fill="url(#vignette)"/>`;
   const stageH = floorY - stageBack;
   return {
-    back, front, foreground: '', light,
+    back, front, foreground: '', light, lightBack,
     floor: { kind: 'parquet', y0: stageBack, y1: lip - 6, hy: stageBack - 120, fog: '#240B14', fogAmount: 0.5, tint: 'rgba(255,200,120,.3)', plank: 58, sheen: 'rgba(255,230,160,.26)' },
     floorY, wallY: stageBack, lip, tint: gala ? 'rgba(255,217,138,.22)' : 'rgba(255,200,130,.12)', weather: 'dust',
     stage: { y: stageBack + stageH * 0.42, spread: openW * (L ? 0.38 : 0.4), cx, s: L ? 0.34 : 0.3 },
     // Audrey seen from behind on the podium (title, Hall, concerts)
     audrey: { x: cx, base: lip - (L ? 34 : 24), h: L ? H * 0.34 : H * 0.28 },
-    slots: L ? { audrey: [W * 0.3, floorY + 10, 276], maestra: [W * 0.62, floorY + 10, 400], wren: [W * 0.8, floorY + 6, 176] } : { audrey: [W * 0.3, floorY + 10, 230], maestra: [W * 0.7, floorY + 10, 340], wren: [W * 0.84, floorY + 6, 150] },
+    slots: L ? { audrey: [W * 0.3, floorY - 6, 276], maestra: [W * 0.62, floorY - 6, 400], wren: [W * 0.8, floorY - 8, 176] } : { audrey: [W * 0.3, floorY - 6, 230], maestra: [W * 0.7, floorY - 6, 340], wren: [W * 0.84, floorY - 8, 150] },
     openRect: { l: openL, r: openR, top: archTop, bottom: stageBack },
   };
 }

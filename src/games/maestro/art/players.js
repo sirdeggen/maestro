@@ -164,9 +164,12 @@ export function audreyBack(poseName = 'idle', { cast } = {}) {
 
 // ---- audience, Tick -------------------------------------------------------------------------
 /** A seated audience member: head and shoulders in ink, a rim of gold light, a patch of hair colour on the front rows. */
-export function audienceMember(hairColor = null, r = 1) {
+export function audienceMember(hairColor = null, r = 1, { tone = C.ink, arm = null } = {}) {
   const hair = hairColor ? path('M-14 -2C-14 -16 14 -16 14 -2C10 -8 -10 -8 -14 -2Z', { fill: hairColor, opacity: 0.9 }) : '';
-  return g({}, path('M-22 34C-22 14 -12 10 0 10C12 10 22 14 22 34Z', { fill: C.ink }) + circle(0, -2, 14 * r, { fill: C.ink }) + hair
+  // a few have a hand up, a few hold a lit programme: the hall is full of people, not one grey shape
+  const extra = arm === 'up' ? path('M16 30C26 20 30 6 28 -14', { fill: 'none', stroke: tone, strokeWidth: 8, strokeLinecap: 'round' }) + circle(28, -18, 6, { fill: tone }) + path('M22 -16C24 -24 30 -24 32 -18', { fill: 'none', stroke: C.goldHi, strokeWidth: 1, opacity: 0.5 })
+    : arm === 'prog' ? path('M-14 34L-8 18L8 18L14 34Z', { fill: tone }) + path('M-9 26L-5 14L9 16L7 28Z', { fill: C.ivory, opacity: 0.92 }) + path('M-4 18L7 20', { stroke: '#8A7A5A', strokeWidth: 0.8 }) : '';
+  return g({}, path('M-22 34C-22 14 -12 10 0 10C12 10 22 14 22 34Z', { fill: tone }) + circle(0, -2, 14 * r, { fill: tone }) + hair + extra
     + path('M-22 34C-22 14-12 10 0 10', { fill: 'none', stroke: C.goldHi, strokeWidth: 1, opacity: 0.45 }) + path('M-14 -2C-14-14 0-18 8-14', { fill: 'none', stroke: C.goldHi, strokeWidth: 1.2, opacity: 0.5 }));
 }
 

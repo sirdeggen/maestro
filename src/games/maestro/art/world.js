@@ -32,21 +32,24 @@ export function figureEl(kind, inner, { x, base, h, flip = false, cls = '' }) {
   return el;
 }
 
-/** Orchestra seat positions on the stage for a scene: three arcs, strings in front. */
+/**
+ * The orchestra as a seating plan, three shallow tiers with a gap at the middle for the podium: strings in
+ * front, the winds and brass behind them, the drums at the back, the harp and the piano at the sides.
+ * x is a fraction of the stage's opening, 0 at the middle.
+ */
+const TIERS = {
+  violin: [0, -0.34], cello: [0, -0.19], harp: [0, 0.2], piano: [0, 0.38],
+  flute: [1, -0.27], clarinet: [1, -0.12], horn: [1, 0.15], trumpet: [1, 0.3],
+  timpani: [2, -0.2], triangle: [2, 0.12],
+};
 export function seatPlan(stage, W, o) {
   const L = o === 'l';
-  const rows = { strings: 0, woodwinds: 1, brass: 2, percussion: 3 };
-  const spec = {
-    violin: ['strings', -0.78], cello: ['strings', -0.26], harp: ['strings', 0.26],
-    flute: ['woodwinds', -0.62], clarinet: ['woodwinds', -0.12],
-    horn: ['brass', -0.5], trumpet: ['brass', 0.0],
-    timpani: ['percussion', -0.2], triangle: ['percussion', 0.5],
-    piano: ['piano', 0.95],
-  };
+  const openW = stage.spread / (L ? 0.38 : 0.4);
+  const k = L ? 1 : 1.12;
   const out = {};
-  for (const [id, [row, t]] of Object.entries(spec)) {
-    const r = row === 'piano' ? 1.2 : rows[row];
-    out[id] = { x: stage.cx + t * stage.spread * (1 - r * 0.07), y: stage.y + (row === 'piano' ? 6 : r * -9) * (L ? 1 : 1.2), s: stage.s * (1 - r * 0.06) };
+  for (const [id, [tier, t]] of Object.entries(TIERS)) {
+    const scale = stage.s * (1.34 - tier * 0.1) * (id === 'piano' ? 1 : 1);
+    out[id] = { x: stage.cx + t * openW, y: stage.y + (1 - tier) * 38 * k + 26 * k, s: scale, tier };
   }
   return out;
 }
@@ -61,6 +64,7 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   el.innerHTML = `
     <svg class="w-back" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${scene.back}</svg>
     <canvas class="w-floor" style="position:absolute;left:0;top:${scene.floor.y0}px;width:${W}px;height:${H - scene.floor.y0}px"></canvas>
+    <svg class="w-lightb" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${scene.lightBack || ''}</svg>
     <svg class="w-mid" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"></svg>
     <div class="w-figs"></div>
     <svg class="w-front" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${scene.foreground || ''}${scene.front}</svg>
@@ -95,7 +99,7 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
   state.drawSeats(seats);
 
   const place1 = (who, poseName, slot, opts = {}) => {
-    const [sx, base, h] = slot;
+    const [sx, base, h] = opts.at === 'podium' && scene.audrey ? [scene.audrey.x, scene.audrey.base + 2, scene.audrey.h * 1.04] : slot;
     let kind = 'audrey'; let inner = '';
     if (who === 'audrey') inner = audreyFront(poseName, { cast: CAST.audrey });
     else if (who === 'maestra') { kind = 'maestra'; inner = maestra(poseName); }

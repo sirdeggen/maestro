@@ -5,7 +5,6 @@ import { UI, STORY } from '../story/script.js';
 import { PIECES, pieceById } from '../pieces.js';
 import { recordingById } from '../credits.js';
 import { plate } from '../art/ui.js';
-import { miniSun } from '../art/hud.js';
 import { hallBase } from './hallbase.js';
 import { createPlayer, chartOf, warm } from '../concert/player.js';
 import { swellGain, markFor } from '../concert/conduct.js';
@@ -26,11 +25,10 @@ export function concertScreen(app, { piece: id, onDone }) {
   screen.appendChild(box.box);
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);
-  const top = document.createElement('div'); top.className = 'topbar'; top.innerHTML = `<span class="title">${live ? 'The Finale' : pc.title}</span><span class="sunhost">${miniSun(app.s.solved.length)}</span>`;
+  const top = document.createElement('div'); top.className = 'topbar'; top.innerHTML = `<span class="title">${live ? 'The Finale' : pc.title}</span>`;
   const right = document.createElement('div'); right.className = 'topright';
   const backBtn = plate({ label: UI.nav.back, icon: 'back', id: 'back', onPress: async () => { player?.stop?.(); app.synth.stop(); stopLoop(); app.set((s) => ({ ...s, beat: Math.max(0, s.beat - 1) })); const d = await import('../story/director.js'); d.show(app); } });
   right.appendChild(backBtn); top.appendChild(right); ui.appendChild(top);
-  const sunHost = top.querySelector('.sunhost');
   // dynamic lamps on the left edge
   const dyn = document.createElement('div'); dyn.className = 'dyn'; dyn.setAttribute('aria-hidden', 'true');
   dyn.innerHTML = [...MARKS].reverse().map((m, i) => `<span class="dl" data-k="${5 - i}"><i></i><b>${m}</b></span>`).join('');
@@ -126,7 +124,11 @@ export function concertScreen(app, { piece: id, onDone }) {
   // ---- the loop: progress, beat pulse, the players -------------------------------------------------------
   const fill = ribbon.querySelector('i');
   const lightRibbon = (f) => { fill.style.transform = `scaleX(${Math.max(0, Math.min(1, f))})`; };
-  function sunPulse(v) { const g = box.world?.el.querySelector('.sunrays'); if (g) g.style.transform = `scale(${1 + 0.05 * v})`; const m = sunHost.querySelector('svg'); if (m) m.style.transform = `scale(${1 + 0.1 * v})`; }
+  function sunPulse(v) {
+    const w = box.world?.el; const g = w?.querySelector('.sunrays');
+    if (g) { g.style.transform = `scale(${1 + 0.06 * v})`; g.style.filter = `brightness(${1 + 0.6 * v})`; }
+    const b = w?.querySelector('.w-lightb'); if (b) b.style.opacity = String(0.72 + 0.28 * v);
+  }
   function loop() {
     cancelAnimationFrame(raf);
     const tick = () => {

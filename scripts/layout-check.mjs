@@ -16,7 +16,8 @@ export function layoutProblems() {
     const floor = (e.classList.contains('notch') || e.classList.contains('gap') || e.classList.contains('cell')) ? 0 : (phone ? 60 : 64);
     if (floor && (r.width < floor - 1 || r.height < floor - 1)) out.push(`small target ${name(e)} ${r.width | 0}x${r.height | 0}`);
     if (!phone && e.classList.contains('plate-main') && r.height < 83) out.push(`main plate low ${name(e)} ${r.height | 0}`);
-    if (r.left < -2 || r.top < -2 || r.right > W + 2 || r.bottom > H + 2) out.push(`past the edge ${name(e)} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
+    const scrolls = e.closest('.voices');   // a strip she can slide sideways
+    if (!scrolls && (r.left < -2 || r.top < -2 || r.right > W + 2 || r.bottom > H + 2)) out.push(`past the edge ${name(e)} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
   }
   for (const e of document.querySelectorAll('.mx .plate')) {
     if (!visible(e)) continue;

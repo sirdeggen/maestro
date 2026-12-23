@@ -10,7 +10,7 @@ export function titleScreen(app) {
   screen.className = 'screen title';
   const s = app.s;
   const fresh = isEmptySave(s);
-  const box = stageBox(app, { place: 'hall', seats: app.seats(), sceneOpts: { mode: 'title', sign: true, lit: s.solved.length }, audreyBack: 'conducting', sheet: true });
+  const box = stageBox(app, { place: 'hall', seats: app.seats(), sceneOpts: { mode: 'title', sign: true, lit: s.solved.length }, audreyBack: null, cast: [{ who: 'audrey', pose: 'glad', at: 'podium' }], sheet: true });
   screen.appendChild(box.box);
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);

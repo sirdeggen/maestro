@@ -2,7 +2,7 @@
 // than 250 ms after a line appeared); Hear again repeats the line. Nothing advances by itself.
 import { STORY, ARRIVE } from '../story/script.js';
 import { stageBox } from '../art/stagebox.js';
-import { portrait, SPEAKER_NAME, miniSun } from '../art/hud.js';
+import { portrait, SPEAKER_NAME } from '../art/hud.js';
 import { plate, icon } from '../art/ui.js';
 import { PLAYER } from '../art/players.js';
 
@@ -31,7 +31,7 @@ export function storyScreen(app, { chapter, beat, onDone, steps: customSteps = n
   const ui = document.createElement('div'); ui.className = 'ui'; screen.appendChild(ui);
   app.addHome(ui);
   const top = document.createElement('div'); top.className = 'topbar';
-  top.innerHTML = `<span class="title"></span>${miniSun(app.s.solved.length)}`;
+  top.innerHTML = '<span class="title"></span>';
   const right = document.createElement('div'); right.className = 'topright';
   const hear = plate({ label: 'Hear again', icon: 'hear', kind: 'burgundy', id: 'hear', onPress: () => speakCurrent() });
   right.appendChild(hear); top.appendChild(right); ui.appendChild(top);
