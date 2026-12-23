@@ -3,10 +3,8 @@
 // the way a puzzle ends: the done line, a ray to the sunburst, and an 84 px Next that waits for her.
 import { PUZZLE_TEXT, HINTS, HINT_LABELS, AFTER_SHOW, LABELS, UI } from '../story/script.js';
 import { plate, lamp, icon } from '../art/ui.js';
-import { miniSun, portrait } from '../art/hud.js';
-import { audreyFront, maestra, wren } from '../art/characters.js';
-import { tick } from '../art/players.js';
-import { CAST } from '../../../cast.js';
+import { bust } from '../art/bust.js';
+import { backdrop, lightRay } from '../art/backdrop.js';
 import { puzzleById, initState, sanitizeState, applyMove, puzzleIssues, planMoves, hintVars, fillHint, LOGIC } from '../puzzles/logic.js';
 import { FINALE } from '../puzzles/data.js';
 import { createKit } from '../boards/kit.js';
@@ -24,10 +22,11 @@ export function boardScreen(app, { puzzle, onNext }) {
   const p = puzzle;
   const screen = document.createElement('div');
   screen.className = `screen board-screen board-${p.board}`;
+  screen.setAttribute('aria-label', TITLES[p.id]); screen.dataset.ch = String(p.chapter);
   screen.innerHTML = `
-    <div class="bg-wall"></div>
+    <div class="bg-set">${backdrop(p.chapter, app.s.solved.length)}</div>
     <div class="ui">
-      <div class="topbar"><span class="title">${TITLES[p.id]}</span><span class="sun"></span><div class="topright"></div></div>
+      <div class="topbar"><div class="topright"></div></div>
       <div class="strip"><div class="fig-l"></div><div class="prompt" aria-live="polite"><span class="ptext"></span></div><div class="fig-r"></div></div>
       <div class="table-wrap"><div class="table"></div></div>
       <div class="controls"></div>
@@ -80,7 +79,7 @@ export function boardScreen(app, { puzzle, onNext }) {
 
   // ---- the figures in the strip -----------------------------------------------------------------
   const figL = $('.fig-l'); const figR = $('.fig-r');
-  const mkFig = (kind, pose) => `<svg viewBox="${kind === 'maestra' ? '-140 -24 280 730' : '-110 -24 220 470'}" aria-hidden="true">${kind === 'audrey' ? audreyFront(pose, { cast: CAST.audrey }) : kind === 'maestra' ? maestra(pose) : wren(pose)}</svg>`;
+  const mkFig = (kind, pose) => bust(kind, pose, { flip: kind !== 'audrey' });
   const rightKind = p.id === 'P15' ? 'wren' : 'maestra';
   let audPose = 'idle'; let rPose = rightKind === 'wren' ? 'idle' : 'idle';
   function setFigs(a, r) { audPose = a || audPose; rPose = r || rPose; figL.innerHTML = mkFig('audrey', audPose); figR.innerHTML = mkFig(rightKind, rPose); }
@@ -93,9 +92,7 @@ export function boardScreen(app, { puzzle, onNext }) {
   }
 
   // ---- sunburst and controls ------------------------------------------------------------------------
-  const sunHost = $('.sun');
-  const paintSun = () => { sunHost.innerHTML = miniSun(app.s.solved.length + (done && !alreadySolved ? 0 : 0)); };
-  paintSun();
+  const bdHost = $('.bg-set');
   const hear = plate({ label: UI.nav.hear, icon: 'hear', id: 'hear', onPress: () => app.say(T.prompt, 'narrator') });
   topright.appendChild(hear);
   const undoBtn = plate({ label: UI.nav.undo, icon: 'undo', id: 'undo', repeat: true, onPress: () => {
@@ -138,12 +135,12 @@ export function boardScreen(app, { puzzle, onNext }) {
     if (rung === 1) {
       const pr = board.hintRects?.(move) || { places: [], pieces: [] };
       dimAndRing([...(pr.pieces || []), ...(pr.places || [])].slice(0, 6));
-      app.say(fillHint(lines[0], vars), 'maestra'); setPrompt(fillHint(lines[0], vars)); setFigs(null, 'speaking');
+      app.say(fillHint(lines[0], vars), 'maestra'); setPrompt(fillHint(lines[0], vars)); setFigs('point', 'speaking');
     } else if (rung === 2) {
       const pr = board.hintRects?.(move) || { places: [], pieces: [] };
       dimAndRing([...(pr.pieces || []), ...(pr.places || [])]);
       board.hintSound?.(move);
-      const line = fillHint(lines[1], vars); app.say(line, 'maestra'); setPrompt(line); setFigs(null, 'speaking');
+      const line = fillHint(lines[1], vars); app.say(line, 'maestra'); setPrompt(line); setFigs('point', 'speaking');
     } else {
       showMe();
     }
@@ -192,15 +189,39 @@ export function boardScreen(app, { puzzle, onNext }) {
     clearAnnotations(); setFigs('glad', 'glad'); board?.celebrate?.();
     app.synth.ui('chime'); setPrompt(T.fact);
   }
+  // The picture of a solved board: a spotlight drops on the table, the board's own pieces light (the chairs one
+  // by one on the seating plan), and a gold ray lights on the sunburst behind with a trail of sparks going to it.
+  function solveMoment() {
+    board?.celebrate?.();
+    if (!alreadySolved) {
+      const ray = lightRay(bdHost, app.s.solved.length - 1);
+      if (ray && !app.reduced) sparksTo(ray);
+    }
+    if (app.reduced) return;
+    const beam = document.createElement('div'); beam.className = 'solve-beam'; table.appendChild(beam);
+    setTimeout(() => beam.remove(), 1500);
+    const chairs = [...table.querySelectorAll('.chair-disc')];
+    chairs.forEach((c, i) => setTimeout(() => c.classList.add('pool'), 120 * i));
+    for (const l of table.querySelectorAll('.booth-inner')) l.classList.add('opened');
+  }
+  function sparksTo(ray) {
+    const a = table.getBoundingClientRect(); const r = ray.getBoundingClientRect();
+    const x0 = a.left + a.width / 2; const y0 = a.top + a.height / 2; const x1 = r.left + r.width / 2; const y1 = r.top + r.height / 2;
+    for (let i = 0; i < 9; i++) {
+      const sp = document.createElement('i'); sp.className = 'spark'; screen.appendChild(sp);
+      const jx = (Math.random() - 0.5) * 120; const jy = (Math.random() - 0.5) * 60;
+      const an = sp.animate([{ transform: `translate(${x0}px,${y0}px) scale(1)`, opacity: 1 }, { transform: `translate(${(x0 + x1) / 2 + jx}px,${(y0 + y1) / 2 + jy - 80}px) scale(1.2)`, opacity: 1, offset: 0.5 }, { transform: `translate(${x1}px,${y1}px) scale(0.3)`, opacity: 0 }], { duration: 900 + i * 70, delay: i * 60, easing: 'cubic-bezier(.3,.1,.4,1)', fill: 'both' });
+      an.onfinish = () => sp.remove();
+    }
+  }
   function finishPuzzle(withHelp) {
     if (done) return;
     done = true; clearAnnotations();
     const extra = p.id === 'P15' ? { ting: state.bar || (p.solution[0]) } : {};
     markSolved(app, p.id, extra);
-    paintSun(); sunHost.querySelector('svg')?.classList.add('flash');
     app.synth.ui('chime'); setTimeout(() => app.synth.ui('tock'), 300);
     setFigs('glad', 'glad');
-    board?.celebrate?.();
+    solveMoment();
     const fact = T.fact;
     setPrompt(fact); app.say(fact, 'maestra');
     nextBtn.hidden = false;

@@ -36,7 +36,6 @@ export function createBoard(ctx, extras) {
         if (!key) { render(); return; }
         if (key === 'tray') { ctx.commit({ id, at: null }); return; }
         const [r, c] = key.slice(6).split(',').map(Number);
-        if (fixed[id] && false) return;
         ctx.commit({ id, at: [r, c] }); synth.ui('place'); ctx.reaction('fit');
       },
       press: () => synth.ui('pick'),

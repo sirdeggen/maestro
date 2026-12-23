@@ -54,7 +54,7 @@ export function createBoard(ctx, extras) {
     const fits = wanted[i] === card;
     busy = true;
     const t = kit.get(`card:${card}`); const b = booths[i].t;
-    kit.place(`card:${card}`, b.x + (b.w - t.w) / 2, b.y + b.h - t.h * 0.6, { z: 10, scale: 0.9 });
+    kit.place(`card:${card}`, b.x + (b.w - t.w) / 2, b.y + geo.bh * 0.12, { z: 10, scale: 0.9 });
     if (fits) {
       booths[i].lamp.classList.add('on');
       setTimeout(() => { busy = false; ctx.commit({ card, slot: i }); ctx.reaction('fit'); synth.ui('place'); }, 650);
@@ -88,7 +88,7 @@ export function createBoard(ctx, extras) {
     const tw = free.length * geo.cw + (free.length - 1) * 16; const tx = (geo.w - tw) / 2;
     cards.forEach((c) => {
       const slot = placed.indexOf(c);
-      if (slot >= 0) { const b = kit.get(`booth:${slot}`); kit.place(`card:${c}`, b.x + (b.w - geo.cw * 0.9) / 2, b.y + b.h - geo.ch * 0.62, { z: 5, scale: 0.9 }); kit.get(`card:${c}`).el.style.pointerEvents = 'none'; }
+      if (slot >= 0) { const b = kit.get(`booth:${slot}`); kit.place(`card:${c}`, b.x + (b.w - geo.cw * 0.9) / 2, b.y + geo.bh * 0.12, { z: 5, scale: 0.9 }); kit.get(`card:${c}`).el.style.pointerEvents = 'none'; }
       else { const k = free.indexOf(c); kit.get(`card:${c}`).el.style.pointerEvents = ''; kit.place(`card:${c}`, tx + k * (geo.cw + 16), geo.y1 + 8, { z: 2 }); }
     });
   }

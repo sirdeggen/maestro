@@ -71,8 +71,9 @@ export function plateChecks() {
   // longest instruction in the prompt plate: lines needed in the strip
   const longest = Math.max(...PUZZLES.map((p) => PUZZLE_TEXT[p.id].prompt.length));
   const lines = (chars, px, width) => Math.ceil(chars / Math.floor((width - 32) / (px * 0.58)));
-  add(`prompt (${longest} chars) lines in the strip, L1024 (needs 2)`, lines(longest, 26, 760) * 35 + 20, 130);
-  add('prompt, P768 (needs 3 lines)', lines(longest, 26, 528) * 35 + 20, 200);
+  // the header holds Audrey's bust at the left and Maestra's at the right (L only); the plate takes what is left and may be as tall as the header
+  add(`prompt (${longest} chars) lines in the header, L1024 (needs 3)`, lines(longest, 25, 595 - 40) * 33 + 60, 210);
+  add('prompt, P768 (Audrey only; needs 4 lines)', lines(longest, 25, 436 - 40) * 33 + 60, 280);
   add('prompt, S390 at 24 px (needs 4 lines)', lines(longest, 24, 366) * 32 + 20, 150);
   const facts = PIECES.map((p) => p.fact.length);
   const fl = Math.max(...facts);
