@@ -205,7 +205,7 @@ export const STORY = [
       ] },
       { id: 'tonight', cast: ['audrey', 'maestra'], steps: [
         N('Tonight the hall listens to the Fifth Symphony. A college orchestra plays it.'),
-        M('Listen for the pause after the two knocks. Silence is part of the music.'),
+        M('Listen for the pause after the opening knocks. Silence is part of the music.'),
       ] },
       { concert: 'beethoven-fifth' },
       { id: 'after', cast: ['audrey', 'maestra'], steps: [
@@ -342,7 +342,7 @@ export const PAUSE = {
 // ---------------------------------------------------------------- puzzle text
 export const PUZZLE_TEXT = {
   P01: { prompt: 'Two booths, two voices. Tap a booth, then match its card.', fact: 'Every instrument has a voice of its own, like a person.' },
-  P02: { prompt: 'Four booths now. Listen, then give each voice its card.', fact: 'The harp is plucked, the trumpet buzzed, the cello bowed, the flute breathed across.' },
+  P02: { prompt: 'Four booths now. Listen, then give each voice its card.', fact: 'The harp is plucked and the cello bowed. The flute and the trumpet are blown.' },
   P03: { prompt: 'Sound begins in four ways. Sort each card by how it starts.', fact: 'A bow, a finger, a breath, a mallet: four ways to start a sound.' },
   P04: { prompt: 'Players from one family sit together. Seat each family in its row.', fact: 'An orchestra has families: strings, woodwinds, brass and percussion.' },
   P05: { prompt: 'A loud player casts a shadow on the chairs behind it. Keep everyone out of the shadows.', fact: 'Real orchestras put the loud brass and drums at the back.' },
@@ -353,8 +353,8 @@ export const PUZZLE_TEXT = {
   P10: { prompt: 'Strong beats open a bar. Put a bar line before each one.', fact: 'A bar line marks the start of each bar. The first beat is usually the strongest.' },
   P11: { prompt: 'A tune goes away and comes home. Order the cards so it ends at home.', fact: 'A tune that leaves and returns is in A, B, A form.' },
   P12: { prompt: 'Four composers, four times. Use the clues to line them up, oldest first.', fact: 'Vivaldi was born in 1678 and Chopin in 1810: over a hundred years apart.' },
-  P13: { prompt: 'Five players play at once. Listen to one strip at a time, and name each.', fact: 'Musicians listen for one voice inside many. You just did too.' },
-  P14: { prompt: 'Four tunes, four soloists. Each must be heard, and the chandelier must not rattle.', fact: 'Getting louder is a crescendo. Getting softer is a diminuendo.' },
+  P13: { prompt: 'Five players play at once. Listen to one strip at a time, and name each.', fact: 'Musicians listen for one voice inside many.', praise: 'You just did too.' },
+  P14: { prompt: 'Four tunes, four soloists. Each must be heard, and the chandelier must not rattle.', fact: 'A soloist is heard when the others play softer. That is called balance.' },
   P15: { prompt: 'Wren has one ting. Choose the bar where it will be heard.', fact: 'A rest is silence that is written down. It counts as music.' },
 };
 
@@ -365,7 +365,7 @@ export const AFTER_SHOW = [M('Now it is your turn, if you like.')];
 export const HINTS = {
   booths:   ['Tap a booth. Listen to how its sound begins.', 'This booth is the {name}. Find its card.', 'Watch. The {name} goes here.'],
   sort:     ['Tap a card. Listen to the very start of the sound.', 'The {name} is {how}. Try that hoop.', 'Watch. The {name} goes here.'],
-  seating:  ['Look for the shadows. A loud player darkens the chairs behind.', 'Try the {name} in this chair.', 'Watch. The {name} sits here.'],
+  seating:  ['Put a loud player down and look at the chairs behind it.', 'Try the {name} in this chair.', 'Watch. The {name} sits here.'],
   faders:   ['Look at the lit lamp. That player has the tune.', 'Try the {name} at {mark}.', 'Watch. The {name} goes to {mark}.'],
   shelf:    ['Tap two boxes. Which one has the faster beat?', 'This box is the slowest of all.', 'Watch. This box goes next.'],
   moods:    ['Look at the picture. Is it sleepy, or busy?', 'A {mood} suits {word}. Try it.', 'Watch. The {mood} gets {word} and {mark}.'],
@@ -397,7 +397,7 @@ export const UI = {
   concert: {
     credit: 'Recording', ready: 'Getting the music ready.', retry: 'Try again', listenCard: 'Listen for',
     hand: 'Lift your hand for louder. Lower it for softer.',
-    finish: 'The silent baton: nothing you do here makes a sound.',
+    finish: 'The silent baton: you make no sound, but the orchestra listens to your hand.',
   },
   hall: { hint: 'Tap a player to hear them.', lamp: 'Tap the lamp to move it.' },
   concertFail: { line: 'The music would not start.', retry: 'Try again', skip: 'Skip the music', again: 'Play again', on: 'Continue' },

@@ -225,7 +225,7 @@ export function boardScreen(app, { puzzle, onNext }) {
     app.synth.ui('chime'); setTimeout(() => app.synth.ui('tock'), 300);
     setFigs('glad', 'glad');
     solveMoment();
-    const fact = T.fact;
+    const fact = !withHelp && T.praise ? `${T.fact} ${T.praise}` : T.fact;
     setPrompt(fact); app.say(fact, 'maestra');
     nextBtn.hidden = false;
     if (withHelp) {
