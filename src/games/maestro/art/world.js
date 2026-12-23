@@ -69,6 +69,7 @@ export function createWorld({ place, o = 'l', cast = [], seats = [], lamp = null
     <div class="w-figs"></div>
     <svg class="w-front" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${scene.foreground || ''}${scene.front}</svg>
     <svg class="w-light" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${scene.light}${(scene.glow || []).map((gl) => `<ellipse cx="${gl.x}" cy="${gl.y}" rx="${gl.r}" ry="${gl.r * 0.28}" fill="${gl.c}" opacity="${gl.a}" style="mix-blend-mode:screen"/>`).join('')}</svg>
+    ${o === 'p' && !/hall/.test(place) ? `<div class="w-apron" style="position:absolute;left:0;right:0;top:${Math.round(scene.floorY + 34)}px;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,5,10,0),rgba(7,5,10,.92) 62%,#07050A)"></div>` : ''}
     <div class="w-atmos"></div>
     <div class="w-tint" style="background:${scene.tint}"></div>
     <div class="w-flash"></div>`;

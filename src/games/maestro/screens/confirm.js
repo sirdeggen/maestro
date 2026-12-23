@@ -6,7 +6,7 @@ import { miniSun } from '../art/hud.js';
 export function openConfirm(app, screen, { onAgain }) {
   const ov = document.createElement('div'); ov.className = 'overlay'; ov.dataset.id = 'confirm';
   const card = document.createElement('div'); card.className = 'card confirm';
-  card.innerHTML = `<div class="confirm-pic">${miniSun(Math.max(2, app.s.solved.length), { w: 220, h: 116, glow: false })}</div><p class="confirm-line">${UI.newGameAsk.line}</p>`;
+  card.innerHTML = `<div class="confirm-pic">${miniSun(Math.max(2, app.s.solved.length), { w: 240, h: 126, glow: false })}</div><p class="confirm-line">${UI.newGameAsk.line}</p>`;
   const row = document.createElement('div'); row.className = 'row';
   const close = () => { app.hush(); ov.remove(); app.confirming = false; };
   row.appendChild(plate({ label: UI.newGameAsk.keep, icon: 'keep', id: 'newgame-keep', size: 'main', onPress: close }));

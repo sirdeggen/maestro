@@ -7,6 +7,7 @@
   --ivory: #F4E9D2; --ivory-dim: #CDBF9F; --spot: #FFF3D6;
   --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px);
   --u: 1px;
+  --step: polygon(18px 0, calc(100% - 18px) 0, calc(100% - 18px) 9px, calc(100% - 9px) 9px, calc(100% - 9px) 18px, 100% 18px, 100% calc(100% - 18px), calc(100% - 9px) calc(100% - 18px), calc(100% - 9px) calc(100% - 9px), calc(100% - 18px) calc(100% - 9px), calc(100% - 18px) 100%, 18px 100%, 18px calc(100% - 9px), 9px calc(100% - 9px), 9px calc(100% - 18px), 0 calc(100% - 18px), 0 18px, 9px 18px, 9px 9px, 18px 9px);
   position: absolute; inset: 0; overflow: hidden; background: var(--black); color: var(--ivory);
   font-family: Andika, 'Trebuchet MS', system-ui, sans-serif; touch-action: none;
 }
@@ -100,14 +101,16 @@
 .mx .primary-sub { font-size: 18px; color: var(--ivory-dim); margin-top: -4px; text-align: center; }
 
 /* ---- overlay cards ---- */
-.mx .overlay { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(5, 4, 6, 0.72); padding: calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) calc(18px + var(--safe-b)) calc(18px + var(--safe-l)); }
-.mx .card { position: relative; width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 26px 30px 28px; overflow: hidden; background: linear-gradient(165deg, #241B21, #120D11); box-shadow: inset 0 0 0 3px #C9A24B, inset 0 0 0 9px #140E12, inset 0 0 0 10px rgba(227, 194, 122, 0.85), 0 14px 30px rgba(0, 0, 0, 0.75);
-  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); }
+.mx .overlay { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(5, 4, 6, 0.7); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); padding: calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) calc(18px + var(--safe-b)) calc(18px + var(--safe-l)); }
+.mx .card { position: relative; width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 30px 34px 26px; overflow: hidden; background: var(--gold); clip-path: var(--step); text-align: center; }
+.mx .card::before { content: ''; position: absolute; inset: 4px; background: linear-gradient(165deg, #261C23, #120D11); clip-path: var(--step); z-index: 0; }
+.mx .card::after { content: ''; position: absolute; inset: 13px; border: 1px solid rgba(227, 194, 122, 0.8); clip-path: var(--step); pointer-events: none; z-index: 0; }
+.mx .card > * { position: relative; z-index: 1; }
 .mx .card > .tabs, .mx .card > .row, .mx .card > h2 { flex: none; }
 .mx .card > .scroll { flex: 1 1 auto; min-height: 0; }
 .mx .card h2 { margin: 0; font-family: 'Poiret One', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.05; color: var(--champagne); letter-spacing: 0.04em; -webkit-text-stroke: 0.035em currentColor; }
 .mx .card p { margin: 0; font-size: 24px; line-height: 1.35; }
-.mx .card .scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding-right: 6px; -webkit-overflow-scrolling: touch; }
+.mx .card .scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 6px 44px 0; -webkit-overflow-scrolling: touch; text-align: left; -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
 .mx .card .scroll h2 { margin-bottom: 8px; }
 .mx .card .scroll p { margin-bottom: 10px; }
 .mx .card .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
@@ -131,7 +134,7 @@
 
 /* instrument card */
 .mx .card-i { width: 104px; height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding: 6px 4px 4px; color: #1A1418; background: linear-gradient(160deg, #F8EFD9, #E8DBB8); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); box-shadow: inset 0 0 0 2px #C9A24B, inset 0 0 0 5px #F4E9D2, inset 0 0 0 6px #C9A24B; }
-.mx .card-i .nm { font-weight: 700; font-size: 18px; line-height: 1; }
+.mx .card-i .nm { font-weight: 700; font-size: 18px; line-height: 1; font-family: 'Poiret One', Andika, sans-serif; -webkit-text-stroke: 0.04em currentColor; letter-spacing: 0.03em; }
 .mx .card-i svg.inst { width: 80px; height: 80px; }
 .mx .card-wrap { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55)); }
 
@@ -622,3 +625,34 @@
 .mx .concert-sheet > * { pointer-events: auto; }
 .mx .concert-sheet .ribbon { bottom: calc(112px + var(--safe-b)); }
 .mx[data-size='s'] .concert-sheet { position: absolute; height: auto; background: linear-gradient(180deg, #1D161B, #0A070B); }
+
+.mx .confirm-pic { display: flex; justify-content: center; }
+.mx .confirm-pic svg { width: 240px; height: auto; }
+.mx .card.confirm { align-items: stretch; }
+.mx .card .row { padding-top: 2px; }
+
+/* programme pages: a stepped gold frame at each corner and a faint sunburst rising from the foot */
+.mx .leaf::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-conic-gradient(from -90deg at 50% 118%, rgba(160, 120, 40, 0.2) 0deg 4deg, transparent 4deg 10deg);
+  -webkit-mask-image: radial-gradient(ellipse 90% 55% at 50% 100%, #000, transparent 78%); mask-image: radial-gradient(ellipse 90% 55% at 50% 100%, #000, transparent 78%); }
+.mx .leaf::after { content: ''; position: absolute; inset: 14px; pointer-events: none; z-index: 0;
+  background:
+    linear-gradient(135deg, #C9A24B 0 3px, transparent 3px) left top / 26px 26px no-repeat,
+    linear-gradient(225deg, #C9A24B 0 3px, transparent 3px) right top / 26px 26px no-repeat,
+    linear-gradient(45deg, #C9A24B 0 3px, transparent 3px) left bottom / 26px 26px no-repeat,
+    linear-gradient(315deg, #C9A24B 0 3px, transparent 3px) right bottom / 26px 26px no-repeat; }
+.mx .leaf > * { position: relative; z-index: 1; }
+/* the Music Desk grid is a lit ebony piano roll in a stepped gold frame */
+.mx .gridbox { position: relative; padding: 20px 20px 12px; background: var(--gold); clip-path: var(--step); box-shadow: none; }
+.mx .gridbox::before { content: ''; position: absolute; inset: 4px; background: linear-gradient(165deg, #1B1319, #0B080C); clip-path: var(--step); z-index: 0; }
+.mx .gridbox > * { position: relative; z-index: 1; }
+.mx .drow { position: relative; }
+.mx .drow:not(.lamps):nth-child(odd) { background: linear-gradient(90deg, transparent 36px, rgba(255, 240, 192, 0.06) 36px); }
+.mx .rlab { width: 34px; align-self: stretch; display: grid; place-items: center; background: linear-gradient(90deg, #F4E9D2, #CDBF9F); color: #1A1418; border-radius: 0 5px 5px 0; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6); }
+.mx .cell { border-color: #6A5018; }
+.mx[data-o='p']:not([data-size='s']) .cell { width: 60px; height: 60px; } .mx[data-o='p']:not([data-size='s']) .clamp { width: 60px; }
+.mx[data-o='p']:not([data-size='s']) .voice { width: 72px; height: 68px; }
+.mx[data-o='p']:not([data-size='s']) .deskwrap { gap: 10px; }
+.mx[data-o='p']:not([data-size='s']) .voices { max-width: 640px; }
+.mx[data-o='p']:not([data-size='s']) .dials { flex-wrap: nowrap; max-width: 640px; align-items: center; }
+.mx[data-o='p']:not([data-size='s']) .dials .padsw { flex: 0 0 140px; }

@@ -10,14 +10,15 @@ export function installTestHook(app) {
         screen: app.confirming ? 'confirm' : (info.screen || app.screenName), busy: app.busy, chapter: s.chapter, beat: s.beat,
         canContinue: !(s.chapter === 0 && s.beat === 0 && !s.solved.length && !s.pieces.length && !s.heard.length),
         solvedCount: s.solved.length, rays: s.solved.length, seats: app.seats(),
-        line: info.line || null, puzzle: info.puzzle || null, choice: info.choice || null,
+        line: info.line || null, puzzle: info.puzzle || null, choice: info.choice || null, concert: info.concert || null,
       };
     },
     next() { return app.screen?.next?.() || null; },
     plan() { return app.screen?.plan?.() || []; },
     rect(name) {
+      // a screen names its own controls; anything else with a data-id (a mend plate, the sunburst, the voice and sound plates) is found by it
       const r = app.screen?.rect?.(name) || (name === 'home' ? document.querySelector('.home')?.getBoundingClientRect() : null)
-        || (app.confirming ? document.querySelector(`[data-id="${name}"]`)?.getBoundingClientRect() : null);
+        || document.querySelector(`[data-id="${name}"]`)?.getBoundingClientRect();
       if (!r || !r.width) return null;
       return { x: r.x, y: r.y, w: r.width, h: r.height, cx: r.x + r.width / 2, cy: r.y + r.height / 2 };
     },

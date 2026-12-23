@@ -410,7 +410,7 @@ export const UI = {
     teaches: 'Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune.',
     question: 'Ask: "Who was the quietest player in the hall, and how did you make room for them?"',
     away: 'Away from the screen: clap a steady beat to a song you know, then clap only the strong beats.',
-    recordings: 'The four recordings are real performances, credited on the Thanks pages. The little instrument sounds are made in your browser.',
+    recordings: 'The four recordings are real performances, credited on the Thanks pages.',
   },
   pause: PAUSE.lines.map((s) => s.text),
 };

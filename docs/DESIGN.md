@@ -390,7 +390,7 @@ Place: `gala-hall`. Time: gala evening. Weather: clear, every lamp lit.
 - Hall: "Tap a player to hear them.", "Tap the lamp to move it.".
 - Free play: The Music Desk | Tap the squares to write a tune. Every note fits. | Play | Keep it | Kept in your programme. | The programme has eight pieces. Open My pieces to remove one. | That tune is kept already. | My pieces | Remove | Removed. | Put it back | My piece {n}.
 - Pause (once, after about three chapters in one sitting): "Three evenings in one sitting. The hall can rest now. It will be here when you come back." Buttons "Rest" and "Keep going".
-- Grown-ups: Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune. Ask: "Who was the quietest player in the hall, and how did you make room for them?" Away from the screen: clap a steady beat to a song you know, then clap only the strong beats. The four recordings are real performances, credited on the Thanks pages. The little instrument sounds are made in your browser.
+- Grown-ups: Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune. Ask: "Who was the quietest player in the hall, and how did you make room for them?" Away from the screen: clap a steady beat to a song you know, then clap only the strong beats. The four recordings are real performances, credited on the Thanks pages.
 <!-- /GEN:uiText -->
 
 ## 3. Core interaction: hands-on, tactile, forgiving
