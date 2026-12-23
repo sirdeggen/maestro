@@ -393,3 +393,95 @@ Place: `gala-hall`. Time: gala evening. Weather: clear, every lamp lit.
 - Grown-ups: Maestro teaches listening: telling instruments apart by ear, the four families, why an orchestra sits as it does, soft and loud, slow and fast, bars and beats, and the A, B, A shape of a tune. Ask: "Who was the quietest player in the hall, and how did you make room for them?" Away from the screen: clap a steady beat to a song you know, then clap only the strong beats. The spoken lines are made in the browser by a computer voice, Supertonic 3. The four recordings are real performances, credited on the Thanks pages. The little instrument sounds are made in your browser.
 <!-- /GEN:uiText -->
 
+## 3. Core interaction: hands-on, tactile, forgiving
+
+### 3.1 The hands
+
+Everything is done with two gestures, and every board uses them the same way.
+
+- **Hear it.** Tap anything that makes a sound (a booth, a music box, a strip, a card, a player). It plays once, lights its lamp for as long as it sounds, and stops by itself. One sound at a time: a new tap cuts the old one with a 30 ms fade. The sound starts inside the tap (`audio.unlockFromGesture()` on `pointerdown`, then `withMix`), so the iPad lets it through.
+- **Move it.** A piece (card, portrait, player, music box, bar line, flag) is moved either by **dragging** or by **tap, then tap** (select the piece, then tap its place). Both are always on. Pointer events only, with pointer capture; `touch-action: none` on every board; no page scroll anywhere.
+  - A drag starts after 8 px of movement (`trackDrag`). The piece lifts (scale 1.08, tilt up to 2 degrees with the sideways speed, shadow grows from 6 to 18 px and blurs). With a finger the piece rides 24 px above the fingertip so the hand never hides it; with a mouse it does not.
+  - A tap with no movement **selects**: the piece lifts 8 px and breathes a brass halo (1.6 s cycle) and every place it may go shows a faint brass ring. Tap a ring to place it. Tap the piece again, or empty table, to put it down.
+  - **Generous snapping.** Every target has a hit area at least 88 by 88 px (scaled by `--u`, never under 72) plus 28 px of slop. While dragging, the nearest target within 120 px glows; letting go inside it snaps with a 160 ms settle (ease out, 3 percent overshoot). Dropping on a full place swaps the two pieces. Dropping anywhere else sends the piece home in 280 ms. Nothing is ever dropped and lost.
+  - **Undo** on every board that she builds on: a brass button, 96 by 72 px, with an arrow and the word "Undo", bottom left of the table. It keeps the last 60 moves and plays each one backwards. Double-tapping a placed piece, or selecting it and tapping the tray, sends it back to the tray.
+- Controls that are not pieces (Help, Undo, Hear again, Next, Home, Back) are brass plates, minimum 72 px (primary 84 px), with an icon and a word.
+
+### 3.2 Feedback grammar
+
+Every outcome is shown in three channels (sound, light, motion), and never by colour alone (each state also has a shape: a ring, a notch, a lit lamp, a tick-lantern).
+
+| Moment | Sound | Light | Motion |
+|---|---|---|---|
+| Piece picked up | velvet tick, -32 dB | piece rim catches light | lifts |
+| Piece fits | brass click (2.1 kHz and 3.4 kHz partials, 60 ms) | its lamp turns gold; one ring pulse | settles with a small overshoot |
+| Piece does not fit yet | none of its own; **the material speaks** (section 3.3) | the relevant lamp stays warm white; a shadow, a rule lamp or a dim spotlight shows why | after 0.9 s it glides home. No shake, no buzzer, no red, no cross. |
+| Puzzle solved | a gold ray's chime (celesta, one note, -26 dB) and Tick's one tock | a ray flies up to the sunburst (900 ms) and stays lit | the board's pieces breathe once; the caption plate lowers with the "done" lines |
+| Hint | none | brass ring pulses twice, rest of the table dims to 60 percent | Tick leans toward it |
+
+Solving never moves her on. The caption plate shows the done lines (section 2), then an 84 px brass **Next** appears bottom right and waits for her.
+
+### 3.3 Control of error, board by board
+
+The material shows the mistake, as a Montessori control of error does. The checker functions below take a whole arrangement and return a list of broken rules (empty means solved). They are pure and are the single source for both the lamps and the test.
+
+| Board | What shows that something does not yet fit |
+|---|---|
+| **booths** (P01, P02) | A card dropped on a booth plays *its own voice and the booth's voice at the same moment*, both playing the same call. If they are the same instrument they fuse into one sound and the booth lamp goes gold. If not, she hears two different voices, side by side, and the card goes home. |
+| **sort** (P03) | A card dropped into a hoop flips over and shows its own pictogram (bow, finger, breath, mallet) and its name. If the pictogram matches the hoop's it stays and glows. If not, it slides out and the hoop's pictogram glows once, so she sees which way the sound begins. |
+| **seating** (P04, P05, P06) | A **rule card** for every rule sits on the right of the board with a lamp (a ring when unmet, a lit lamp and a tick when met). A loud player draws a **sound shadow**, a dark wedge over every chair behind it in its column; a gentle player standing in a shadow wears a small dim lamp and plays quieter when she presses "Hear the orchestra". Solved when every rule lamp is lit and every player is seated. |
+| **faders** (P07, P13) | Each player has a brass fader with six notches (pp to ff). Over the soloist hangs a **spotlight**, its brightness set by how far its level beats the loudest other (`(effSolo - maxOther) / (margin + 1)`, clamped 0 to 1). Overhead hangs a **chandelier** which sways and tinkles when the phrase's total passes its budget. P13 adds a small arrow between phrases that glows when a player jumps more than two steps. "Hear it" plays the phrase with the true gains. |
+| **shelf** (P08) | Each music box has a tiny pendulum swinging at its tempo. A ribbon above the shelf reads "slowest, then faster, then fastest". "Hear the row" plays two beats of each in order. When the row is in order the pendulums fall into a wave from left to right and the tempo words appear under the boxes. |
+| **moods** (P09) | Each mood is a little scene with a creature (a sleepy cat, a drum-major hare, a walking heron, a sea-gull in a storm). Two dials per scene (tempo: eight detents with their words; volume: six marks). When a scene fits, its creature is content (cat curled, hare marching, heron walking, gull gliding). When it does not, the creature is restless: the cat wakes, the hare stumbles, the heron stands still, the gull circles. The scene's tune plays at the dial settings whenever she touches a dial. The rule "no two scenes use the same word" glows on the tempo word that is already taken by another scene, as a small lantern. |
+| **bars** (P10) | Beats are lamps whose heights show strength. Tapping the gap before a beat sets or removes a bar line. "Play" runs the lamps with sound, strong beats louder and higher, and flares a "ONE" lamp at every bar start. A bar with a strong beat inside it (not at its start) wears a small bump bracket, "two strong beats in one room"; a bar line before a weak beat leaves a lonely tick-lantern. Solved when bars are equal and start on every strong beat only. |
+| **form** (P11) | The phrase cards sit in slots on a staff of four lines. A **home lamp**, a little arch, sits at the right end: it lights only when the last card ends on the home note (C). Cards are marked by shape as well as colour (A circle, B square, C diamond). "Play all" plays the slots in order. |
+| **timeline** (P12) | A rail of years with four empty niches. Each clue card has a lamp that lights while the clue is true of the current order (the clue's own checker). Solved when all four are lit and the order is by birth year. (The clues alone fix the order; verified.) |
+| **peel** (P14) | Five strips of light, A to E. Tap a strip: only that layer plays (others fade to silence). Tap it again, or "All together", to hear all five. A card dropped on a strip plays the card's own voice with the strip's layer: they fuse if the same instrument, and the card goes home if not. |
+| **cue** (P15) | A ruler of sixteen bars. Tapping a bar sets Wren's flag there and plays a two-bar preview *with* the ting. Under the ruler **breath towers** (loudness per bar) grow as the piece is played, and stay. Wren's spotlight is bright when the ting is heard and dim when it is buried; the line under the ruler says why in plain words, kindly. Nothing is lost by trying: she may move the flag as often as she likes. "Hear the whole piece" plays all sixteen bars with the ting where it is. |
+
+### 3.4 The hint ladder
+
+One **Help** button (Tick's picture, brass plate, 84 by 84 px with the word) on every board. Three lamps beside it show the rung, and they reset the moment she places a piece correctly herself. There is no limit and no record.
+
+1. **Look here** (rung 1): rings pulse twice on the right region; the rest of the table dims to 60 percent for 3 s; the line from the table below is spoken and shown.
+2. **A little help** (rung 2): one correct next step is shown without being done: the piece and its place both glow, the relevant sound plays alone, the line is spoken. Which step: the first unmet item of the stored solution that is consistent with what she has already placed (for open puzzles it is the first move of a valid arrangement that keeps her pieces). The piece does not move.
+3. **Show me** (rung 3): the baton-tip, drawn as Maestra's baton coming in from the top, moves the remaining pieces one at a time (700 ms each) into a valid arrangement, with each step's spoken line. The puzzle counts as solved. Then the board resets to the start and Maestra says: "Now it is your turn, if you like." Next is already available.
+
+<!-- GEN:hints -->
+| Board | Look here | A little help | Show me |
+|---|---|---|---|
+| booths | Tap a booth. Listen to how its sound begins. | This booth is the {name}. Find its card. | Watch. The {name} goes here. |
+| sort | Tap a card. Listen to the very start of the sound. | The {name} is {how}. Try that hoop. | Watch. The {name} goes here. |
+| seating | Look for the shadows. A loud player darkens the chairs behind. | Try the {name} in this chair. | Watch. The {name} sits here. |
+| faders | Look at the lit lamp. That player has the tune. | Try the {name} at {mark}. | Watch. The {name} goes to {mark}. |
+| shelf | Tap two boxes. Which one has the faster beat? | This box is the slowest of all. | Watch. This box goes next. |
+| moods | Look at the picture. Is it sleepy, or busy? | A {mood} suits {word}. Try it. | Watch. The {mood} gets {word} and {mark}. |
+| bars | Listen for the strongest beat. A bar starts there. | A bar line goes here. | Watch. The line goes here. |
+| form | Tap each card. Which one sounds finished? | The {name} card sounds like home. Try it first. | Watch. This card goes here. |
+| timeline | Read a clue. Find the composer it is about. | {name} comes {place}. | Watch. {name} goes here. |
+| peel | Tap one strip at a time. Listen to only that sound. | Strip {strip} is the {name}. | Watch. The {name} goes on strip {strip}. |
+| cue | Watch the lamps. Where is the hall quiet, and where does a line end? | Look at bar {bar}. | Watch. Wren's ting goes in bar {bar}. |
+<!-- /GEN:hints -->
+
+Placeholders: `{name}` the instrument, `{how}` its way of beginning (bowed, plucked, blown, struck), `{mark}` a dynamic mark, `{word}` a tempo word, `{mood}`, `{place}` ("first", "second", "third", "last"), `{strip}`, `{bar}`.
+
+**Idle helper.** After 25 s with no pointer on a board, Tick's pendulum sways for 3 s and his lamp pulses. At most once a minute; never speaks; never repeats on a board that is solved; off in reduced motion (the lamp just brightens once).
+
+### 3.5 The silent baton, and the concert
+
+The baton never makes a sound. That is shown, not told: whenever she moves it, a small brass "silence" ring (a circle with a short rest-mark) marks its tip, and the sound track ducks by nothing at all.
+
+In a **listening concert** (chapters 1 to 4) the recording plays at its own speed. She may do three things, none of which can fail:
+
+- **Hand height** (drag the baton up and down anywhere on the stage): the loudness of the recording, from 0.35 to 1.0 of its level (`swellGain`), eased in 150 ms. Dynamic lamps pp to ff on the left edge follow her hand.
+- **Beat** (tap anywhere): a ripple of light at her fingertip, and the sunburst's rays pulse. Nothing else changes.
+- **Spotlight** (drag the beam across the stage): the player under it lifts their head. Pure attention; it changes nothing she hears.
+
+A brass plaque at the bottom left names the recording, the composer and the performer, and a "Thanks" tap opens its full credit (`credits.js` text, unchanged). The Finale's concert is her own orchestra playing live from the score in section 7 with the ting where she put it; the same three hands apply, with hand height setting the whole orchestra's level from 0.5 to 1.0.
+
+Concerts vamp: they start when she taps **Play** (84 px), never by themselves; if the music is slow to arrive the plate says "Getting the music ready." and after `READY_MS` offers "Try again"; they have no time limit and nothing counts.
+
+### 3.6 The pause
+
+After about three chapters in one sitting (counted in memory only, never saved) the story offers one soft pause at the next resting scene: Maestra's two lines, then "Rest" (back to the title) or "Keep going". Once per sitting.
+
