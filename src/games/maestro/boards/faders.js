@@ -25,10 +25,12 @@ export function createBoard(ctx, extras) {
   extras.appendChild(hear);
   const arrow = document.createElement('div'); arrow.className = 'jumparrow'; arrow.hidden = true; arrow.textContent = '»'; if (multi) root.appendChild(arrow);
 
-  const ph0 = () => { const ph = phrases[ctx.state.phrase]; return [ph.solo, ...ph.others]; };
   function build() {
     stage.innerHTML = ''; units = [];
     const ph = phrases[ctx.state.phrase]; const ids = [ph.solo, ...ph.others];
+    // the faders spread over the whole table, each in a column as wide as the room allows for this phrase's players
+    const gap = geo.mode === 'S' ? 4 : 16;
+    root.style.setProperty('--fcol', `${Math.max(geo.mode === 'S' ? 60 : 110, Math.min(210, Math.floor((geo.w - 28 - (ids.length - 1) * gap) / ids.length)))}px`);
     ids.forEach((id, k) => {
       const u = document.createElement('div'); u.className = `funit${id === ph.solo ? ' solo' : ''}`; u.dataset.id = `fader:${id}`;
       u.innerHTML = `${id === ph.solo ? `<div class="spot"><i class="beam"></i><i class="lampbulb"></i><b>${LABELS.faders.tune}</b></div>` : '<div class="spot none"></div>'}<div class="ficon">${instrumentSvg(id, { size: 52 })}<span>${NAMES[id]}</span></div><div class="track" role="slider" tabindex="0" aria-label="${NAMES[id]} volume" aria-valuemin="1" aria-valuemax="6"><div class="rail"></div>${MARKS.map((m, i) => `<div class="notch" aria-hidden="true" data-id="notch:${id}:${i + 1}" data-l="${i + 1}"><i></i><b>${m}</b></div>`).join('')}<div class="handle" data-id="handle:${id}"></div></div><div class="readout"></div>`;
@@ -54,11 +56,10 @@ export function createBoard(ctx, extras) {
   }
   function layout(w, h, mode) {
     geo = { w, h, mode };
+    // on a phone the tabs are numbers (the full words stay as their accessible names)
+    tabBtns.forEach((b, i) => { const l = b.querySelector('.plate-label'); if (l) l.textContent = mode === 'S' ? String(i + 1) : LABELS.faders.phrase(i + 1); b.setAttribute('aria-label', LABELS.faders.phrase(i + 1)); });
     root.style.cssText = `position:absolute;inset:0;display:grid;grid-template-rows:${multi ? 'auto ' : ''}1fr;`;
-    const n = ph0().length; const gap = mode === 'S' ? 4 : 16;
-    // the faders spread over the whole table, each in a column as wide as the room allows
-    const colW = Math.max(mode === 'S' ? 64 : 120, Math.min(210, Math.floor((w - 24 - (n - 1) * gap) / n)));
-    root.style.setProperty('--fcol', `${colW}px`);
+    const gap = mode === 'S' ? 4 : 16;
     stage.style.cssText = `display:flex;gap:${gap}px;justify-content:center;padding:8px 10px 6px;min-height:0;`;
     build();
   }

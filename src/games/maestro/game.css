@@ -197,7 +197,7 @@
 .mx .board-screen[data-mode='S'] .strip .fig-l, .mx .board-screen[data-mode='S'] .strip .fig-r { display: none; }
 .mx .board-screen[data-mode='S'] .strip .prompt { font-size: 24px; padding: 4px 8px; border-width: 12px; border-image-width: 12px; align-self: flex-end; line-height: 1.22; }
 .mx .board-screen[data-mode='S'] .controls { position: relative; }
-.mx .board-screen[data-mode='S'] #next, .mx .board-screen[data-mode='S'] .plate[data-id='next'] { position: fixed; right: calc(14px + var(--safe-r)); bottom: calc(100px + var(--safe-b)); z-index: 40; }
+.mx .board-screen[data-mode='S'] #next, .mx .board-screen[data-mode='S'] .plate[data-id='next'] { position: fixed; right: calc(10px + var(--safe-r)); bottom: calc(12px + var(--safe-b)); z-index: 40; }
 
 /* ---- cards and booths ---- */
 .mx .card-i.back { background: linear-gradient(160deg, #6E1426, #3C0A14); color: var(--champagne); justify-content: center; gap: 6px; box-shadow: inset 0 0 0 2px #C9A24B, inset 0 0 0 5px #3C0A14, inset 0 0 0 6px #C9A24B; }
@@ -658,3 +658,7 @@
 .mx[data-o='p']:not([data-size='s']) .dials .padsw { flex: 0 0 140px; }
 .mx .pg .orn { height: 44px; display: flex; justify-content: center; opacity: 0.85; flex: none; }
 .mx .pg .orn svg { height: 100%; width: auto; }
+/* P14 on a phone: four numbered tabs in a row at the left of the table, the chandelier at the right */
+.mx[data-size='s'] .ftabs { justify-content: flex-start; gap: 6px; flex-wrap: nowrap; max-width: 286px; }
+.mx[data-size='s'] .ftabs .plate { min-width: 60px; width: 60px; padding: 0; flex-direction: column; }
+.mx[data-size='s'] .chandelier { width: 92px; right: 6px; top: 6px; font-size: 15px; line-height: 1.05; }
