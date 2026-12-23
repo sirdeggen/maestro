@@ -15,12 +15,12 @@ export function createBoard(ctx, extras) {
   function render() {
     if (!geo) return;
     const { w, h, mode } = geo; const S = mode === 'S'; const perRow = S ? 4 : 8; const rows = 16 / perRow;
-    const nw = Math.min(104, Math.floor((w - 28) / perRow) - 6); const rowH = Math.floor((h - (S ? 112 : 78)) / rows);
+    const nw = Math.min(104, Math.floor((w - 28) / perRow) - 6); const top0 = S ? 22 : 8; const rowH = Math.floor((h - (S ? 128 : 78)) / rows);
     const tower = Math.max(24, rowH - 78); const bar = ctx.state.bar;
     const issues = bar ? cueIssues(F, bar) : [];
     let html = '';
     for (let r = 0; r < rows; r++) {
-      const y = 8 + r * rowH; const x0 = (w - (perRow * (nw + 6) - 6)) / 2;
+      const y = top0 + r * rowH; const x0 = (w - (perRow * (nw + 6) - 6)) / 2;
       // arches: each phrase of four bars
       for (let ph = 0; ph < perRow / 4; ph++) {
         const ax = x0 + ph * 4 * (nw + 6); const aw = 4 * (nw + 6) - 6;
@@ -43,7 +43,7 @@ export function createBoard(ctx, extras) {
       e.preventDefault(); const b = Number(n.dataset.b); ctx.commit({ bar: b }); synth.finale(b, { from: Math.max(1, b - 1), to: b, tail: 3 }); ctx.reaction('listen');
     }));
     const wl = root.querySelector('.whyline'); wl.style.cssText = `position:absolute;left:14px;right:${S ? 14 : 190}px;bottom:8px;`;
-    const an = root.querySelector('.archnote'); an.style.cssText = S ? 'position:absolute;right:18px;bottom:66px;' : 'position:absolute;right:20px;bottom:20px;width:160px;text-align:right;';
+    const an = root.querySelector('.archnote'); an.style.cssText = S ? 'position:absolute;right:16px;top:2px;' : 'position:absolute;right:20px;bottom:20px;width:160px;text-align:right;';
   }
   return {
     layout, render,

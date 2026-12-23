@@ -10,7 +10,7 @@ export const VIEWPORTS = {
   'L1366x1024': { w: 1366, h: 1024, t: 24, b: 20, cls: 'L', A: 72, B: 150, C: 84 },
   'P768x1024':  { w: 768,  h: 1024, t: 47, b: 34, cls: 'P', A: 72, B: 200, C: 84 },
   'P744x1133':  { w: 744,  h: 1133, t: 24, b: 20, cls: 'P', A: 72, B: 200, C: 84 },
-  'S390x844':   { w: 390,  h: 844,  t: 47, b: 34, cls: 'S', A: 64, B: 150, C: 0, pad: 10 },
+  'S390x844':   { w: 390,  h: 844,  t: 47, b: 34, cls: 'S', A: 64, B: 154, C: 0, pad: 10 },
 };
 const PAD = 12; const GAP = 8;
 export function boardArea(v) { const p = v.pad ?? PAD; return { w: v.w - 2 * p, h: v.h - v.t - v.b - 2 * p - v.A - v.B - v.C - 3 * GAP }; }

@@ -18,6 +18,7 @@ export async function openDevLink(app) {
   else if (what === 'concert') { const id = q.get('piece') || 'vivaldi-spring'; open('./screens/concert.js', 'concertScreen', { piece: id, onDone: () => {} }); }
   else if (what === 'rest') { const ci = chapter; const rb = STORY[ci].beats.findIndex((b) => b.rest); app.set({ chapter: ci, beat: rb }); const m = await import('./story/director.js'); m.show(app, { curtain: false }); }
   else if (what === 'choice') { const ci = chapter; const cb = STORY[ci].beats.findIndex((b) => b.choice); app.set({ chapter: ci, beat: cb }); const m = await import('./story/director.js'); m.show(app, { curtain: false }); }
+  else if (what === 'title') open('./screens/title.js', 'titleScreen', {});
   else if (what === 'hall') open('./screens/hall.js', 'hallScreen', { back: 'title' });
   else if (what === 'programme') open('./screens/programme.js', 'programmeScreen', { back: 'title', page: Number(q.get('page') || 0) });
   else if (what === 'desk') open('./screens/desk.js', 'deskScreen', { back: 'title' });

@@ -30,7 +30,7 @@ export function hall(W, H, o, opts = {}) {
   const cx = W / 2;
   // the proscenium opening
   const openW = L ? W * 0.72 : W * 0.86; const openL = cx - openW / 2; const openR = cx + openW / 2;
-  const archTop = L ? H * 0.2 : H * 0.3; const archSpring = L ? H * 0.34 : H * 0.4;
+  const archTop = L ? H * 0.2 : (sign ? H * 0.345 : H * 0.3); const archSpring = L ? H * 0.34 : (sign ? H * 0.43 : H * 0.4);
   const stageBack = L ? H * 0.5 : H * 0.54; const lip = L ? H * 0.755 : H * 0.7;
   const floorY = lip - 18;
   let back = '';
@@ -63,18 +63,18 @@ export function hall(W, H, o, opts = {}) {
     back += g({ transform: `translate(${px} ${archSpring + 10})` }, rect(0, 0, 12, stageBack - archSpring + 30, { fill: 'url(#goldV)', opacity: 0.8 }) + rect(14, 0, 4, stageBack - archSpring + 30, { fill: C.ink }));
   }
   // crown: ziggurat and fans above the arch
-  back += g({ transform: `translate(${cx - 60} ${archTop - 66})` }, ziggurat(120, 4, { step: 9 }));
+  if (!(sign && !L)) back += g({ transform: `translate(${cx - 60} ${archTop - 66})` }, ziggurat(120, 4, { step: 9 }));
   for (const side of [-1, 1]) back += g({ transform: `translate(${cx + side * (openW * 0.5 + 36)} ${archSpring + 16})` }, fan(30, { rings: 5 }));
   // the sign
   let signMarkup = '';
   if (sign) {
-    const sw = L ? 560 : 520; const sh = L ? 120 : 112; const sy = (L ? 36 : 84);
+    const sw = L ? 560 : 690; const sh = L ? 120 : 138; const sy = (L ? 36 : 172);
     signMarkup += g({}, path(`M${cx - sw / 2} ${sy}h${sw}v${sh}h${-sw}Z`, { fill: 'url(#lacquer)', stroke: 'url(#gold)', strokeWidth: 5 })
       + path(`M${cx - sw / 2 + 9} ${sy + 9}h${sw - 18}v${sh - 18}h${-(sw - 18)}Z`, { fill: 'none', stroke: C.goldDeep, strokeWidth: 1.6 })
       + g({ transform: `translate(${cx - sw / 2 - 40} ${sy + sh / 2}) rotate(90)` }, fan(36, { rings: 5 })) + g({ transform: `translate(${cx + sw / 2 + 40} ${sy + sh / 2}) rotate(-90)` }, fan(36, { rings: 5 }))
-      + `<text x="${cx + 0.8}" y="${sy + sh * 0.76 + 0.8}" text-anchor="middle" font-family="'Poiret One',Georgia,serif" font-size="${L ? 96 : 90}" letter-spacing="10" fill="${C.bronze}" stroke="${C.bronze}" stroke-width="1.4">MAESTRO</text>`
-      + `<text x="${cx - 0.8}" y="${sy + sh * 0.76 - 0.8}" text-anchor="middle" font-family="'Poiret One',Georgia,serif" font-size="${L ? 96 : 90}" letter-spacing="10" fill="${C.goldHi}" stroke="${C.goldHi}" stroke-width="1.4" opacity=".85">MAESTRO</text>`
-      + `<text x="${cx}" y="${sy + sh * 0.76}" text-anchor="middle" font-family="'Poiret One',Georgia,serif" font-size="${L ? 96 : 90}" letter-spacing="10" fill="url(#gold)" stroke="url(#gold)" stroke-width="1.8">MAESTRO</text>`);
+      + `<text x="${cx + 0.8}" y="${sy + sh * (L ? 0.76 : 0.75) + 0.8}" text-anchor="middle" font-family="'Poiret One',Georgia,serif" font-size="${L ? 96 : 118}" letter-spacing="${L ? 10 : 12}" fill="${C.bronze}" stroke="${C.bronze}" stroke-width="1.4">MAESTRO</text>`
+      + `<text x="${cx - 0.8}" y="${sy + sh * (L ? 0.76 : 0.75) - 0.8}" text-anchor="middle" font-family="'Poiret One',Georgia,serif" font-size="${L ? 96 : 118}" letter-spacing="${L ? 10 : 12}" fill="${C.goldHi}" stroke="${C.goldHi}" stroke-width="1.4" opacity=".85">MAESTRO</text>`
+      + `<text x="${cx}" y="${sy + sh * (L ? 0.76 : 0.75)}" text-anchor="middle" font-family="'Poiret One',Georgia,serif" font-size="${L ? 96 : 118}" letter-spacing="${L ? 10 : 12}" fill="url(#gold)" stroke="url(#gold)" stroke-width="1.8">MAESTRO</text>`);
   }
   // 3. audience, orchestra pit and the podium
   let pit = rect(0, lip, W, H - lip, { fill: '#0A070B' });

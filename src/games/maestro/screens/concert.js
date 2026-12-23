@@ -44,14 +44,15 @@ export function concertScreen(app, { piece: id, onDone }) {
   const thanks = plate({ label: 'Thanks', icon: 'star', id: 'thanks', onPress: () => openThanks() });
   const plaqueWrap = document.createElement('div'); plaqueWrap.className = 'plaque-wrap'; plaqueWrap.append(plaque);
   if (!live) right.prepend(thanks);
-  ui.appendChild(plaqueWrap);
-  if (id === 'beethoven-fifth') { const l = document.createElement('div'); l.className = 'listenfor'; l.innerHTML = `<b>${UI.concert.listenCard}</b> the pause after the two knocks.`; ui.appendChild(l); }
+  const sheet = document.createElement('div'); sheet.className = 'concert-sheet'; ui.appendChild(sheet);
+  sheet.appendChild(plaqueWrap);
+  if (id === 'beethoven-fifth') { const l = document.createElement('div'); l.className = 'listenfor'; l.innerHTML = `<b>${UI.concert.listenCard}</b> the pause after the two knocks.`; sheet.appendChild(l); }
   const hand = document.createElement('div'); hand.className = 'handhint'; hand.textContent = live ? UI.concert.finish : UI.concert.hand; ui.appendChild(hand);
   const status = document.createElement('div'); status.className = 'cstatus'; status.setAttribute('aria-live', 'polite'); status.hidden = true; ui.appendChild(status);
-  const ribbon = document.createElement('div'); ribbon.className = 'ribbon'; ribbon.innerHTML = '<i></i>'; ui.appendChild(ribbon);
+  const ribbon = document.createElement('div'); ribbon.className = 'ribbon'; ribbon.innerHTML = '<i></i>'; sheet.appendChild(ribbon);
   const beam = document.createElement('div'); beam.className = 'cbeam'; screen.appendChild(beam);
   const ripples = document.createElement('div'); ripples.className = 'ripples'; screen.appendChild(ripples);
-  const plateRow = document.createElement('div'); plateRow.className = 'cplates'; ui.appendChild(plateRow);
+  const plateRow = document.createElement('div'); plateRow.className = 'cplates'; sheet.appendChild(plateRow);
 
   let player = null; let state = 'idle'; let raf = 0; let startedAt = 0; let alive = true; let hasHeard = false;
   let gainV = 0.9; let seatPose = {}; let lastBar = 0; let finaleDur = 0;
@@ -82,7 +83,15 @@ export function concertScreen(app, { piece: id, onDone }) {
   }
   function begun() {
     state = 'playing'; status.hidden = true; startedAt = performance.now(); hand.hidden = false;
+    // she can stop the music whenever she likes; Play starts it again from the beginning
+    setButtons([plate({ label: 'Stop', icon: 'stop', id: 'stop', size: 'main', onPress: stopPlay })]);
     loop();
+  }
+  function stopPlay() {
+    if (state !== 'playing') return;
+    player?.stop?.(); app.synth.stop(); app.hush(); stopLoop(); lightRibbon(0); state = 'idle'; lastBar = 0;
+    box.world.drawSeats(seats); hand.hidden = false;
+    setButtons([playBtn()]);
   }
   function startLive() {
     // the live orchestra: schedule the whole piece at once on the shared mixer
@@ -109,7 +118,7 @@ export function concertScreen(app, { piece: id, onDone }) {
     status.hidden = false; status.textContent = fact || 'The last ting faded. The hall was very still.';
     if (fact) app.say(fact, 'narrator');
     setButtons([
-      plate({ label: UI.concertFail.again, icon: 'again', id: 'again', size: 'main', onPress: () => { status.hidden = true; startPlay(); } }),
+      plate({ label: UI.concertFail.again, icon: 'again', id: 'again', size: 'main', onPress: () => { status.hidden = true; state = 'idle'; startPlay(); } }),
       plate({ label: UI.concertFail.on, icon: 'next', kind: 'emerald', id: 'continue', size: 'main', onPress: () => { app.hush(); onDone?.(); } }),
     ]);
   }

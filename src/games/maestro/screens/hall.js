@@ -21,11 +21,13 @@ export function hallScreen(app, { back = 'title' }) {
   const right = document.createElement('div'); right.className = 'topright';
   const backBtn = plate({ label: UI.nav.back, icon: 'back', id: 'back', onPress: () => goBack() });
   right.appendChild(backBtn); top.appendChild(right); ui.appendChild(top);
-  const hint = document.createElement('div'); hint.className = 'hall-hint'; hint.textContent = UI.hall.hint; ui.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'hall-hint'; hint.textContent = UI.hall.hint;
   const layer = document.createElement('div'); layer.className = 'hit-layer'; ui.appendChild(layer);
+  // on a phone the controls sit together on a sheet under the picture; elsewhere the sheet adds no box of its own
+  const sheet = document.createElement('div'); sheet.className = 'hall-sheet'; ui.appendChild(sheet);
   const nameplate = document.createElement('div'); nameplate.className = 'nameplate'; nameplate.hidden = true; ui.appendChild(nameplate);
-  const line = document.createElement('div'); line.className = 'caption hall-line'; line.hidden = true; ui.appendChild(line);
-  const mends = document.createElement('div'); mends.className = 'mends'; ui.appendChild(mends);
+  const line = document.createElement('div'); line.className = 'caption hall-line'; line.hidden = true;
+  const mends = document.createElement('div'); mends.className = 'mends';
 
   async function goBack() {
     if (back === 'rest') { const d = await import('../story/director.js'); d.show(app); } else { const m = await import('./title.js'); app.go(m.titleScreen, {}); }
@@ -45,15 +47,16 @@ export function hallScreen(app, { back = 'title' }) {
     }
     // family arcs: labels on the floor
     const fams = { Strings: ['violin', 'cello', 'harp'], Woodwinds: ['flute', 'clarinet'], Brass: ['horn', 'trumpet'], Percussion: ['timpani', 'triangle'], Keyboard: ['piano'] };
-    let fy = 118;
+    let fy = 118; const fams_ = [];
     for (const [fam, ids] of Object.entries(fams)) {
       const here = ids.filter((i) => seats.includes(i)); if (!here.length) continue;
       const b = plate({ label: fam, icon: null, id: `family:${fam}`, onPress: () => tapFamily(fam, here) });
-      b.classList.add('fam'); b.style.top = `${fy}px`; fy += 76; layer.appendChild(b);
+      b.classList.add('fam'); b.style.top = `${fy}px`; fy += 76; fams_.push(b);
     }
     // the lectern
     const lec = plate({ label: 'Programme', icon: 'book', id: 'programme', onPress: async () => { const m = await import('./programme.js'); app.go(m.programmeScreen, { back: 'hall', hallBack: back }); } });
-    lec.classList.add('lectern'); layer.appendChild(lec);
+    lec.classList.add('lectern');
+    sheet.replaceChildren(line, hint, ...fams_, lec, mends);
     mends.innerHTML = '';
     const c = app.s.choices; const m = app.s.mended;
     const addMend = (key, label, icon, fn) => mends.appendChild(plate({ label, icon, id: `mend:${key}`, onPress: fn }));

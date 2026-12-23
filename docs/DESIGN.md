@@ -594,7 +594,7 @@ Tempo words (they tile 40 to 208 beats per minute, so every speed has exactly on
 | L1366x1024 | 72 | 150 | 84 | 1342 x 626 |
 | P768x1024 | 72 | 200 | 84 | 744 x 539 |
 | P744x1133 | 72 | 200 | 84 | 720 x 685 |
-| S390x844 | 64 | 150 | in the top bar | 370 x 505 |
+| S390x844 | 64 | 154 | in the top bar | 370 x 501 |
 
 | Board | L1024x768 | L1366x1024 | P768x1024 | P744x1133 | S390x844 |
 |---|---|---|---|---|---|

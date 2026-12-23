@@ -11,9 +11,12 @@ export function stageBox(app, opts) {
     if (!world) return;
     const [W, H] = SIZES[app.o];
     const bw = box.clientWidth || app.vw; const bh = box.clientHeight || app.vh;
-    const s = Math.max(bw / W, bh / H);
-    world.el.style.transform = `translate(${(bw - W * s) / 2}px,${(bh - H * s) / 2}px) scale(${s})`;
-    world.scale = s;
+    // a phone shows the whole picture across its width, from the top: the bottom of the drawing is the
+    // dark pit, and the controls sit on a sheet over it. Larger screens fill the box and crop the edges.
+    const phone = Boolean(opts.sheet) && app.vw < 520 && app.o === 'p';
+    const s = phone ? bw / W : Math.max(bw / W, bh / H);
+    world.el.style.transform = phone ? `translate(0px,0px) scale(${s})` : `translate(${(bw - W * s) / 2}px,${(bh - H * s) / 2}px) scale(${s})`;
+    world.scale = s; world.phone = phone;
   }
   function build() {
     world?.destroy?.(); world?.el.remove();
@@ -27,6 +30,13 @@ export function stageBox(app, opts) {
     fit();
   }
   build();
+  /** Design units to screen pixels (inside the box). */
+  state.toScreen = (x, y) => {
+    const s = world?.scale || 1; const [W, H] = SIZES[app.o];
+    const bw = box.clientWidth || app.vw; const bh = box.clientHeight || app.vh;
+    if (world?.phone) return { x: x * s, y: y * s, s };
+    return { x: (bw - W * s) / 2 + x * s, y: (bh - H * s) / 2 + y * s, s };
+  };
   state.resize = (orientChanged) => { if (orientChanged) build(); else fit(); };
   state.rebuild = build;
   state.destroy = () => { world?.destroy?.(); };

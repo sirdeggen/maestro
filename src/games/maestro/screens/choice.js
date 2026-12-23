@@ -23,9 +23,7 @@ export function choiceScreen(app, { choice, chapter, onDone, mend = false }) {
   const moveIris = () => {
     const s = box.world?.scale || 1; const slot = box.world.scene.slots.audrey;
     const p = box.toScreen ? null : null;
-    const bw = app.vw; const bh = app.vh;
-    const W = box.world.W; const H = box.world.H;
-    const x = (bw - W * s) / 2 + slot[0] * s; const y = (bh - H * s) / 2 + (slot[1] - slot[2] * 0.55) * s;
+    const { x, y } = box.toScreen(slot[0], slot[1] - slot[2] * 0.55);
     iris.style.setProperty('--ix', `${x}px`); iris.style.setProperty('--iy', `${y}px`); iris.style.setProperty('--ir', `${slot[2] * s * 0.95}px`);
   };
   moveIris();

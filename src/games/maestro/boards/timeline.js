@@ -38,11 +38,11 @@ export function createBoard(ctx) {
   function layout(w, h, mode) {
     const L = mode === 'L'; const S = mode === 'S';
     const cluesW = L ? 340 : w - 20;
-    const areaW = L ? w - cluesW - 30 : w - 20; const nw = Math.min(L ? 140 : S ? 84 : 128, Math.floor((areaW - 30) / 4) - 8); const nh = Math.round(nw * 1.22);
-    const cH = L ? 84 : 64;
+    const areaW = L ? w - cluesW - 30 : w - 20; const nw = Math.min(L ? 140 : S ? 72 : 128, Math.floor((areaW - 30) / 4) - 8); const nh = Math.round(nw * 1.22);
+    const cH = L ? 84 : S ? 60 : 64;
     geo = { w, h, L, S, nw, nh, ng: 10, cluesW, cH };
     if (L) { geo.nx = 14 + (areaW - (4 * nw + 30)) / 2; geo.ny = 44; geo.ty = geo.ny + nh + 40; geo.cx = w - cluesW - 8; geo.cy = 10; }
-    else { geo.cx = 10; geo.cy = 6; geo.ny = 6 + 4 * (cH + 6) + 30; geo.nx = (w - (4 * nw + 30)) / 2; geo.ty = geo.ny + nh + 42; }
+    else { const cg = S ? 4 : 6; geo.cx = 10; geo.cy = 6; geo.cg = cg; geo.ny = 6 + 4 * (cH + cg) + (S ? 14 : 30); geo.nx = (w - (4 * nw + 30)) / 2; geo.ty = geo.ny + nh + (S ? 30 : 42); }
     kit.resize; comps.forEach((id) => kit.resize(`port:${id}`, Math.min(92, nw - 8), Math.min(112, nh - 8)));
   }
   function render() {
@@ -51,7 +51,7 @@ export function createBoard(ctx) {
     niches.forEach((d, i) => { const r = nicheRect(i); d.style.cssText = `position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;`; });
     rail.style.cssText = `position:absolute;left:${geo.nx - 6}px;width:${4 * nw + 3 * geo.ng + 12}px;top:${geo.ny - 14}px;`;
     railLabels.style.cssText = `position:absolute;left:${geo.nx - 6}px;width:${4 * nw + 3 * geo.ng + 12}px;top:${geo.ny + nh + 4}px;`;
-    clueEls.forEach((c, i) => { c.el.style.cssText = `position:absolute;left:${geo.cx}px;top:${geo.cy + i * (cH + 6)}px;width:${cluesW - 4}px;height:${cH}px;`; c.lamp.classList.toggle('on', clueTrue(c.c, ctx.state.order)); });
+    clueEls.forEach((c, i) => { c.el.style.cssText = `position:absolute;left:${geo.cx}px;top:${geo.cy + i * (cH + (geo.cg || 6))}px;width:${cluesW - 4}px;height:${cH}px;`; c.lamp.classList.toggle('on', clueTrue(c.c, ctx.state.order)); });
     const free = comps.filter((id) => !ctx.state.order.includes(id)); const pw = kit.get(`port:${comps[0]}`).w;
     const trayW = free.length * (pw + 10) - 10; const tx = L ? geo.nx + (4 * nw + 30 - trayW) / 2 : (geo.w - trayW) / 2;
     const solved = !ctx.issues().length;
