@@ -15,7 +15,7 @@ export const ARRIVE = {
   flute:    'Olivia took the flute chair. Her stand wobbled, then held.',
   clarinet: 'Hugh sat down with his clarinet, right behind the flute.',
   horn:     'Tristan carried in the horn, round and shining, and found his place.',
-  trumpet:  'Mommy took the trumpet chair. She kept it at a whisper, for now.',
+  trumpet:  'Mr. Brandt took the trumpet chair. He kept it at a whisper, for now.',
   timpani:  'Daddy rolled in the timpani, very slowly, at a proper largo.',
   piano:    'Maestra Vale sat at the piano. "Tonight I am only a player," she said.',
   triangle: 'Wren stepped out from behind the drum and held up her triangle.',
@@ -59,7 +59,7 @@ export const STORY = [
       { id: 'p02', cast: ['audrey', 'maestra', 'wren'], steps: [
         M('Plucked, blown or bowed. Each one begins in its own way.'),
         { arrive: 'cello' },
-        N('Far at the back, something went ting. Very softly.'),
+        N('Far at the back, something went ting. Very softly.', { hears: 'triangle' }),
         A('Who is there?', 'listening'),
         N('Nobody answered. A flash of copper hair slipped behind the big drum.'),
         M('That is Wren. She is shy, and she plays the triangle.'),
@@ -119,8 +119,8 @@ export const STORY = [
       { id: 'p05', cast: ['audrey', 'maestra', 'wren'], steps: [
         M('You found the old secret. Loud players stand back.'),
         { arrive: 'clarinet' },
-        N('Wren had come out as far as the timpani. Her stand had no lamp.'),
-        N('There was one lamp left. The trumpet\'s page was dark too.'),
+        N('Wren had come out as far as the back row. Her stand had no lamp.'),
+        N('There was one lamp left. The clarinet\'s page was dark too.'),
       ] },
       { choice: {
         id: 'lamp',
@@ -128,10 +128,10 @@ export const STORY = [
         options: [
           { id: 'wren', label: 'Give it to Wren', icon: 'lamp-wren', after: [
             N('Wren\'s page glowed. She looked up and nearly smiled.'),
-            N('The trumpet knew its part by heart.'),
+            N('Hugh knew his part by heart.'),
           ] },
-          { id: 'trumpet', label: 'Give it to the trumpet', icon: 'lamp-trumpet', after: [
-            N('The trumpet\'s page glowed. Wren turned her pages by feel.'),
+          { id: 'clarinet', label: 'Give it to the clarinet', icon: 'lamp-clarinet', after: [
+            N('The clarinet\'s page glowed. Wren turned her pages by feel.'),
             M('A lamp is easy to move, later, if you like.'),
           ] },
         ],
@@ -172,25 +172,25 @@ export const STORY = [
       { id: 'p07', cast: ['audrey', 'maestra'], steps: [
         M('The loud ones hushed, so the quiet one could shine.'),
         { arrive: 'trumpet' },
-        N('The trumpet had covered the flute all week. It looked at its shoes.'),
+        N('In rehearsal, the trumpet had covered the flute. Mr. Brandt looked at his shoes.'),
       ] },
       { choice: {
         id: 'trumpet',
-        before: [A('What shall I say to the trumpet?', 'thinking')],
+        before: [A('What shall I say to Mr. Brandt?', 'thinking')],
         options: [
           { id: 'ask', label: 'Ask for help', icon: 'ask', after: [
-            A('Will you help the flute shine?', 'idle'),
-            N('The trumpet grinned and played a whisper. The flute sang.'),
+            A('Mr. Brandt, will you help the flute shine?', 'idle'),
+            N('Mr. Brandt grinned and played a whisper. The flute sang.'),
           ] },
           { id: 'tell', label: 'Say it is too loud', icon: 'tell', after: [
             A('You are too loud.', 'idle'),
-            N('The trumpet went quiet and stared at its shoes.'),
+            N('Mr. Brandt went quiet and stared at his shoes.'),
             M('Words can land hard. Asking lands softer.'),
           ] },
         ],
         mend: { label: 'Ask again', after: [
           A('I am sorry. Will you help the flute shine?', 'idle'),
-          N('The trumpet looked up. "Gladly," it seemed to say, with a very small toot.'),
+          N('Mr. Brandt looked up. "Gladly," he said, with one very small toot.'),
         ] },
       } },
       { puzzle: 'P08' },
@@ -205,7 +205,7 @@ export const STORY = [
       ] },
       { id: 'tonight', cast: ['audrey', 'maestra'], steps: [
         N('Tonight the hall listens to the Fifth Symphony. A college orchestra plays it.'),
-        M('Listen for the silence after the knock. Silence is part of the music.'),
+        M('Listen for the pause after the two knocks. Silence is part of the music.'),
       ] },
       { concert: 'beethoven-fifth' },
       { id: 'after', cast: ['audrey', 'maestra'], steps: [
@@ -283,12 +283,12 @@ export const STORY = [
       ] },
       { puzzle: 'P13' },
       { id: 'p13', cast: ['audrey', 'maestra'], steps: [
-        M('You hushed some so others could shine. That is conducting.'),
+        N('The hall went still. Maestra Vale took off her spectacles.'),
+        M('Listening takes practice, and you practised.'),
       ] },
       { puzzle: 'P14' },
       { id: 'p14', cast: ['audrey', 'maestra'], steps: [
-        N('The hall went still. Maestra Vale took off her spectacles.'),
-        M('Listening takes practice, and you practised.'),
+        M('You hushed some so others could shine. That is conducting.'),
       ] },
       { puzzle: 'P15' },
       { id: 'p15-late', cast: ['audrey', 'maestra', 'wren'], when: { not: 16 }, steps: [
@@ -345,7 +345,7 @@ export const PUZZLE_TEXT = {
   P02: { prompt: 'Four booths now. Listen, then give each voice its card.', fact: 'The harp is plucked, the trumpet buzzed, the cello bowed, the flute breathed across.' },
   P03: { prompt: 'Sound begins in four ways. Sort each card by how it starts.', fact: 'A bow, a finger, a breath, a mallet: four ways to start a sound.' },
   P04: { prompt: 'Players from one family sit together. Seat each family in its row.', fact: 'An orchestra has families: strings, woodwinds, brass and percussion.' },
-  P05: { prompt: 'A loud player casts a shadow on a gentle one behind. Seat everyone so all are heard.', fact: 'Real orchestras put the loud brass and drums at the back.' },
+  P05: { prompt: 'A loud player casts a shadow on the chairs behind it. Keep everyone out of the shadows.', fact: 'Real orchestras put the loud brass and drums at the back.' },
   P06: { prompt: 'Ten chairs, ten players. Keep families together, and keep everyone out of the shadows.', fact: 'The piano is a family of one: the keyboard.' },
   P07: { prompt: 'The flute has the tune. Set every volume so it can be heard.', fact: 'Soft is piano, and loud is forte. They are Italian words.' },
   P08: { prompt: 'Five music boxes play one tune. Line them up, slowest to fastest.', fact: 'The speed of the beat is called the tempo.' },
@@ -353,8 +353,8 @@ export const PUZZLE_TEXT = {
   P10: { prompt: 'Strong beats open a bar. Put a bar line before each one.', fact: 'A bar line marks the start of each bar. The first beat is usually the strongest.' },
   P11: { prompt: 'A tune goes away and comes home. Order the cards so it ends at home.', fact: 'A tune that leaves and returns is in A, B, A form.' },
   P12: { prompt: 'Four composers, four times. Use the clues to line them up, oldest first.', fact: 'Vivaldi, Mozart, Beethoven and Chopin lived in four different times.' },
-  P13: { prompt: 'Four tunes, four soloists. Each must be heard, and the chandelier must not rattle.', fact: 'Getting louder is a crescendo. Getting softer is a diminuendo.' },
-  P14: { prompt: 'Five players play at once. Listen to one strip at a time, and name each.', fact: 'Musicians listen for one voice inside many. You just did too.' },
+  P13: { prompt: 'Five players play at once. Listen to one strip at a time, and name each.', fact: 'Musicians listen for one voice inside many. You just did too.' },
+  P14: { prompt: 'Four tunes, four soloists. Each must be heard, and the chandelier must not rattle.', fact: 'Getting louder is a crescendo. Getting softer is a diminuendo.' },
   P15: { prompt: 'Wren has one ting. Choose the bar where it will be heard.', fact: 'A rest is silence that is written down. It counts as music.' },
 };
 
@@ -400,6 +400,7 @@ export const UI = {
     finish: 'The silent baton: nothing you do here makes a sound.',
   },
   hall: { hint: 'Tap a player to hear them.', lamp: 'Tap the lamp to move it.' },
+  concertFail: { line: 'The music would not start.', retry: 'Try again', skip: 'Skip the music', again: 'Play again', on: 'Continue' },
   free: {
     title: 'The Music Desk', hint: 'Tap the squares to write a tune. Every note fits.', play: 'Play', save: 'Keep it', saved: 'Kept in your programme.',
     full: 'The programme has eight pieces. Remove one to make room.', remove: 'Remove', untitled: 'My piece {n}',
@@ -420,10 +421,10 @@ export const HALL = {
     violin: 'Mia plays the violin. Four strings and a bow make its bright, singing voice.',
     cello: 'Luke plays the cello. You sit to play it, with the cello between your knees.',
     harp: 'Bella plays the harp. It has forty-seven strings, and fingers pluck them.',
-    flute: 'Olivia plays the flute. It is silver now, but the first ones were wood.',
-    clarinet: 'Hugh plays the clarinet. A thin reed buzzes when he blows across it.',
+    flute: 'Olivia plays the flute. It is metal now. Long ago, orchestra flutes were wooden.',
+    clarinet: 'Hugh plays the clarinet. A thin reed buzzes when he blows into the mouthpiece.',
     horn: 'Tristan plays the French horn. Uncoiled, it is as long as two grown-ups lying down.',
-    trumpet: 'Mommy plays the trumpet. Her lips buzz in the mouthpiece, and the tube does the rest.',
+    trumpet: 'Mr. Brandt plays the trumpet. His lips buzz in the mouthpiece, and the tube does the rest.',
     timpani: 'Daddy plays the timpani. These big drums can be tuned to different notes.',
     piano: 'Maestra plays the piano. Tiny hammers strike its strings when a key is pressed.',
     triangle: 'Wren plays the triangle. A steel bar, bent in three, rings when it is struck.',
@@ -442,13 +443,60 @@ export const HALL = {
 export const PROGRAMME = {
   cover: ['Aurelia Hall: The Season', 'Conducted by Audrey.'],
   bow: { bow: 'Conducted by Audrey.', point: 'Played by Mia, Luke and Bella.' },
-  lamp: { wren: 'The last lamp lit Wren\'s page.', trumpet: 'The last lamp lit the trumpet\'s page.' },
-  trumpet: { ask: 'The trumpet was asked to help the flute shine.', tell: 'The trumpet was told it was too loud.', mended: 'The trumpet was asked again, kindly.' },
+  lamp: { wren: 'The last lamp lit Wren\'s page.', clarinet: 'The last lamp lit the clarinet\'s page.' },
+  trumpet: { ask: 'Mr. Brandt was asked to help the flute shine.', tell: 'Mr. Brandt was told he was too loud.', mended: 'Mr. Brandt was asked again, kindly.' },
   cold: { scarf: 'Wren was kept warm by Audrey\'s scarf.', heat: 'Wren was kept warm by the old radiators.' },
   finale: {
-    played: 'Played by Mia, Luke, Bella, Olivia, Hugh, Tristan, Mommy, Daddy, Maestra Vale and Wren.',
+    played: 'Played by Mia, Luke, Bella, Olivia, Hugh, Tristan, Mr. Brandt, Daddy, Maestra Vale and Wren.',
     silence: 'Wren\'s ting rang in the silence, in bar 16.',
     other: (n) => `Wren\'s ting rang out in bar ${n}.`,
     closing: 'Conducted in silence, by Audrey.',
   },
 };
+
+// ---------------------------------------------------------------- board labels (final wording, 15 to 18 px on plates)
+export const LABELS = {
+  wings: 'The wings',
+  hoops: { bowed: 'Bowed', plucked: 'Plucked', blown: 'Blown', struck: 'Struck' },
+  cardBack: 'Listen first',
+  seating: { hear: 'Hear the orchestra', rules: 'Rules', front: 'Front', back: 'Back', podium: 'Podium' },
+  faders: { hear: 'Hear it', phrase: (n) => `Phrase ${n}`, tune: 'The tune', chandelier: 'The chandelier' },
+  shelf: { ribbon: ['Slowest', 'Faster', 'Fastest'], row: 'Hear the row' },
+  moods: { lullaby: 'A lullaby', parade: 'A parade', walk: 'A walk', storm: 'A storm', speed: 'Speed', volume: 'Volume', taken: 'Used already' },
+  bars: { play: 'Play', one: 'ONE', strong: 'Strong', weak: 'Weak' },
+  form: { play: 'Play all', home: 'Home', slot: (n) => `Place ${n}` },
+  timeline: { left: 'Long ago', right: 'Nearer now' },
+  peel: { strip: (l) => `Strip ${l}`, all: 'All together', cards: 'Players' },
+  cue: { hear: 'Hear the whole piece', flag: 'Wren\'s ting', bar: (n) => `Bar ${n}`, arch: 'A line ends here' },
+};
+
+/** Why Wren\'s ting is lost, in plain kind words. Keys are the reasons `cueIssues` returns. */
+export const CUE_WHY = {
+  'not where the music arrives': 'A ting sounds best where a line ends. Look for the arches.',
+  'buried at the start': 'The hall is too loud here. The ting would be lost.',
+  'ring buried': 'The ting starts clearly, then is covered. Try a quieter place.',
+  'steps on an entrance': 'Someone begins to play here. Let them have this bar.',
+  'an entrance steps on the ring': 'Someone begins right after. They would cover the ring.',
+  heard: 'Wren\'s ting is clear here.',
+  silence: 'Nothing else is playing. The ting has the whole hall.',
+};
+
+/** The words on a seating rule card. Each is fifteen to twenty-nine characters. */
+const NAME = { violin: 'Violin', cello: 'Cello', harp: 'Harp', flute: 'Flute', clarinet: 'Clarinet', horn: 'Horn', trumpet: 'Trumpet', timpani: 'Timpani', piano: 'Piano', triangle: 'Triangle' };
+const FAM = { Strings: 'Strings', Woodwinds: 'Winds', Brass: 'Brass', Percussion: 'Drums', Keyboard: 'Piano' };
+export function ruleLabel(r, grid) {
+  const rows = grid.rows; const cols = grid.cols;
+  const rowWord = (n) => (n === 1 ? 'front row' : n === rows ? 'back row' : 'middle row');
+  switch (r.t) {
+    case 'fixed': return `${NAME[r.id]}: ${r.at[0] === 1 ? 'front' : r.at[0] === rows ? 'back' : 'middle'} ${r.at[1] === 1 ? 'left' : r.at[1] === cols ? 'right' : 'centre'}`;
+    case 'row': return `${NAME[r.id]}: ${rowWord(r.row)}`;
+    case 'familyRow': return `${r.families.map((f) => FAM[f]).join(' + ')}: ${rowWord(r.row)}`;
+    case 'leftOf': return `${NAME[r.a]} left of ${NAME[r.b].toLowerCase()}`;
+    case 'nextTo': return `${NAME[r.a]} just left of ${NAME[r.b].toLowerCase()}`;
+    case 'behind': return `${NAME[r.a]} right behind ${NAME[r.b].toLowerCase()}`;
+    case 'adjacent': return `${NAME[r.a]} next to ${NAME[r.b].toLowerCase()}`;
+    case 'shadow': return 'Nobody in a shadow';
+    case 'together': return 'Families stay together';
+    default: return '';
+  }
+}

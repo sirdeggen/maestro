@@ -2,7 +2,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { INSTRUMENTS, TEMPO, DYNAMICS, tempoWord, COMPOSERS } from './music.mjs';
 import { PUZZLES, FINALE } from './puzzles.mjs';
-import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, HINT_LABELS, UI, PAUSE } from './story.mjs';
+import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, HINT_LABELS, UI, PAUSE, HALL, PROGRAMME, LABELS, CUE_WHY } from './story.mjs';
+import { VIEWPORTS, boardArea, report, plateChecks } from './geometry.mjs';
 import { solveSeating, solvePhrases, barLoud, cueIssues } from './solvers.mjs';
 
 const WHO = { narrator: 'Narrator', maestra: 'Maestra', audrey: 'Audrey', wren: 'Wren' };
@@ -52,7 +53,7 @@ const ruleText = (r) => ({
   nextTo: `${r.a} sits right next to ${r.b}, on its left`,
   behind: `${r.a} sits directly behind ${r.b}`,
   adjacent: `${r.a} and ${r.b} sit side by side or front to back`,
-  shadow: 'shadow: a gentle player (harp, flute) never sits behind a loud one (horn, trumpet, timpani) in the same column',
+  shadow: 'shadow: a loud player (horn, trumpet, timpani) shadows every chair behind it, and the chairs behind it to its left and right; nobody who is not loud may sit in a shadow',
   together: 'every family with two or more players is one connected group of chairs',
 }[r.t]);
 
@@ -101,11 +102,11 @@ function puzzles() {
       out.push('- **Cards:** A ends on C (home). B ends on G (away). C ends on E (nearly home). Notes in section 7.');
     }
     if (p.board === 'timeline') {
-      out.push(`- **Portraits in the tray:** ${d.composers.join(', ')}. **Clue cards:** ${d.clues.map((c) => `"${c.text}"`).join(' ')}`);
-      out.push(`- **Solution (oldest first):** ${p.solution.map((c) => `${COMPOSERS[c].name} (${COMPOSERS[c].born}–${COMPOSERS[c].died})`).join(' < ')}. Unique.`);
+      out.push(`- **Portraits in the tray:** ${d.composers.join(', ')}. **Clue cards (each says who was born first):** ${d.clues.map((c) => `"${c.text}" (${c.before[0]} before ${c.before[1]})`).join(' ')}`);
+      out.push(`- **Solution (oldest first):** ${p.solution.map((c) => `${COMPOSERS[c].name} (${COMPOSERS[c].born}–${COMPOSERS[c].died})`).join(' < ')}. Unique, derived from the clues by the verifier (it also checks every clue against the real years).`);
     }
     if (p.board === 'peel') {
-      out.push(`- **Strips:** ${d.layers.join(', ')}. **Card tray (ten, all instruments):** ${d.cards.join(', ')}.`);
+      out.push(`- **Strips:** ${d.layers.join(', ')}. **Card tray (ten, all instruments):** ${d.cards.join(', ')}. A strip may be played alone. A card dropped on a strip is a guess: it stays only if it is that layer's instrument; otherwise it goes home after 0.9 s and the strip's lamp glows half if the card is at least from the same family.`);
       out.push(`- **Solution:** ${Object.entries(p.solution).map(([k, v]) => `${k}=${v}`).join(', ')}. Unique. Note tables in section 7 ("The chord").`);
     }
     if (p.board === 'cue') {
@@ -114,7 +115,7 @@ function puzzles() {
       out.push('```\nbar  loud  enters               verdict for Wren\'s ting at the start of this bar');
       for (let b = 1; b <= 16; b++) out.push(`${String(b).padStart(2)}   ${String(loud[b]).padStart(2)}    ${(entries[b].join('+') || '-').padEnd(19)}  ${cueIssues(FINALE, b).join('; ') || 'HEARD'}`);
       out.push('```');
-      out.push('- **Rule:** the ting (triangle at level 5, +1 carry = 6) must beat the loudest other player by 2 in its bar, must not be below the loudest player in the next bar (its ring has faded to 4), may not land in or just before a bar where someone enters, and must start a bar where a phrase ends (bars 4, 8, 12, 16).');
+      out.push('- **Rule:** the ting (triangle at level 5, +1 carry = 6) must beat the loudest other player by 2 in its bar, must not be below the loudest player in the next bar (its ring has faded to 4), may not land in or just before a bar where someone enters, and must be the last bar of a four-bar phrase (bars 4, 8, 12, 16). The ruler draws the four phrases as arches, so the ends can be seen.');
       out.push('- **Valid bars:** 8 and 16. Bar 16 is the silence after the last chord; the story marks it with its own scene.');
     }
     out.push('');
@@ -129,8 +130,8 @@ function hints() {
 }
 
 function instruments() {
-  const out = ['| Chair | Name | Family | Begins by | Carry | Gentle / loud | Player | Home note |', '|---|---|---|---|---|---|---|---|'];
-  for (const [id, i] of Object.entries(INSTRUMENTS)) out.push(`| ${i.order} | ${i.name} | ${i.family} | ${i.how} | ${i.carry >= 0 ? '+' : ''}${i.carry} | ${i.gentle ? 'gentle' : i.loud ? 'loud' : '-'} | ${i.player} | MIDI ${i.home} |`);
+  const out = ['| Chair | Name | Family | Begins by | Carry | Loud | Player | Home note |', '|---|---|---|---|---|---|---|---|'];
+  for (const [id, i] of Object.entries(INSTRUMENTS)) out.push(`| ${i.order} | ${i.name} | ${i.family} | ${i.how} | ${i.carry >= 0 ? '+' : ''}${i.carry} | ${i.loud ? 'loud' : '-'} | ${i.player} | MIDI ${i.home} |`);
   return out.join('\n');
 }
 function tempo() {
@@ -150,7 +151,31 @@ function uiText() {
   return rows.map((r) => `- ${r}`).join('\n');
 }
 
-const blocks = { story, puzzles, hints, instruments, tempo, uiText };
+function geometry() {
+  const out = ['| Viewport (worst-case insets) | top bar | stage strip | control strip | board area (w x h) |', '|---|---|---|---|---|'];
+  for (const [id, v] of Object.entries(VIEWPORTS)) { const a = boardArea(v); out.push(`| ${id} | ${v.A} | ${v.B} | ${v.C ? v.C : 'in the top bar'} | ${a.w} x ${a.h} |`); }
+  out.push('', '| Board | ' + Object.keys(VIEWPORTS).join(' | ') + ' |', '|---|' + Object.keys(VIEWPORTS).map(() => '---').join('|') + '|');
+  const { rows } = report();
+  for (const b of [...new Set(rows.map((x) => x.board))]) out.push(`| ${b} | ` + Object.keys(VIEWPORTS).map((vp) => { const x = rows.find((y) => y.board === b && y.vp === vp); return `${x.need} (${x.ok ? 'fits' : 'NO'})`; }).join(' | ') + ' |');
+  out.push('', 'Plates and text, from the same script:', '');
+  for (const c of plateChecks()) out.push(`- ${c.ok ? 'fits' : 'NO'}: ${c.what} (need ${Math.round(c.need)}, have ${Math.round(c.have)})`);
+  return out.join('\n');
+}
+function hall() {
+  const out = Object.entries(HALL.players).map(([id, t]) => `  - ${INSTRUMENTS[id].player === 'maestra' ? 'Maestra' : INSTRUMENTS[id].player === 'brandt' ? 'Mr. Brandt' : INSTRUMENTS[id].player[0].toUpperCase() + INSTRUMENTS[id].player.slice(1)} (${id}): "${t}"`);
+  out.push('- Family arcs: ' + Object.entries(HALL.families).map(([f, t]) => `${f}: "${t}"`).join(' '));
+  out.push(`- Sunburst: "${HALL.sunburst(0)}", "${HALL.sunburst(1)}", "${HALL.sunburst(9)}".`);
+  return out.join('\n');
+}
+function programme() {
+  const P = PROGRAMME;
+  return [`- Cover: "${P.cover[0]}" and "${P.cover[1]}"`, `- Choice, chapter 1: bow "${P.bow.bow}"; point "${P.bow.point}"`, `- Lamp: Wren "${P.lamp.wren}"; clarinet "${P.lamp.clarinet}"`, `- Trumpet: ask "${P.trumpet.ask}"; tell "${P.trumpet.tell}"; after the mend "${P.trumpet.mended}"`, `- Cold: scarf "${P.cold.scarf}"; heat "${P.cold.heat}"`, `- Finale: "${P.finale.played}" "${P.finale.silence}" or "${P.finale.other(8)}" "${P.finale.closing}"`].join('\n');
+}
+function labels() {
+  const L = LABELS;
+  return [`- Tray: "${L.wings}". Hoops: ${Object.values(L.hoops).join(', ')}. Card back: "${L.cardBack}".`, `- Seating: "${L.seating.hear}", "${L.seating.rules}", edge labels "${L.seating.front}", "${L.seating.back}", "${L.seating.podium}".`, `- Faders: "${L.faders.hear}", "${L.faders.phrase(1)}" to "${L.faders.phrase(4)}", "${L.faders.tune}", "${L.faders.chandelier}".`, `- Shelf: ${L.shelf.ribbon.map((x) => `"${x}"`).join(', ')}, "${L.shelf.row}".`, `- Moods: ${['lullaby', 'parade', 'walk', 'storm'].map((m) => `"${L.moods[m]}"`).join(', ')}, dials "${L.moods.speed}" and "${L.moods.volume}", lantern "${L.moods.taken}".`, `- Bars: "${L.bars.play}", "${L.bars.one}", "${L.bars.strong}", "${L.bars.weak}". Form: "${L.form.play}", "${L.form.home}", "${L.form.slot(1)}".`, `- Timeline: "${L.timeline.left}" and "${L.timeline.right}". Peel: "${L.peel.strip('A')}", "${L.peel.all}", "${L.peel.cards}".`, `- Cue: "${L.cue.hear}", "${L.cue.flag}", "${L.cue.bar(8)}", arch label "${L.cue.arch}".`, '- Why the ting is lost, shown under the ruler:', ...Object.entries(CUE_WHY).map(([k, t]) => `  - ${k}: "${t}"`)].join('\n');
+}
+const blocks = { story, puzzles, hints, instruments, tempo, uiText, geometry, hall, programme, labels };
 let doc = readFileSync(new URL('../DESIGN.md', import.meta.url), 'utf8');
 for (const [name, fn] of Object.entries(blocks)) {
   const re = new RegExp(`(<!-- GEN:${name} -->)[\\s\\S]*?(<!-- /GEN:${name} -->)`);

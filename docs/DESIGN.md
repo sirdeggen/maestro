@@ -53,26 +53,26 @@ The current build is a rhythm game in a beige wooden toy box. I played it (title
 - *No ratings.* No counts of attempts, hints or time are stored, shown or sent anywhere. The save file has no field for them.
 - *One difficulty at a time.* Chapter 1 is only ears. Chapter 2 is only places. Chapter 3 only loudness and speed. Chapter 4 only time and shape. Chapter 5 mixes them, and says so.
 - *Concrete before abstract.* Every abstract word is heard, then seen, then named: she hears four boxes at four speeds before she is told Largo.
-- *Real facts only.* Every fact line was checked (tempo ranges, composers' years, how each instrument begins its sound, who sits where). The recordings are described only by what is certain about the works: none is claimed to contain a triangle, a Largo or a Presto, and nothing about the recordings uses a timestamp.
+- *Real facts only.* Every fact line was checked (tempo ranges, composers' years, how each instrument begins its sound, who sits where). The recordings are described only by what is certain about the works: none is claimed to contain a triangle, a Largo or a Presto, and nothing about the recordings uses a timestamp. The one thing the game says about what is inside a recording, "Listen for the pause after the two knocks" (Beethoven), was measured: `ffmpeg silencedetect` (-35 dB, 0.2 s) finds a 0.93 s silence at 6.46 s, then music at 7.38 s, in the shipped excerpt.
 
 ## 2. Story bible
 
 **Virtue: humility and attention.** It shows through what Audrey *does*, never through a lecture:
 
 1. **The silent baton.** Nothing the baton does ever makes a sound. Lifting it, beating with it, pointing: silence. When she is doing it right, someone else lights up.
-2. **Making room is the verb.** Every hard puzzle is solved by making one player easier to hear: hushing the loud (P07, P13), seating the loud at the back (P05, P06), and finding the quiet place for a single ting (P15). The sunburst fills with *their* light, and Audrey's figure on stage is always small and lit from behind.
+2. **Making room is the verb.** Every hard puzzle is solved by making one player easier to hear: hushing the loud (P07, P14), seating the loud at the back (P05, P06), and finding the quiet place for a single ting (P15). The sunburst fills with *their* light. In the moments when a board is solved, the rays, the spotlights and the glow go to the players and Audrey stands at the edge of the light.
 3. **Attention is how she notices.** The shy player, the cold player, the dark music stand: she finds each by listening (a distant ting, a rattling beater), and nobody tells her to.
 4. **Five small choices**, one a chapter, all kind, all different, none graded, every one mendable:
    - Chapter 1: take the bow, or point to the players. (Bow: the programme says "Conducted by Audrey". Point: it names the players. A "Thank the players" button in the Hall mends it.)
-   - Chapter 2: the last lamp goes to Wren or to the trumpet. (A "Move the lamp" button in the Hall moves it.)
-   - Chapter 3: ask the trumpet for help, or tell it that it is too loud. ("Ask again" repairs the second: she apologises and asks.)
+   - Chapter 2: the last lamp goes to Wren or to the clarinet. (A "Move the lamp" button in the Hall moves it to the other stand.)
+   - Chapter 3: ask Mr. Brandt, the trumpeter, to help the flute shine, or tell him he is too loud. ("Ask again" repairs the second: she apologises and asks.)
    - Chapter 4: give Wren her scarf, or ask Maestra for the heat. (Both warm her; no mend needed.)
    - Chapter 5: point to the orchestra, or bow. (Same mend: "Thank the players".)
 5. **The ending.** The hall rises for Audrey. She turns and points to the orchestra, the spotlight leaves her and finds Wren, and Maestra says the line the game was written to say.
 
-**Cast.** *Audrey* (the player; golden-blonde ponytail, about five). *Maestra Vale*, the old conductor who now sits at the piano. *Wren*, a shy girl of about seven with a triangle; she is invented, so that no real child is given a trait. *Tick*, the brass metronome at the podium who is Audrey's helper and says nothing. The ten players of the orchestra are Audrey's family and friends from `src/cast.js`, given chairs only: Mia (violin), Luke (cello), Bella (harp), Olivia (flute), Hugh (clarinet), Tristan (horn), Mommy (trumpet), Daddy (timpani). Maestra plays the piano and Wren the triangle. None of them has a personality; they have an instrument and a chair, and each says one line about it when tapped in the Hall (section 5).
+**Cast.** *Audrey* (the player; golden-blonde ponytail, about five). *Maestra Vale*, the old conductor who now sits at the piano. *Wren*, a shy girl of about seven with a triangle, and *Mr. Brandt*, a big, friendly trumpeter: both are invented, so that no real child or grown-up is given a trait, and so that the one story moment where somebody is told they are too loud does not land on a person from `cast.js`. *Tick*, the brass metronome at the podium who is Audrey's helper and says nothing. Seven of the ten players are Audrey's family and friends from `src/cast.js`, given chairs only: Mia (violin), Luke (cello), Bella (harp), Olivia (flute), Hugh (clarinet), Tristan (horn), Daddy (timpani). Maestra plays the piano, Mr. Brandt the trumpet and Wren the triangle. Mommy sits in the front row of the audience, with the rest of the hall. None of the cast has a personality; they have an instrument and a chair, and each says one line about it when tapped in the Hall (section 5).
 
-**Voices.** Narration and Maestra use the narrator voice (`maestro: F3, 0.78`); Audrey speaks as `audrey`; Wren speaks as `bella` (the F5 child voice; the harp player never speaks). Narration is a caption on a black enamel plate; speech has a portrait and a name on the plate.
+**Voices.** Mr. Brandt does not speak aloud (his lines are narration). Narration and Maestra use the narrator voice (`maestro: F3, 0.78`); Audrey speaks as `audrey`; Wren speaks as `bella` (the F5 child voice; the harp player never speaks). Narration is a caption on a black enamel plate; speech has a portrait and a name on the plate.
 
 **Chapter plan**
 
@@ -85,7 +85,7 @@ The current build is a rhythm game in a beige wooden toy box. I played it (title
 | 4 | Nocturne | Chopin, Nocturne | **Time and shape**: bars, A B A, who lived when | snowy foyer, moonlit stair | P10 P11 P12 |
 | 5 | The Finale | her own orchestra, live | **Everything**, and one ting | gala evening, every lamp lit | P13 P14 P15 |
 
-**Seats.** A seat arrives only on the puzzles listed here, in this order: P01 violin, P02 cello, P03 harp, P04 flute, P05 clarinet, P06 horn, P07 trumpet, P08 timpani, P10 piano, P15 triangle. The other five puzzles light a sunburst ray only. (Every puzzle lights a ray: fifteen rays.)
+**Seats.** A seat arrives only on the puzzles listed here, in this order: P01 violin, P02 cello, P03 harp, P04 flute, P05 clarinet, P06 horn, P07 trumpet (Mr. Brandt), P08 timpani, P10 piano, P15 triangle. The drum itself is on the stage from the start, so Wren can hide behind it in chapter 1; its player comes in chapter 3. The other five puzzles light a sunburst ray only. (Every puzzle lights a ray: fifteen rays.)
 
 **The script (final wording).** Format: *italic* is narration; bold name is speech with the pose to draw. `ARRIVE` is a short walk-on animation. The `Concert` and `Resting scene` entries are specified in sections 3 and 5.
 
@@ -177,21 +177,21 @@ Place: `lamplit-stage`. Time: midnight. Weather: clear, stars in the skylight. C
 - **Maestra** (speaking): Strings in front, winds behind, and the big drum at the back.
 - ARRIVE flute: *Olivia took the flute chair. Her stand wobbled, then held.*
 
-**Puzzle P05** (seating, difficulty 5). Prompt: "A loud player casts a shadow on a gentle one behind. Seat everyone so all are heard."
+**Puzzle P05** (seating, difficulty 5). Prompt: "A loud player casts a shadow on the chairs behind it. Keep everyone out of the shadows."
 
 **Scene `p05`** (cast: audrey, maestra, wren)
 - **Maestra** (speaking): You found the old secret. Loud players stand back.
 - ARRIVE clarinet: *Hugh sat down with his clarinet, right behind the flute.*
-- *Wren had come out as far as the timpani. Her stand had no lamp.*
-- *There was one lamp left. The trumpet's page was dark too.*
+- *Wren had come out as far as the back row. Her stand had no lamp.*
+- *There was one lamp left. The clarinet's page was dark too.*
 
 **Choice `lamp`** (two equal buttons)
 - **Audrey** (thinking): Who gets the last lamp?
 - Button "Give it to Wren" (icon `lamp-wren`):
   - *Wren's page glowed. She looked up and nearly smiled.*
-  - *The trumpet knew its part by heart.*
-- Button "Give it to the trumpet" (icon `lamp-trumpet`):
-  - *The trumpet's page glowed. Wren turned her pages by feel.*
+  - *Hugh knew his part by heart.*
+- Button "Give it to the clarinet" (icon `lamp-clarinet`):
+  - *The clarinet's page glowed. Wren turned her pages by feel.*
   - **Maestra** (speaking): A lamp is easy to move, later, if you like.
 - Mend, any time later (button "Move the lamp" in the Hall):
   - *Audrey carried the lamp across the stage, gently, with both hands.*
@@ -229,21 +229,21 @@ Place: `storm-dome`. Time: a dark afternoon. Weather: thunderstorm over the glas
 
 **Scene `p07`** (cast: audrey, maestra)
 - **Maestra** (speaking): The loud ones hushed, so the quiet one could shine.
-- ARRIVE trumpet: *Mommy took the trumpet chair. She kept it at a whisper, for now.*
-- *The trumpet had covered the flute all week. It looked at its shoes.*
+- ARRIVE trumpet: *Mr. Brandt took the trumpet chair. He kept it at a whisper, for now.*
+- *In rehearsal, the trumpet had covered the flute. Mr. Brandt looked at his shoes.*
 
 **Choice `trumpet`** (two equal buttons)
-- **Audrey** (thinking): What shall I say to the trumpet?
+- **Audrey** (thinking): What shall I say to Mr. Brandt?
 - Button "Ask for help" (icon `ask`):
-  - **Audrey** (idle): Will you help the flute shine?
-  - *The trumpet grinned and played a whisper. The flute sang.*
+  - **Audrey** (idle): Mr. Brandt, will you help the flute shine?
+  - *Mr. Brandt grinned and played a whisper. The flute sang.*
 - Button "Say it is too loud" (icon `tell`):
   - **Audrey** (idle): You are too loud.
-  - *The trumpet went quiet and stared at its shoes.*
+  - *Mr. Brandt went quiet and stared at his shoes.*
   - **Maestra** (speaking): Words can land hard. Asking lands softer.
 - Mend, any time later (button "Ask again" in the Hall):
   - **Audrey** (idle): I am sorry. Will you help the flute shine?
-  - *The trumpet looked up. "Gladly," it seemed to say, with a very small toot.*
+  - *Mr. Brandt looked up. "Gladly," he said, with one very small toot.*
 
 **Puzzle P08** (shelf, difficulty 4). Prompt: "Five music boxes play one tune. Line them up, slowest to fastest."
 
@@ -259,7 +259,7 @@ Place: `storm-dome`. Time: a dark afternoon. Weather: thunderstorm over the glas
 
 **Scene `tonight`** (cast: audrey, maestra)
 - *Tonight the hall listens to the Fifth Symphony. A college orchestra plays it.*
-- **Maestra** (speaking): Listen for the silence after the knock. Silence is part of the music.
+- **Maestra** (speaking): Listen for the pause after the two knocks. Silence is part of the music.
 
 **Concert** `beethoven-fifth`
 
@@ -330,16 +330,16 @@ Place: `gala-hall`. Time: gala evening. Weather: clear, every lamp lit.
 - **Wren** (hiding): I do not know when to play it.
 - **Audrey** (listening): I will listen for where it goes.
 
-**Puzzle P13** (faders, difficulty 8). Prompt: "Four tunes, four soloists. Each must be heard, and the chandelier must not rattle."
+**Puzzle P13** (peel, difficulty 7). Prompt: "Five players play at once. Listen to one strip at a time, and name each."
 
 **Scene `p13`** (cast: audrey, maestra)
-- **Maestra** (speaking): You hushed some so others could shine. That is conducting.
-
-**Puzzle P14** (peel, difficulty 9). Prompt: "Five players play at once. Listen to one strip at a time, and name each."
-
-**Scene `p14`** (cast: audrey, maestra)
 - *The hall went still. Maestra Vale took off her spectacles.*
 - **Maestra** (speaking): Listening takes practice, and you practised.
+
+**Puzzle P14** (faders, difficulty 8). Prompt: "Four tunes, four soloists. Each must be heard, and the chandelier must not rattle."
+
+**Scene `p14`** (cast: audrey, maestra)
+- **Maestra** (speaking): You hushed some so others could shine. That is conducting.
 
 **Puzzle P15** (cue, difficulty 10). Prompt: "Wren has one ting. Choose the bar where it will be heard."
 
@@ -429,15 +429,15 @@ The material shows the mistake, as a Montessori control of error does. The check
 |---|---|
 | **booths** (P01, P02) | A card dropped on a booth plays *its own voice and the booth's voice at the same moment*, both playing the same call. If they are the same instrument they fuse into one sound and the booth lamp goes gold. If not, she hears two different voices, side by side, and the card goes home. |
 | **sort** (P03) | A card dropped into a hoop flips over and shows its own pictogram (bow, finger, breath, mallet) and its name. If the pictogram matches the hoop's it stays and glows. If not, it slides out and the hoop's pictogram glows once, so she sees which way the sound begins. |
-| **seating** (P04, P05, P06) | A **rule card** for every rule sits on the right of the board with a lamp (a ring when unmet, a lit lamp and a tick when met). A loud player draws a **sound shadow**, a dark wedge over every chair behind it in its column; a gentle player standing in a shadow wears a small dim lamp and plays quieter when she presses "Hear the orchestra". Solved when every rule lamp is lit and every player is seated. |
-| **faders** (P07, P13) | Each player has a brass fader with six notches (pp to ff). Over the soloist hangs a **spotlight**, its brightness set by how far its level beats the loudest other (`(effSolo - maxOther) / (margin + 1)`, clamped 0 to 1). Overhead hangs a **chandelier** which sways and tinkles when the phrase's total passes its budget. P13 adds a small arrow between phrases that glows when a player jumps more than two steps. "Hear it" plays the phrase with the true gains. |
+| **seating** (P04, P05, P06) | A **rule card** for every rule sits on the right of the board with a lamp (a ring when unmet, a lit lamp and a tick when met). A loud player (horn, trumpet, timpani) draws a **sound shadow**: a dark wedge over every chair behind it, widening by one chair to each side. Anyone who is not loud and stands in a shadow wears a small dim lamp and plays 12 dB quieter when she presses "Hear the orchestra". Solved when every rule lamp is lit and every player is seated. The rule cards are labelled by `ruleLabel()` (final wording in section 4.3). |
+| **faders** (P07, P14) | Each player has a brass fader with six notches (pp to ff). Over the soloist hangs a **spotlight**, its brightness set by how far its level beats the loudest other (`(effSolo - maxOther) / (margin + 1)`, clamped 0 to 1). Overhead hangs a **chandelier** which sways and tinkles when the phrase's total passes its budget. P14 adds a small arrow between phrases that glows when a player jumps more than two steps. "Hear it" plays the phrase with the true gains. |
 | **shelf** (P08) | Each music box has a tiny pendulum swinging at its tempo. A ribbon above the shelf reads "slowest, then faster, then fastest". "Hear the row" plays two beats of each in order. When the row is in order the pendulums fall into a wave from left to right and the tempo words appear under the boxes. |
 | **moods** (P09) | Each mood is a little scene with a creature (a sleepy cat, a drum-major hare, a walking heron, a sea-gull in a storm). Two dials per scene (tempo: eight detents with their words; volume: six marks). When a scene fits, its creature is content (cat curled, hare marching, heron walking, gull gliding). When it does not, the creature is restless: the cat wakes, the hare stumbles, the heron stands still, the gull circles. The scene's tune plays at the dial settings whenever she touches a dial. The rule "no two scenes use the same word" glows on the tempo word that is already taken by another scene, as a small lantern. |
 | **bars** (P10) | Beats are lamps whose heights show strength. Tapping the gap before a beat sets or removes a bar line. "Play" runs the lamps with sound, strong beats louder and higher, and flares a "ONE" lamp at every bar start. A bar with a strong beat inside it (not at its start) wears a small bump bracket, "two strong beats in one room"; a bar line before a weak beat leaves a lonely tick-lantern. Solved when bars are equal and start on every strong beat only. |
 | **form** (P11) | The phrase cards sit in slots on a staff of four lines. A **home lamp**, a little arch, sits at the right end: it lights only when the last card ends on the home note (C). Cards are marked by shape as well as colour (A circle, B square, C diamond). "Play all" plays the slots in order. |
 | **timeline** (P12) | A rail of years with four empty niches. Each clue card has a lamp that lights while the clue is true of the current order (the clue's own checker). Solved when all four are lit and the order is by birth year. (The clues alone fix the order; verified.) |
-| **peel** (P14) | Five strips of light, A to E. Tap a strip: only that layer plays (others fade to silence). Tap it again, or "All together", to hear all five. A card dropped on a strip plays the card's own voice with the strip's layer: they fuse if the same instrument, and the card goes home if not. |
-| **cue** (P15) | A ruler of sixteen bars. Tapping a bar sets Wren's flag there and plays a two-bar preview *with* the ting. Under the ruler **breath towers** (loudness per bar) grow as the piece is played, and stay. Wren's spotlight is bright when the ting is heard and dim when it is buried; the line under the ruler says why in plain words, kindly. Nothing is lost by trying: she may move the flag as often as she likes. "Hear the whole piece" plays all sixteen bars with the ting where it is. |
+| **peel** (P13) | Five strips of light, A to E. Tap a strip: only that layer plays (the others fade). "All together" plays all five. Tap a card to hear its call alone. A card dropped on a strip is a *guess*: it stays only if it is that layer's instrument; otherwise it goes home after 0.9 s, and the strip's lamp glows half if the card is at least from the right family (so a wrong guess still tells her something, and the rest is the ear: violin or cello, flute or clarinet, horn or trumpet). |
+| **cue** (P15) | A ruler of sixteen bars with the four phrases drawn above it as arches (so the ends of the lines can be seen). Tapping a bar sets Wren's flag there and plays a two-bar preview *with* the ting. Under the ruler **breath towers** (loudness per bar) grow as the piece is played, and stay. Wren's spotlight is bright when the ting is heard and dim when it is buried; the line under the ruler says why in plain words, kindly (the lines are `CUE_WHY` in section 4.3). Nothing is lost by trying: she may move the flag as often as she likes. "Hear the whole piece" plays all sixteen bars with the ting where it is. |
 
 ### 3.4 The hint ladder
 
@@ -481,7 +481,13 @@ When a piece ends, its `fact` line (from `pieces.js`, unchanged) is spoken and s
 
 Concerts vamp: they start when she taps **Play** (84 px), never by themselves; if the music is slow to arrive the plate says "Getting the music ready." and after `READY_MS` offers "Try again"; they have no time limit and nothing counts.
 
-### 3.6 The pause
+### 3.6 Starting positions and what happens at the end
+
+- **Faders** all start at mezzo forte (level 4) in every phrase. **Dials** (P09) start unset: no word, no mark, the creature waits, and a scene counts only after both of its dials have been touched. **Pieces** start in the tray, shelf slots empty, bar lines absent, the flag not yet placed. **Boards that were reset** by rung 3 return to exactly this state.
+- **A concert ends** when the recording's source ends (or the ribbon is full): the ribbon completes, the fact line is spoken and shown, and two equal plates appear, **Play again** and **Continue**. Nothing happens by itself. The recording counts as *heard* only if it played to its end; leaving early (Home or Back) does not.
+- **If the music cannot start** (a failed download or decode, or the mixer will not run within `READY_MS`) the plate says "The music would not start." with two plates, **Try again** and **Skip the music**; Skip goes on to the choice and the story, and does not mark the piece heard. She is never trapped, and the game never waits on a sound.
+
+### 3.7 The pause
 
 After about three chapters in one sitting (counted in memory only, never saved) the story offers one soft pause at the next resting scene: Maestra's two lines, then "Rest" (back to the title) or "Keep going". Once per sitting.
 
@@ -491,9 +497,10 @@ Fifteen puzzles in five chapters, difficulty 1 to 10, ordered so that every chap
 
 ```
 P04 seating   4 valid arrangements      P09 moods    192 valid settings
-P05 seating   6450 valid arrangements   P11 form     1 and 2 valid orders
-P06 seating   932 valid arrangements    P13 faders   80 valid settings
+P05 seating   1272 valid arrangements   P11 form     1 and 2 valid orders
+P06 seating   212 valid arrangements    P14 faders   80 valid settings
 P07 faders    3 valid settings          P15 cue      bars 8 and 16
+(the shadow rule alone removes 83 percent of P05's and 79 percent of P06's arrangements: without it, 7350 and 1000)
 ```
 
 | Puzzle | Board | Diff | Chapter | The one new idea | Valid answers |
@@ -502,19 +509,19 @@ P07 faders    3 valid settings          P15 cue      bars 8 and 16
 | P02 | booths | 2 | Spring | Voices differ by how they begin | 1 |
 | P03 | sort | 3 | Spring | Four ways to begin a sound | 1 |
 | P04 | seating | 3 | Night Music | A family sits together | 4 |
-| P05 | seating | 5 | Night Music | A loud player casts a shadow on a gentle one | 6450 |
-| P06 | seating | 7 | Night Music | Everything at once: families, shadows, fixed chairs | 932 |
+| P05 | seating | 5 | Night Music | A loud player casts a shadow on the chairs behind it | 1272 |
+| P06 | seating | 7 | Night Music | Everything at once: families, shadows, fixed chairs | 212 |
 | P07 | faders | 4 | The Fifth | To let the quiet shine, hush the loud | 3 |
 | P08 | shelf | 4 | The Fifth | Tempo is the speed of the beat, and has names | 1 |
 | P09 | moods | 6 | The Fifth | Speed and volume together make a feeling | 192 |
 | P10 | bars | 5 | Nocturne | Strong beats open bars (waltz, march, pickup) | 1 per round |
 | P11 | form | 6 | Nocturne | A tune goes away and comes home (A B A) | 1, then 2 |
 | P12 | timeline | 6 | Nocturne | Composers lived in different times | 1 |
-| P13 | faders | 8 | The Finale | Make room in turn, inside a budget | 80 |
-| P14 | peel | 9 | The Finale | Hear one voice inside many | 1 |
+| P13 | peel | 7 | The Finale | Hear one voice inside many | 1 |
+| P14 | faders | 8 | The Finale | Make room in turn, inside a budget | 80 |
 | P15 | cue | 10 | The Finale | The quiet place for one note | 2 (8 and 16) |
 
-**Why this is not under-challenging.** P05 hides a principle (the loud ones stand back) she can find by playing; P06 asks for ten players, six rules and a fixed harp and piano and has 932 answers in a space of billions; P09 has 192 answers and asks for feeling; P13 has sixteen faders, a budget, a smoothness rule and a crescendo, and 80 answers among 6^16; P14 asks for five voices out of ten by ear, two of which (violin and flute) hold the same high register; and P15 hides a silence as the best answer among sixteen bars with three decoys (a quiet bar just before an entrance, a loud one, a bar mid-phrase). An adult will stop and think at P13 and P15.
+**Why this is not under-challenging.** P05 hides a principle (the loud ones stand back, because the wedge of a loud player darkens everyone behind it) that she can find by playing; the verifier shows it does real work, since the rule removes more than four fifths of the arrangements. P06 asks for ten players, nine rules and a fixed harp and piano and has 212 answers in a space of billions; P09 has 192 answers and asks for feeling; P13 asks for five voices out of ten by ear, two of which (violin and flute) hold the same high register and three of which (cello, clarinet, trumpet) are look-alike partners in the tray; P14 has sixteen faders, a budget, a smoothness rule and a crescendo, and 80 answers among 6^16; and P15 hides a silence as the best answer among sixteen bars with decoys (a quiet bar just before an entrance, a loud one, bars in the middle of a line). An adult will stop and think at P13, P14 and P15.
 
 **How the board's answer is checked.** Each board has one pure checker in `src/games/maestro/puzzles/check.js`:
 
@@ -535,18 +542,18 @@ All ten are copied from `docs/design/solvers.mjs` and the checks in `verify.mjs`
 
 ### 4.0 The shared facts
 
-The ten chairs (carry is how well a voice cuts through at the same dynamic mark; "gentle" and "loud" are the two flags the shadow rule reads; `how` is how its sound begins, for P03):
+The ten chairs (carry is how well a voice cuts through at the same dynamic mark; "loud" is the flag the shadow rule reads; `how` is how its sound begins, for P03):
 
 <!-- GEN:instruments -->
-| Chair | Name | Family | Begins by | Carry | Gentle / loud | Player | Home note |
+| Chair | Name | Family | Begins by | Carry | Loud | Player | Home note |
 |---|---|---|---|---|---|---|---|
 | 1 | Violin | Strings | bowed | +0 | - | mia | MIDI 69 |
 | 2 | Cello | Strings | bowed | +0 | - | luke | MIDI 57 |
-| 3 | Harp | Strings | plucked | -1 | gentle | bella | MIDI 72 |
-| 4 | Flute | Woodwinds | blown | -1 | gentle | olivia | MIDI 72 |
+| 3 | Harp | Strings | plucked | -1 | - | bella | MIDI 72 |
+| 4 | Flute | Woodwinds | blown | -1 | - | olivia | MIDI 72 |
 | 5 | Clarinet | Woodwinds | blown | +0 | - | hugh | MIDI 67 |
 | 6 | French horn | Brass | blown | +1 | loud | tristan | MIDI 60 |
-| 7 | Trumpet | Brass | blown | +2 | loud | mommy | MIDI 72 |
+| 7 | Trumpet | Brass | blown | +2 | loud | brandt | MIDI 72 |
 | 8 | Timpani | Percussion | struck | +1 | loud | daddy | MIDI 48 |
 | 9 | Piano | Keyboard | struck | +0 | - | maestra | MIDI 64 |
 | 10 | Triangle | Percussion | struck | +1 | - | wren | MIDI 96 |
@@ -576,28 +583,96 @@ Tempo words (they tile 40 to 208 beats per minute, so every speed has exactly on
 | ff | fortissimo | very loud | 6 |
 <!-- /GEN:tempo -->
 
-### 4.1 Board layouts and rules of each puzzle
+### 4.1 Board frame, sizes and layouts
 
-Pieces in the tray are always laid out in the order of the data (a fixed, deliberately mixed order, so the first thing on the left is never the answer). All text on pieces is Andika Bold 18 px or more with the picture beside it (instrument cards carry a drawing of the instrument and its name).
+**The frame** is the same on every board: a **top bar** (Home, the puzzle's title, a small sunburst, Hear again), a **stage strip** (Audrey at the left, Maestra at the right, the prompt plate between them: from Wren in P15 the right figure is Wren under her spotlight), the **board** (the lacquer table), and a **control strip** (Undo, Help with its three lamps, the board's own extra control such as Play or the ting's flag, and Next). On the phone the control strip joins the top bar and Next floats over the bottom of the board. The sums below (script `docs/design/geometry.mjs`, run by the verifier and ported to a unit test) were done with the worst-case iPad safe-area insets and a floor of 64 px on every piece; the design aims for 72 and more where the room allows.
+
+<!-- GEN:geometry -->
+| Viewport (worst-case insets) | top bar | stage strip | control strip | board area (w x h) |
+|---|---|---|---|---|
+| L1024x768 | 72 | 130 | 84 | 1000 x 389 |
+| L1366x1024 | 72 | 150 | 84 | 1342 x 626 |
+| P768x1024 | 72 | 200 | 84 | 744 x 539 |
+| P744x1133 | 72 | 200 | 84 | 720 x 685 |
+| S390x844 | 64 | 150 | in the top bar | 370 x 505 |
+
+| Board | L1024x768 | L1366x1024 | P768x1024 | P744x1133 | S390x844 |
+|---|---|---|---|---|---|
+| booths | 648x328 (fits) | 648x328 (fits) | 648x328 (fits) | 648x328 (fits) | 344x212 (fits) |
+| sort | 894x282 (fits) | 894x282 (fits) | 716x368 (fits) | 716x368 (fits) | 336x420 (fits) |
+| seating | 940x384 (fits) | 940x384 (fits) | 708x492 (fits) | 708x492 (fits) | 336x500 (fits) |
+| faders | 632x382 (fits) | 632x382 (fits) | 632x382 (fits) | 632x382 (fits) | 356x320 (fits) |
+| shelf | 782x352 (fits) | 782x352 (fits) | 712x352 (fits) | 712x352 (fits) | 356x282 (fits) |
+| moods | 956x246 (fits) | 956x246 (fits) | 712x444 (fits) | 712x444 (fits) | 366x348 (fits) |
+| bars | 896x308 (fits) | 896x308 (fits) | 720x308 (fits) | 720x308 (fits) | 340x440 (fits) |
+| form | 592x288 (fits) | 592x288 (fits) | 672x288 (fits) | 672x288 (fits) | 356x218 (fits) |
+| timeline | 940x354 (fits) | 940x354 (fits) | 536x522 (fits) | 536x522 (fits) | 354x464 (fits) |
+| peel | 864x344 (fits) | 864x344 (fits) | 720x534 (fits) | 720x534 (fits) | 336x498 (fits) |
+| cue | 874x384 (fits) | 874x384 (fits) | 700x336 (fits) | 700x336 (fits) | 344x500 (fits) |
+
+Plates and text, from the same script:
+
+- fits: title strip, four plates in a row, P768 (need 716, have 744)
+- fits: title strip, P744 (need 716, have 720)
+- fits: title strip, two plates, S390 (need 364, have 366)
+- fits: primary plate "Continue" + picture (260 minimum) (need 260, have 996)
+- fits: resting plates in a row, L1024 (need 752, have 996)
+- fits: resting plate widest ("Play a chapter again"), stacked, S390 (need 300, have 366)
+- fits: choice plates side by side, P744 (need 700, have 720)
+- fits: choice plate stacked, S390 (need 344, have 366)
+- fits: "Hear the whole piece" plate in the P15 control strip (L1024) (need 600, have 996)
+- fits: control strip L: Undo 96 + Help 84 + Play 84 + flag 88 + Next 260 (need 660, have 996)
+- fits: control strip P744 (need 584, have 720)
+- fits: prompt (87 chars) lines in the strip, L1024 (needs 2) (need 90, have 130)
+- fits: prompt, P768 (needs 3 lines) (need 125, have 200)
+- fits: prompt, S390 at 24 px (needs 4 lines) (need 148, have 150)
+- fits: longest kept fact (132 chars), story plate, L1024 (needs 3 lines) (need 169, have 307)
+- fits: same, S390 at 24 px (need 256, have 380)
+<!-- /GEN:geometry -->
+
+Piece sizes used in those sums (landscape / portrait / phone): booth 150 by 190 / 150 by 190 / 80 by 104; instrument card 104 by 130 / 104 by 130 / 80 by 100 (in P03 84 by 104 / 84 by 92 / 64 by 80); hoop 170 / 170 / 120; seating chair 68 inside a cell of 76 high (84 portrait, 72 phone); player token 72; rule card 160 by 56 (on the phone one "Rules" plate opens the list); fader unit 120 wide (68 on the phone) with a 64 px handle; shelf slot 150 / 136 / 68 and music box 120; mood frame 230 wide (350 in a 2 by 2, 177 on the phone) with 88 px dials (64 on the phone); bar-lamp unit 112 / 90 / 68 wide with up to eight beats a row (five on the phone, ribbons wrap); phrase card 112 / 128 / 68; timeline niche 140 / 128 / 84 and clue card 340 by 84 / full width by 64 / full width by 64; peel strip 64 high and 520 wide (landscape); cue niche 104 / 84 / 80 wide with a breath tower beneath and an arch band above each row of eight (four on the phone). Pieces in a tray follow the order of the data (a fixed, deliberately mixed order, so the first thing on the left is never the answer). Text on pieces is Andika Bold 15 px or more (18 where there is room) beside a picture.
 
 - **The tray is "the wings".** In the seating puzzles the tray holds every player who is not on a chair yet, including players who have not yet arrived in the Hall (Wren's and Maestra's tokens appear from P06): the board is a plan, the Hall is the room.
-- **booths** (P01, P02): velvet booths in a row under a proscenium arch, each with a numbered lamp. Tap a booth to hear the instrument play the *hall call* (section 7). Cards in a tray below. Piece sizes: booth 150 by 200 px, card 104 by 136 px.
-- **sort** (P03): four hoops drawn as brass rings with a pictogram each (a bow across a string, a finger plucking, a puffed cheek blowing, a mallet striking). Ten cards in a tray; the cards start face-down with a "?" (the name and picture appear when placed; she can tap a card to hear it first). Hoop 200 px.
-- **seating** (P04 to P06): the stage plan seen from the podium (front row at the bottom). Chairs are gold-edged discs 96 px on a black-and-champagne marble floor; the family zones are painted as arcs. Player tokens are 88 px portraits with the instrument.
-- **faders** (P07, P13): one brass fader (62 by 200 px, notches pp to ff with the marks printed) per player, beneath a spotlight rig and a chandelier. P13 has four tabs (phrase 1 to 4) with a little arrow between each, and keeps her settings in each. A lamp on the tab shows the phrase heard.
-- **shelf** (P08): a shelf with five slots and five music boxes (brass cylinders with a crank, 120 px). A ribbon of three arrowheads above the shelf.
-- **moods** (P09): four small scene frames (the cat on a cushion, the hare in a parade, the heron in a pond, the gull in a storm) each with two dials 88 px.
-- **bars** (P10): a long ribbon of beat lamps with a bar-line gap between each pair; the lamps scale 24 to 72 px high for weak to strong.
-- **form** (P11): three or five slots on a staff; cards A (circle), B (square), C (diamond) as 104 px playing-card plates that show a little melody contour.
-- **timeline** (P12): the rail along the bottom; four portrait niches; clue cards stacked on the right (portrait: above).
-- **peel** (P14): five horizontal glass strips of light, each 80 px high, stacked; ten instrument cards in a tray.
-- **cue** (P15): sixteen bar-niches in a row (two rows of eight on portrait), each 60 by 140 px, with Wren's flag (a triangle on a cord, 88 px) to place; below, the breath towers.
+- **booths** (P01, P02): velvet booths in a row under a proscenium arch, each with a numbered lamp. Tap a booth to hear the instrument play the *hall call* (section 7). Cards in a tray below.
+- **sort** (P03): four hoops drawn as brass rings with a pictogram each (a bow across a string, a finger plucking, a puffed cheek blowing, a mallet striking). Ten cards in a tray; the cards start face-down (the name and the picture appear when placed; she can tap a card to hear it first, and the back says "Listen first").
+- **seating** (P04 to P06): the stage plan seen from the podium (front row at the bottom, the podium drawn at the bottom edge and "Front" and "Back" marked). Chairs are gold-edged discs on a black-and-champagne marble floor; the family zones are painted as arcs. Player tokens are portraits with the instrument. Rule cards at the right (portrait: right of the plan too).
+- **faders** (P07, P14): one brass fader per player, with the instrument's picture and name above and its mark readout below, under a spotlight rig and a chandelier. P14 has four phrase tabs.
+- **shelf** (P08): a shelf of five slots and five music boxes (brass cylinders with a crank). A ribbon of three arrowheads above the shelf with "Slowest", "Faster", "Fastest".
+- **moods** (P09): four scene frames (the cat on a cushion, the hare in a parade, the heron in a pond, the gull in a storm), each with two dials.
+- **bars** (P10): ribbons of beat lamps with a bar-line gap between each pair; the lamps scale 24 to 72 px high from weak to strong; Play is in the control strip.
+- **form** (P11): three or five slots on a staff; cards A (circle), B (square), C (diamond) as playing-card plates with a small melody contour; the home lamp at the right end.
+- **timeline** (P12): the rail with four portrait niches, the clue cards, the portraits in a tray; "Long ago" at the left end of the rail and "Nearer now" at the right.
+- **peel** (P13): five horizontal glass strips of light; ten instrument cards.
+- **cue** (P15): sixteen bar niches in two rows of eight (four rows of four on the phone) with the phrase arches above each row, a breath tower under each niche, Wren's flag (a triangle on a cord, 88 px) in the control strip until it is placed.
 
 ### 4.2 Rule of mixed answers
 
 Where there is more than one valid answer, the **stored solution** exists only for the hint ladder (rung 2 and 3) and for the test; the game never prefers it. The verifier prints the count; the unit tests assert both "stored passes" and "a different valid one passes" (for each seating, fader and cue puzzle) and "obvious wrong things fail" (all-mezzo-forte for the faders, a flag in bar 12 for the cue, the flute placed directly behind the trumpet for P05).
 
-### 4.3 The puzzle sheets (generated)
+### 4.3 Every label and reason (final wording)
+
+<!-- GEN:labels -->
+- Tray: "The wings". Hoops: Bowed, Plucked, Blown, Struck. Card back: "Listen first".
+- Seating: "Hear the orchestra", "Rules", edge labels "Front", "Back", "Podium".
+- Faders: "Hear it", "Phrase 1" to "Phrase 4", "The tune", "The chandelier".
+- Shelf: "Slowest", "Faster", "Fastest", "Hear the row".
+- Moods: "A lullaby", "A parade", "A walk", "A storm", dials "Speed" and "Volume", lantern "Used already".
+- Bars: "Play", "ONE", "Strong", "Weak". Form: "Play all", "Home", "Place 1".
+- Timeline: "Long ago" and "Nearer now". Peel: "Strip A", "All together", "Players".
+- Cue: "Hear the whole piece", "Wren's ting", "Bar 8", arch label "A line ends here".
+- Why the ting is lost, shown under the ruler:
+  - not where the music arrives: "A ting sounds best where a line ends. Look for the arches."
+  - buried at the start: "The hall is too loud here. The ting would be lost."
+  - ring buried: "The ting starts clearly, then is covered. Try a quieter place."
+  - steps on an entrance: "Someone begins to play here. Let them have this bar."
+  - an entrance steps on the ring: "Someone begins right after. They would cover the ring."
+  - heard: "Wren's ting is clear here."
+  - silence: "Nothing else is playing. The ting has the whole hall."
+<!-- /GEN:labels -->
+
+Seating rule cards are made by `ruleLabel(rule, grid)` in `story.mjs`; the verifier prints the cards of P04, P05 and P06 (for example "Harp: front left", "Nobody in a shadow", "Clarinet right behind flute", "Brass + Drums: back row") and checks each fits a 160 px card in two lines.
+
+### 4.4 The puzzle sheets (generated)
 
 <!-- GEN:puzzles -->
 #### P01 · Chapter 1 · booths · difficulty 1/10
@@ -644,17 +719,17 @@ front  (columns 1..2 left to right, seen from the podium)
 ```
 
 #### P05 · Chapter 2 · seating · difficulty 5/10
-- **New idea:** A loud player casts a sound shadow on a gentle one behind.
-- **Prompt (shown and spoken):** "A loud player casts a shadow on a gentle one behind. Seat everyone so all are heard."
+- **New idea:** A loud player casts a sound shadow on the chairs behind it.
+- **Prompt (shown and spoken):** "A loud player casts a shadow on the chairs behind it. Keep everyone out of the shadows."
 - **Fact line (said once on solving):** "Real orchestras put the loud brass and drums at the back."
 - **Seat that arrives:** clarinet (hugh).
 - **Chairs:** 12; **tray:** trumpet, harp, clarinet, timpani, violin, flute, horn, cello.
 - **Rules:**
   - harp has a marked chair at row 1, column 1
-  - shadow: a gentle player (harp, flute) never sits behind a loud one (horn, trumpet, timpani) in the same column
+  - shadow: a loud player (horn, trumpet, timpani) shadows every chair behind it, and the chairs behind it to its left and right; nobody who is not loud may sit in a shadow
   - violin sits right next to cello, on its left
   - clarinet sits directly behind flute
-- **Valid arrangements:** 6450 (the checker accepts any of them). **Stored "show me" arrangement:**
+- **Valid arrangements:** 1272 (the checker accepts any of them). **Stored "show me" arrangement:**
 ```
 row 3  trumpet  horn     timpani  .        
 row 2  .        .        .        clarinet 
@@ -670,7 +745,7 @@ front  (columns 1..4 left to right, seen from the podium)
 - **Chairs:** 16; **tray:** triangle, horn, piano, cello, harp, timpani, flute, violin, trumpet, clarinet.
 - **Rules:**
   - every family with two or more players is one connected group of chairs
-  - shadow: a gentle player (harp, flute) never sits behind a loud one (horn, trumpet, timpani) in the same column
+  - shadow: a loud player (horn, trumpet, timpani) shadows every chair behind it, and the chairs behind it to its left and right; nobody who is not loud may sit in a shadow
   - harp has a marked chair at row 1, column 1
   - piano has a marked chair at row 1, column 4
   - triangle sits in row 4
@@ -678,7 +753,7 @@ front  (columns 1..4 left to right, seen from the podium)
   - violin sits somewhere left of cello, in the same row
   - clarinet sits directly behind flute
   - horn and trumpet sit side by side or front to back
-- **Valid arrangements:** 932 (the checker accepts any of them). **Stored "show me" arrangement:**
+- **Valid arrangements:** 212 (the checker accepts any of them). **Stored "show me" arrangement:**
 ```
 row 4  triangle timpani  horn     trumpet  
 row 3  clarinet .        .        .        
@@ -691,7 +766,7 @@ front  (columns 1..4 left to right, seen from the podium)
 - **New idea:** To let a quiet voice shine, make the loud ones softer.
 - **Prompt (shown and spoken):** "The flute has the tune. Set every volume so it can be heard."
 - **Fact line (said once on solving):** "Soft is piano, and loud is forte. They are Italian words."
-- **Seat that arrives:** trumpet (mommy).
+- **Seat that arrives:** trumpet (brandt).
 - **Rules:** a soloist is heard when its effective level (level + carry) is at least 1 above the loudest other player; every accompanist plays at 2 (p) or louder.
 - **Phrases:** 1. solo flute over trumpet, cello.
 - **Valid settings:** 3. **Stored "show me" settings (levels, 1 = pp … 6 = ff):**
@@ -738,10 +813,17 @@ phrase 1: flute ff, trumpet p, cello mp
 - **New idea:** Composers lived in different times, and some never met.
 - **Prompt (shown and spoken):** "Four composers, four times. Use the clues to line them up, oldest first."
 - **Fact line (said once on solving):** "Vivaldi, Mozart, Beethoven and Chopin lived in four different times."
-- **Portraits in the tray:** mozart, chopin, vivaldi, beethoven. **Clue cards:** "Vivaldi was gone before Mozart was born." "Mozart was gone before Beethoven wrote the Fifth Symphony in 1808." "When Beethoven died, Chopin was already a teenager." "Mozart and Beethoven were both alive in the same years."
-- **Solution (oldest first):** Antonio Vivaldi (1678–1741) < Wolfgang Amadeus Mozart (1756–1791) < Ludwig van Beethoven (1770–1827) < Frédéric Chopin (1810–1849). Unique.
+- **Portraits in the tray:** mozart, chopin, vivaldi, beethoven. **Clue cards (each says who was born first):** "Vivaldi was gone before Mozart was born." (vivaldi before mozart) "Mozart was already a famous young player when Beethoven was born." (mozart before beethoven) "When Beethoven died, Chopin was already a teenager." (beethoven before chopin) "Mozart had been gone almost twenty years when Chopin was born." (mozart before chopin)
+- **Solution (oldest first):** Antonio Vivaldi (1678–1741) < Wolfgang Amadeus Mozart (1756–1791) < Ludwig van Beethoven (1770–1827) < Frédéric Chopin (1810–1849). Unique, derived from the clues by the verifier (it also checks every clue against the real years).
 
-#### P13 · Chapter 5 · faders · difficulty 8/10
+#### P13 · Chapter 5 · peel · difficulty 7/10
+- **New idea:** Many sounds at once can be pulled apart by listening to one at a time.
+- **Prompt (shown and spoken):** "Five players play at once. Listen to one strip at a time, and name each."
+- **Fact line (said once on solving):** "Musicians listen for one voice inside many. You just did too."
+- **Strips:** A, B, C, D, E. **Card tray (ten, all instruments):** harp, trumpet, flute, cello, horn, clarinet, violin, piano, timpani, triangle. A strip may be played alone. A card dropped on a strip is a guess: it stays only if it is that layer's instrument; otherwise it goes home after 0.9 s and the strip's lamp glows half if the card is at least from the same family.
+- **Solution:** A=violin, B=flute, C=clarinet, D=horn, E=harp. Unique. Note tables in section 7 ("The chord").
+
+#### P14 · Chapter 5 · faders · difficulty 8/10
 - **New idea:** Four phrases, four soloists: make room in turn, inside one hall.
 - **Prompt (shown and spoken):** "Four tunes, four soloists. Each must be heard, and the chandelier must not rattle."
 - **Fact line (said once on solving):** "Getting louder is a crescendo. Getting softer is a diminuendo."
@@ -754,13 +836,6 @@ phrase 2: horn mp, flute mp, violin mp, timpani p
 phrase 3: violin f, flute mp, trumpet p
 phrase 4: trumpet mp, flute p, violin mp, horn mp, timpani mp
 ```
-
-#### P14 · Chapter 5 · peel · difficulty 9/10
-- **New idea:** Many sounds at once can be peeled apart by listening to one at a time.
-- **Prompt (shown and spoken):** "Five players play at once. Listen to one strip at a time, and name each."
-- **Fact line (said once on solving):** "Musicians listen for one voice inside many. You just did too."
-- **Strips:** A, B, C, D, E. **Card tray (ten, all instruments):** harp, trumpet, flute, cello, horn, clarinet, violin, piano, timpani, triangle.
-- **Solution:** A=violin, B=flute, C=clarinet, D=horn, E=harp. Unique. Note tables in section 7 ("The chord").
 
 #### P15 · Chapter 5 · cue · difficulty 10/10
 - **New idea:** The quietest player shines when the room makes space: listen for it.
@@ -787,7 +862,7 @@ bar  loud  enters               verdict for Wren's ting at the start of this bar
 15    2    -                    not where the music arrives
 16    0    -                    HEARD
 ```
-- **Rule:** the ting (triangle at level 5, +1 carry = 6) must beat the loudest other player by 2 in its bar, must not be below the loudest player in the next bar (its ring has faded to 4), may not land in or just before a bar where someone enters, and must start a bar where a phrase ends (bars 4, 8, 12, 16).
+- **Rule:** the ting (triangle at level 5, +1 carry = 6) must beat the loudest other player by 2 in its bar, must not be below the loudest player in the next bar (its ring has faded to 4), may not land in or just before a bar where someone enters, and must be the last bar of a four-bar phrase (bars 4, 8, 12, 16). The ruler draws the four phrases as arches, so the ends can be seen.
 - **Valid bars:** 8 and 16. Bar 16 is the silence after the last chord; the story marks it with its own scene.
 
 <!-- /GEN:puzzles -->
@@ -809,22 +884,26 @@ Nothing shrinks, fades or is taken away, and nothing teases what is still to com
 The Hall is the stage seen from the podium, available from the title (**The Hall**) and from every resting scene (**Stay and look**). Audrey stands small at the bottom, back to us, the baton down. The ten chairs are filled as far as she has got.
 
 - **Tap a player**: they play their hall call (their real voice from section 7) and the narrator says their line. A brass nameplate lights below them: name, instrument and family. Lines:
-  - Mia: "Mia plays the violin. Four strings and a bow make its bright, singing voice."
-  - Luke: "Luke plays the cello. You sit to play it, with the cello between your knees."
-  - Bella: "Bella plays the harp. It has forty-seven strings, and fingers pluck them."
-  - Olivia: "Olivia plays the flute. It is silver now, but the first ones were wood."
-  - Hugh: "Hugh plays the clarinet. A thin reed buzzes when he blows across it."
-  - Tristan: "Tristan plays the French horn. Uncoiled, it is as long as two grown-ups lying down."
-  - Mommy: "Mommy plays the trumpet. Her lips buzz in the mouthpiece, and the tube does the rest."
-  - Daddy: "Daddy plays the timpani. These big drums can be tuned to different notes."
-  - Maestra: "Maestra plays the piano. Tiny hammers strike its strings when a key is pressed."
-  - Wren: "Wren plays the triangle. A steel bar, bent in three, rings when it is struck."
-- **Tap the family arc** painted on the floor (Strings, Woodwinds, Brass, Percussion, Keyboard): the whole family plays its call together, and the narrator says, for example: "The strings sit at the front. Some are bowed, and some are plucked."
-- **Tap the sunburst**: the rays shimmer in turn, and the number of lit rays is spoken: "Nine rays are lit."
+<!-- GEN:hall -->
+  - Mia (violin): "Mia plays the violin. Four strings and a bow make its bright, singing voice."
+  - Luke (cello): "Luke plays the cello. You sit to play it, with the cello between your knees."
+  - Bella (harp): "Bella plays the harp. It has forty-seven strings, and fingers pluck them."
+  - Olivia (flute): "Olivia plays the flute. It is metal now. Long ago, orchestra flutes were wooden."
+  - Hugh (clarinet): "Hugh plays the clarinet. A thin reed buzzes when he blows into the mouthpiece."
+  - Tristan (horn): "Tristan plays the French horn. Uncoiled, it is as long as two grown-ups lying down."
+  - Mr. Brandt (trumpet): "Mr. Brandt plays the trumpet. His lips buzz in the mouthpiece, and the tube does the rest."
+  - Daddy (timpani): "Daddy plays the timpani. These big drums can be tuned to different notes."
+  - Maestra (piano): "Maestra plays the piano. Tiny hammers strike its strings when a key is pressed."
+  - Wren (triangle): "Wren plays the triangle. A steel bar, bent in three, rings when it is struck."
+- Family arcs: Strings: "The strings sit at the front. Some are bowed, and some are plucked." Woodwinds: "The woodwinds sit in the middle. They are blown, across a hole or through a reed." Brass: "The brass sit behind them. Players buzz their lips into a long metal tube." Percussion: "The percussion sit at the back. They are struck, and they ring." Keyboard: "The piano is a family of one: the keyboard."
+- Sunburst: "No rays are lit yet.", "One ray is lit.", "9 rays are lit.".
+<!-- /GEN:hall -->
+- **Tap the family arc** painted on the floor (Strings, Woodwinds, Brass, Percussion, Keyboard): the whole family plays its call together and the narrator says the family line (above).
+- **Tap the sunburst**: the rays shimmer in turn, and the number of lit rays is spoken.
 - **Tap the programme stand** (a lectern with a booklet): opens the Programme.
 - **Tap the lamp** on Wren's stand (only after the lamp choice): the "Move the lamp" mend (section 2).
 - **Tap "Thank the players"** (a plate that appears only after she chose to bow): the mend for chapters 1 and 5. After a mend, the plate disappears.
-- The exact words are `HALL` in `docs/design/story.mjs` (checked by the verifier).
+- The exact words are `HALL` in `docs/design/story.mjs` (checked by the verifier). Mr. Brandt's and the other players' names are drawn from the chair table.
 
 The Hall has a **Play my piece** plate if she has kept pieces: choose one in the programme and the chair she gave it plays it.
 
@@ -836,21 +915,32 @@ A Deco programme booklet, five printed pages and one cover, 3D page turn (600 ms
 |---|---|---|
 | Cover | always | "Aurelia Hall: The Season", the sunburst with the lit rays, "Conducted by Audrey". |
 | 1 Spring | the Spring concert | Title and composer in Poiret One; the recording credit in Andika (verbatim from `credits.js`); the line from the choice ("Conducted by Audrey" or "Played by Mia, Luke and Bella"); the fact line (`pieces.js`). |
-| 2 Night Music | that concert | as above; plus "Lamp: Wren's stand" or "Lamp: the trumpet's stand". |
-| 3 The Fifth | that concert | as above; plus the trumpet line ("The trumpet helped the flute shine." or "The trumpet was told it was too loud, and was asked again" once mended). |
-| 4 Nocturne | that concert | as above; plus "Wren was kept warm by a scarf" or "by the old radiators". |
-| 5 The Finale | the finale | the finale's title, "Played by" all ten names with their chairs, Wren's bar ("The ting was in bar 16, in the silence." or "...in bar 8."), and the closing line. |
+| 2 Night Music | that concert | as above; plus the lamp sentence below. |
+| 3 The Fifth | that concert | as above; plus the Mr. Brandt line (the `trumpet` sentences below; once mended, the "asked again" sentence follows the "told" one). |
+| 4 Nocturne | that concert | as above; plus the warmth sentence below. |
+| 5 The Finale | the finale | the finale's title, the "Played by" line, Wren's bar (the silence sentence, or the other-bar sentence with the number) and the closing line. |
 | My pieces | any piece kept | one card per kept piece (section 5.4) with a Play button. |
 | Thanks | always | the existing credits for the four recordings, one card each, previous and next; the HALL_VOICES line; the voice credit line; the licences exactly as `credits.js` has them. |
 
-The booklet's own sentences are `PROGRAMME` in `docs/design/story.mjs` (verified like every other line); the names are drawn from `cast.js` and the chair table. The lamp mend flips `choices.lamp` to the other holder; the other mends set `mended`. Printing a page is an animation (ink appears from the top, 1.2 s) and nothing else; there are no stamps, seals or stars.
+The booklet's own sentences are these (`PROGRAMME` in `docs/design/story.mjs`, verified like every other line); the names are drawn from `cast.js` and the chair table.
+
+<!-- GEN:programme -->
+- Cover: "Aurelia Hall: The Season" and "Conducted by Audrey."
+- Choice, chapter 1: bow "Conducted by Audrey."; point "Played by Mia, Luke and Bella."
+- Lamp: Wren "The last lamp lit Wren's page."; clarinet "The last lamp lit the clarinet's page."
+- Trumpet: ask "Mr. Brandt was asked to help the flute shine."; tell "Mr. Brandt was told he was too loud."; after the mend "Mr. Brandt was asked again, kindly."
+- Cold: scarf "Wren was kept warm by Audrey's scarf."; heat "Wren was kept warm by the old radiators."
+- Finale: "Played by Mia, Luke, Bella, Olivia, Hugh, Tristan, Mr. Brandt, Daddy, Maestra Vale and Wren." "Wren's ting rang in the silence, in bar 16." or "Wren's ting rang out in bar 8." "Conducted in silence, by Audrey."
+<!-- /GEN:programme -->
+
+ The lamp mend flips `choices.lamp` to the other holder; the other mends set `mended`. Printing a page is an animation (ink appears from the top, 1.2 s) and nothing else; there are no stamps, seals or stars.
 
 ### 5.4 Free play: the Music Desk
 
-Available from the first title screen, with all ten voices. The Music Desk is a writing desk with an open music box and a roll of paper.
+Available from the first title screen, with all ten voices and the music box (the celesta of section 7, an eleventh voice that belongs to the Desk and the music boxes only). The Music Desk is a writing desk with an open music box and a roll of paper.
 
 - **Grid**: eight columns (the eight quarter-note beats of two bars) by five rows (C, D, E, G, A: a pentatonic scale, so any notes sound well together). Tap a square to put a note in that column (one note per column; tapping another row of the same column moves it; tapping it again makes a rest). Squares are 72 px; rows are labelled with the note names C D E G A and a picture of a ladder.
-- **Voice**: the ten instrument pictures in a row (tap one). The tune is played in that instrument's own register (its home note is the grid's C).
+- **Voice**: the ten instrument pictures and the music box in a row (tap one; the music box is the default). The tune is played in that instrument's own register (its home note is the grid's C).
 - **Accompaniment**: a single switch, "With strings" (a soft held C, G pad) or none.
 - **Speed**: a dial of the eight tempo words (default Andante). **Volume**: a dial of the six marks (default mf).
 - **Play** (84 px) plays the eight columns once, with the column lamps following. It stops by itself.
@@ -891,11 +981,11 @@ Two families only. Installed from `npm pack` in a temp folder, files copied to `
 
 Licences: copy each package's `LICENSE` to `public/fonts/OFL-poiret-one.txt` and `OFL-andika.txt`; delete `fredoka-700.woff2`, `OFL.txt` and every `Fredoka` reference. In `public/sw.js` replace `'/fonts/fredoka-700.woff2'` in `REQUIRED` with the three new paths, and confirm each is in `dist/` (the gate fails the service worker if one is missing).
 
-Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. The longest line of the whole game (P06's prompt, 86 characters) must be tested in every text holder at every viewport: the caption plate grows to three lines before it ever clips; never an ellipsis.
+Rules: Poiret One is a hairline face. Use it only at 36 px or more, set with `letter-spacing: 0.04em` and `-webkit-text-stroke: 0.035em currentColor` so it does not disappear on a bright iPad. "Limelight" is not used anywhere. Story and instruction text: Andika 400 at **26 px** (never under 24), line height 1.35. Control labels: Andika 700, **18 px** (never under 15; credits only). Numbers on faders and marks: Andika 700, 20 px. The longest line the game shows is the kept `pieces.js` fact for Beethoven (132 characters); the longest instruction is P05's prompt (87). Both must be tested in every text holder at every viewport: the caption plate grows (to four lines for a fact, six on the phone) before anything clips, and there is never an ellipsis. The sums are in section 4.1.
 
 ### 6.3 Layout system
 
-A scene is **full-bleed**: the backdrop SVG uses `preserveAspectRatio="xMidYMid slice"` on a 1024 by 768 (landscape) or 768 by 1024 (portrait) viewBox, with every story-bearing element inside a central "safe" box so cropping at 1366 by 1024, 744 by 1133 or 390 by 844 loses only decoration. One unit `--u = min(100vw / 1024, 100vh / 768)` in landscape and `min(100vw / 768, 100vh / 1024)` in portrait; every size below is "in u at 1024 by 768 or 768 by 1024", with a floor (controls never under 64 px, main actions never under 84, text never under its stated px). Safe-area insets (`env(safe-area-inset-*)`) pad the UI layer only, never the art. Orientation is read from `matchMedia('(orientation: portrait)')`; each scene has two compositions (below), selected, not scaled.
+A scene is **full-bleed**: the backdrop SVG uses `preserveAspectRatio="xMidYMid slice"` on a 1024 by 768 (landscape) or 768 by 1024 (portrait) viewBox, with every story-bearing element inside a central "safe" box so cropping at 1366 by 1024, 744 by 1133 or 390 by 844 loses only decoration. One unit `--u = min(100vw / 1024, 100vh / 768)` in landscape and `min(100vw / 768, 100vh / 1024)` in portrait; every size below is "in u at 1024 by 768 or 768 by 1024", with a floor (controls never under 64 px, main actions never under 84, text never under its stated px). Safe-area insets (`env(safe-area-inset-*)`) pad the UI layer only, never the art. The board frame's numbers are in section 4.1. Orientation is read from `matchMedia('(orientation: portrait)')`; each scene has two compositions (below), selected, not scaled.
 
 ### 6.4 Rendering techniques (recipes)
 
@@ -919,15 +1009,17 @@ All heavy effects are **baked once** per scene into canvas layers (device pixel 
 
 Drawn by one **figure kit** (`art/figure.js`): a figure is an SVG group of named parts (head, hair-back, torso, arms with hands, legs, shoes, props) with joints at fixed points so poses are transforms of the parts, not redrawn art. Shading is three flat tones plus rim light (recipe 11). Blink every 4 to 7 s (random), breathing as a 1.5 percent vertical scale of the torso on a 4 s sine, ponytail, braid and hair ends on a spring (1.2 s period, damped). Faces (children and all adults): round dark eyes with one white highlight, small brows, a dot of a nose, a curved smile, round blush cheeks; **no eyelash wings, no lipstick, no make-up look**, a short neck. All clothes fully cover: sleeves, long trousers, or knee-length skirts over leggings, proper shoes.
 
+**Two drawings of Audrey.** She is a *front* figure (three-quarter view toward us) in the story scenes, on the boards and in the choice scenes, and a *back* figure (three-quarter view from behind, the burgundy jacket with a gold seam, the ponytail and ribbon seen full, a cheek and one ear visible as her head turns 20 degrees) on the Title, in the Hall and in the concerts, where she faces the orchestra. The back figure has its own parts (not a mirrored front) with the poses `idle`, `conducting` (two keyframes), `listening` (head tilted) and `point`. In the choice scenes she stands on the podium facing the audience (front, `glad`); **Bow** plays `bow`, and **Point to the players** plays `turn` (a 400 ms half-turn toward the orchestra behind her, arm sweeping back to point) so that no back figure is needed there.
+
 **Proportions.** Audrey and Wren are natural children: **4.3 heads tall**, big round heads. Adults are elongated in the Deco manner: **6.2 heads** (Maestra **7**). Audrey stands at least a quarter of the screen's height wherever the board allows (title: 34 percent; story scenes: 36 percent; boards: 20 to 24 percent in the stage window, never under 140 px tall).
 
 | Figure | Look | Poses (states) |
 |---|---|---|
-| **Audrey** | golden-blonde hair `#E2BD5F` in a high ponytail with a burgundy ribbon bow; burgundy velvet jacket with four brass buttons and an ivory collar; charcoal trousers; black patent shoes; baton ivory with a gold tip | `idle` (baton down, weight on one foot), `glad` (wide smile, baton lifted), `thinking` (baton tip to the chin, head tilted 8 degrees, eyes up-left), `listening` (hand cupped at the ear, eyes closed, head tilted 10 degrees), `conducting` (baton raised, open palm; two keyframes, 600 ms apart), `bow` (torso forward 40 degrees, ponytail swings forward), `point` (arm out, baton pointing) |
+| **Audrey** | golden-blonde hair `#E2BD5F` in a high ponytail with a burgundy ribbon bow; burgundy velvet jacket with four brass buttons and an ivory collar; charcoal trousers; black patent shoes; baton ivory with a gold tip | `idle` (baton down, weight on one foot), `glad` (wide smile, baton lifted), `thinking` (baton tip to the chin, head tilted 8 degrees, eyes up-left), `listening` (hand cupped at the ear, eyes closed, head tilted 10 degrees), `conducting` (baton raised, open palm; two keyframes, 600 ms apart), `bow` (torso forward 40 degrees, ponytail swings forward), `point` (arm out, baton pointing), `turn` (the half-turn of the choice scene) |
 | **Maestra Vale** | silver sleek bob `#C9C6CF` with a champagne comb, round gold spectacles on a chain, black velvet coat to the knee with champagne lapels and five gold buttons, trousers, polished shoes; tall and calm | `idle` (hands clasped), `speaking` (one hand open), `glad`, `laughing` (eyes crescent), `thinking` (hand on chin), `listening` (head tilted, eyes closed), `piano` (seated at the grand, hands on keys) |
 | **Wren** | copper hair `#B5532E` in one long braid with an emerald ribbon, small round tortoise spectacles, emerald velvet pinafore over a cream polo-neck, dark leggings, black shoes; a steel triangle on a cord and a short beater | `hiding` (half behind the timpani or her stand: eyes, braid and the triangle show), `idle` (looks down, triangle at her chest), `glad` (looks up, small smile, triangle lifted), `thinking` (beater taps her chin), `ting` (arm out, beater on the triangle, three ring arcs fade out) |
-| **Orchestra players** (Mia, Luke, Bella, Olivia, Hugh, Tristan, Mommy, Daddy) | concert dress: black velvet jackets with gold piping, dark trousers or long skirts over leggings, polished shoes; Daddy a bow tie in burgundy; **hair colour and style from `CAST[id].hair` and `.style`**; seated at 150 px tall in the Hall (landscape) | `rest` (instrument in the lap or on the stand), `play` (two alternating keyframes while its voice sounds), `listen` (head up, eyes on the podium), `glad` (stands, instrument raised) |
-| **Audience** | 40 silhouettes in `--ink` with a gold rim light on the top-left edge and a patch of hair colour from `CAST` on the front rows | `still` with a 4 s sway of 1 px; in the finale they stand (a 600 ms rise, staggered 40 ms apart from the centre) |
+| **Orchestra players** (Mia, Luke, Bella, Olivia, Hugh, Tristan, Daddy from `cast.js`; Mr. Brandt, invented, a tall, broad trumpeter with a grey moustache and a burgundy bow tie; Maestra and Wren as above) | concert dress: black velvet jackets with gold piping, dark trousers or long skirts over leggings, polished shoes; Daddy a bow tie in burgundy; **hair colour and style from `CAST[id].hair` and `.style`**; seated at 150 px tall in the Hall (landscape) | `rest` (instrument in the lap or on the stand), `play` (two alternating keyframes while its voice sounds), `listen` (head up, eyes on the podium), `glad` (stands, instrument raised) |
+| **Audience** | 40 silhouettes in `--ink` with a gold rim light on the top-left edge and a patch of hair colour from `CAST` on the front rows (Mommy is in the front row, with her light-brown hair) | `still` with a 4 s sway of 1 px; in the finale they stand (a 600 ms rise, staggered 40 ms apart from the centre) |
 | **Tick** | brass metronome, trapezoid body with the gold-leaf recipe, ivory face plate with two round eyes and a small smile, a steel rod with a brass weight | `still`, `tick` (one swing, plus or minus 22 degrees, 1.5 s), `wiggle` (three swings and a lamp pulse), `glad` (eyes become arcs, the weight hops) |
 
 **Instruments** (`art/instruments.js`), each at most twenty paths, drawn in gold and ebony: the violin and cello in amber-red varnish (`#8A4A1E` to `#C98A3A`) with ebony fingerboards, ivory strings and a bow; the harp a gold column and curved neck with fourteen visible strings; the flute a steel bar with brass keys; the clarinet ebony with silver keys and a flared bell; the horn a gold coil with a wide bell; the trumpet gold with three valves; the timpani copper bowls (`--copper`) with ivory heads and two mallets; the piano a black-lacquer Deco grand with gold inlay and a curved lid; the triangle a steel bar bent in three. Each has a 96 px **card icon** (front view, flat) and a 150 px **stage drawing** (three-quarter).
@@ -1024,55 +1116,66 @@ LANDSCAPE                                              PORTRAIT
 
 The speaker's figure steps 12 px forward and takes its speaking pose; others dim to 70 percent. A soft ping (a brass chevron) pulses at the plate's lower right when the line can be advanced; a tap on the plate or the stage advances (no sooner than 250 ms after the line appeared, so a double tap does not skip a line). The **Hear again** plate (speaker icon and the words "Hear again") repeats the line. No skip button is needed: lines are short.
 
-**Board frame** (for every puzzle). A stage window shows the chapter's place with Audrey (and Maestra when she speaks); below it the prompt plate; below that the table, the board proper; at the bottom the control strip.
+**Board frame** (for every puzzle; the numbers are in section 4.1). A top bar; a stage strip with Audrey at the left, Maestra at the right and the prompt plate between them; the board across the full width; a control strip below.
 
 ```
-LANDSCAPE                                              PORTRAIT
+LANDSCAPE 1024x768 (board 1000 x 389)                  PORTRAIT 768x1024 (board 744 x 539)
 +------------------------------------------------+     +---------------------------+
-|[Home]  Puzzle title (Poiret)   sunburst  [Hear]|    |[Home] title  sunburst [Hear]|
-| .------------.  .---------------------------. |    | .-----------------------. |
-| |stage window|  | prompt plate (2 lines)    | |    | | stage window (22%)    | |
-| |Audrey 24%  |  '---------------------------' |    | | Audrey + Maestra      | |
-| |Maestra     |  .---------------------------. |    | '-----------------------' |
-| |chapter art |  |                           | |    | .-----------------------. |
-| |            |  |   THE TABLE (the board)   | |    | | prompt plate          | |
-| |            |  |   lacquer, gold inlay     | |    | '-----------------------' |
-| '------------'  |                           | |    | .-----------------------. |
-|                 '---------------------------' |    | |  THE TABLE            | |
-| [Undo]   [Help o o o]            [ NEXT -> ]   |    | |                       | |
-+------------------------------------------------+     | '-----------------------' |
-                                                        | [Undo] [Help ooo] [NEXT]  |
-                                                        +---------------------------+
+|[Home] Puzzle title (Poiret)  sunburst   [Hear] |    |[Home] title  sunburst [Hear]|
+| [Audrey]  .---------------------------. [Maes.]|    | [Audrey] .-------------. [Maes.]|
+|  130 px   | prompt plate (2 lines)    |  130 px|    |  200 px  | prompt plate  | 200 px |
+|           '---------------------------'        |    |          | (3 lines)     |        |
+| .--------------------------------------------.|    |          '---------------'        |
+| |                                            ||    | .-----------------------. |
+| |   THE TABLE: lacquer, gold inlay           ||    | |                       | |
+| |   (board area, full width)                 ||    | |   THE TABLE           | |
+| |                                            ||    | |                       | |
+| '--------------------------------------------'|    | '-----------------------' |
+| [Undo] [Help o o o] [extra]        [ NEXT -> ] |    | [Undo][Help ooo][extra][NEXT]|
++------------------------------------------------+     +---------------------------+
+PHONE 390x844: top bar = [Home][Undo][Help][Hear]; plate only (no figures) 150 px; board 370 x 505;
+               Next floats over the bottom of the board when solved.
 ```
 
-The table is 62 percent of the width and 58 percent of the height in landscape (the stage window takes the left 28 percent); in portrait it is 90 percent wide and 44 percent high. Next appears only when solved.
+The figures in the strip are only 130 px tall in landscape (17 percent of the height): the board does not allow more, and the story scenes and the title give her the quarter of the screen. The strip's figures react: Audrey `glad` when a piece fits, `thinking` after the idle wiggle, `listening` while a sound plays; Maestra `speaking` while a hint line is said.
 
-**The eleven tables** (inside the lacquer table; L landscape, P portrait):
+**The eleven tables** (inside the lacquer board; L landscape, P portrait):
 
 ```
-booths  L: [booth1][booth2][booth3][booth4]   cards in a tray under them
-        P: same row, 4 booths 130 wide; tray in one row beneath (cards 96)
-sort    L: one row of four hoops (200) above; ten cards in two rows of five below
-        P: hoops 2x2 (170) above; cards in two rows of five (84) below
-seating L: stage plan (rows as arcs) 64% left; rule cards stacked 36% right; tray of players at the bottom strip
-        P: stage plan on top 62%; rule cards in two columns below; tray as a bottom strip
-faders  L: faders in a row (one per player), spotlight rig above, chandelier top-right; phrase tabs top-left
-        P: faders in two rows of up to three, rig above; tabs as a strip at the top
-shelf   L: shelf of five slots across, boxes in a loose pile at the bottom; ribbon above
-        P: shelf in one row (box 110), pile below
-moods   L: four scene frames in a row (each with two dials under it)
-        P: 2x2 scene frames
-bars    L: long ribbon of lamps across (up to 17 lamps at 52 px), Play at the right end; round tabs above
-        P: ribbon wraps to two rows
-form    L: staff with slots across the top; cards below; home lamp at the right end
-        P: same, cards in two rows
-timeline L: rail along the bottom with four niches; portraits above them; clue cards in a column on the right
-        P: rail in the middle; clues above; portraits as a tray below
-peel    L: five strips stacked on the left 60%; card tray (two rows of five) right 40%
-        P: strips on top; cards in two rows of five beneath
-cue     L: ruler of 16 niches across the middle, breath towers beneath, Wren's flag tray left; spotlight on Wren top-right
-        P: ruler in two rows of 8; towers under each row
+booths   L  [booth1][booth2][booth3][booth4]            P  the same row, same size
+            (cards in a tray under them, one row)           cards under them, one row
+sort     L  (bowed)(plucked)(blown)(struck)  one row    P  the same row of four hoops
+            ten cards in ONE row under them                ten cards in TWO rows of five
+seating  L  [ plan 4x4 chairs 600 wide ] [rule cards 2 x 5]   P  [ plan 368 ][rule cards 328]
+            [ tray: ten tokens in one row ]                    [ tray: two rows of five    ]
+faders   L  [Phrase 1][2][3][4]  tabs        P  the same, units 120 wide, five in a row
+            [spotlight rig band above the faders][chandelier at the right of the tabs]
+            [fader][fader][fader][fader][fader]
+shelf    L  ribbon  Slowest > Faster > Fastest       P  the same, slots 136 wide
+            [slot][slot][slot][slot][slot]
+            [box][box][box][box][box] in a loose row
+moods    L  [scene+2 dials] x 4 in a row             P  2 x 2
+bars     L  two rows of eight lamps (the ribbon wraps)   P  the same; phone: rows of five
+form     L  [slot][slot][slot][slot][slot]  (home lamp at the right end of the staff)
+            [card][card][card][card][card]           P  the same, larger cards
+timeline L  [niche x4] over [portraits x4]   | [clue cards x4 stacked, 340 wide]
+         P  [clue cards x4 stacked, full width] / [niche x4] / [portraits x4]
+peel     L  [strips A..E stacked, 520 wide] | [ten cards in 3 columns x 4 rows]
+         P  [strips A..E stacked, full width] / [ten cards in two rows of five]
+cue      L  arch arch   [bar 1..8]   (breath towers under each)
+            arch arch   [bar 9..16]  (same)          P  the same, niches 84 wide
 ```
+
+**The six places** (backdrops used by the story scenes, the boards' stage strips and the resting scenes). Heights are percent of the screen height, x is the figure's centre in percent of the width, the baseline is where its feet are. The caption plate takes the bottom 22 percent (landscape) or 28 percent (portrait), so the floor line is at 76 and 72 percent.
+
+| Place | Background | Middle ground | Foreground | Light source | Figures (landscape x, baseline, height / portrait) |
+|---|---|---|---|---|---|
+| **dark-hall** (prologue) | the empty auditorium in perspective: rows of burgundy seats fading into black, three tiers of balcony, the sunburst arch with every ray unlit | the stage with ten empty gold chairs in two arcs; at the left the stage door, a tall arched doorway with fluted pilasters | the podium in lacquer and brass at the lower right, a brass rail, a ghost light on its stand | warm gold from the stage door across the parquet; a single bulb on the ghost light; the rest blue-black | Maestra (24, 76, 52) in the door light, Audrey (60, 76, 36) by the podium / Maestra (68, 72, 44), Audrey (34, 72, 30) |
+| **dusk-stage** (chapter 1) | three tall arched windows with spring rain on the glass, a blue dusk `#1B2144` to `#3A3F6B`, pink petals drifting | the stage; the listening booths in a row along the back wall, each with its lamp; chairs for the players who have arrived | the stage lip with brass footlights; a vase of blossom branches at the left | cool dusk from the windows (key); warm footlights; rain streaks (low contrast) | Audrey (30, 76, 36), Maestra (66, 76, 52), Wren (92, 76, 22) half hidden behind music stands once she is met / Audrey (30, 72, 30), Maestra (68, 72, 44), Wren (90, 72, 18) |
+| **lamplit-stage** (chapter 2) | a black skylight with stars `#FFE9A8` and fan-shaped ceiling ribs | chairs in family arcs painted on the floor; a music stand at each chair with a small brass lamp | a stack of stands at the right; one lit lamp at the lower left | warm lamp pools `#FFC76B` round each stand, starlight above | Audrey (22, 76, 36), Maestra (50, 76, 52), Wren (86, 76, 24) beside her stand / Audrey (28, 72, 30), Maestra (60, 72, 44), Wren (88, 72, 22) |
+| **storm-dome** (chapter 3) | the great glass dome seen through the stage opening, storm clouds `#2B3247` to `#46506A`, rain streaks, the dome's iron ribs radiating like a sunburst | the stage with the seated players as built; the chandelier hanging at the top centre | wet parquet with reflections, a brass rail | cold blue-white from the dome, the soft flash (section 6.7), the chandelier's warm glow against it | Audrey (26, 76, 36), Maestra (60, 76, 52) / Audrey (30, 72, 30), Maestra (66, 72, 44) |
+| **moon-foyer** (chapter 4) | a grand double staircase curving up to a landing with tall windows; snow falling past; the moon in the middle window `#BFD4E6` | black marble floor with a gold inlaid compass star; the black-lacquer grand piano at the left | the stair's curved brass balustrade, a potted palm | moonlight (cold) from the windows; one warm lamp on the piano | Maestra at the piano (22, 76, 46 seated), Audrey (56, 76, 36), Wren (84, 76, 24) by the balustrade / Maestra (30, 72, 38), Audrey (56, 72, 30), Wren (84, 72, 20) |
+| **gala-hall** (chapter 5) | the full auditorium: three tiers of audience silhouettes with rim-lit hair, Mommy and the families in the front row; the sunburst arch blazing with every ray lit | the full orchestra of ten, seated in arcs and spotlit | the podium; the stage lip with brass footlights | gold flood `#FFD98A` from the sunburst; a beam to each section | Audrey (30, 76, 36), Maestra (62, 76, 52), Wren (88, 76, 24) / Audrey (34, 72, 30), Maestra (64, 72, 44), Wren (86, 72, 20) |
 
 **Concert.**
 
@@ -1103,7 +1206,7 @@ L: [caption plate, top]                P: [caption plate, top]
                                           [ picture Point to the players ]
 ```
 
-**Resting scene.** The stage as it is now, lit. The caption is the programme line (section 2). Three equal plates, all burgundy with the same size: **Stay and look**, **Next chapter**, **Free play** (after the Finale: **Play a chapter again**). A small "Programme" lectern is part of the picture and is tappable. The pause (3.6) appears as a plate above these.
+**Resting scene.** The stage as it is now, lit. The caption is the programme line (section 2). Three equal plates, all burgundy with the same size: **Stay and look**, **Next chapter**, **Free play** (after the Finale: **Play a chapter again**). A small "Programme" lectern is part of the picture and is tappable. The pause (3.7) appears as a plate above these.
 
 ```
 L: stage lit, full orchestra as built; caption plate bottom; three plates in a row above it
@@ -1225,13 +1328,13 @@ Then a nearest-neighbour classifier on the z-scored features must name every voi
 | **Hall call** (booths, peel cards, Hall taps) | a short call in the instrument's home register: notes at 0, 4, 7 and 12 semitones above its home note, 1, 1, 1 and 2 beats at 100 bpm (the timpani: the tonic for 1.5 beats then the fifth for 2; the triangle: ting, ting, ting; the harp: a rippled chord, 0, 4, 7, 12, 7). Data in `music.mjs` as `CALL`. Level 4. |
 | **P03 cards** | the hall call |
 | **P04 to P06** ("Hear the orchestra") | one sustained C major chord (C, E, G) from every seated player in its own octave, level 4; a player in a shadow is attenuated by 12 dB and its lamp dims |
-| **P07, P13 phrases** | the phrase plays the first four bars of the Aurelia tune (phrase A then B), the soloist carrying the melody (the soloist plays the tune; the others play held chord tones C, E, G, C), at the faders' levels |
+| **P07, P14 phrases** | the phrase plays the first four bars of the Aurelia tune (phrase A then B), the soloist carrying the melody (the soloist plays the tune; the others play held chord tones C, E, G, C), at the faders' levels |
 | **P08 boxes** | phrase A of the Aurelia tune in celesta at the box's tempo (44, 70, 92, 132 and 184 bpm) |
 | **P09 scenes** | phrase A looped in a voice per scene (cat: celesta; hare: trumpet; heron: clarinet; gull: violin) at the dials' tempo and mark. Detent tempos: Largo 50, Larghetto 62, Adagio 70, Andante 92, Moderato 114, Allegro 138, Vivace 162, Presto 184 |
 | **P10 ribbon** | a woodblock tick on every beat: strong beats an accent tick at 880 Hz and level 5, medium level 4, weak level 3 (beat tick); at 100 bpm; plus a celesta note on strong beats |
 | **P11 cards** | the phrase in celesta at 100 bpm |
 | **P12 portraits** | tap a portrait: the first six seconds of that composer's recording through `createLibrary`, faded in 300 ms, out 400 ms (optional; a silent portrait is fine) |
-| **P14 strips** | `LAYERS` in `music.mjs` (eight beats at 100 bpm, C major) at level 4; a strip alone, or all five |
+| **P13 strips** | `LAYERS` in `music.mjs` (eight beats at 100 bpm, C major) at level 4; a strip alone, or all five |
 | **P15 preview and piece** | the Aurelia finale (below) |
 
 ### 7.5 The Aurelia tune and the finale
@@ -1244,7 +1347,7 @@ B = 67 71 74 71 | 69 72 71 67      ends on G  (away)
 C = 69 72 76 72 | 65 69 67 64      ends on E  (nearly home)
 ```
 
-**The finale** (`FINALE` in `puzzles.mjs`): sixteen bars of 4/4 at 100 bpm, 38.4 s. Chords by bar (C = C E G, G = G B D, Am = A C E, F = F A C): C G | G C | Am F | C G | G C | Am F | C G | C | (rest). The tune sections: bars 1 to 2 A, 3 to 4 B (violin); bars 5 to 6 C, 7 to 8 A (flute, an octave up); bars 9 to 10 B, 11 to 12 C (trumpet); bars 13 to 14 A (trumpet, an octave up); bar 15 a held C chord; bar 16 silence, in which Wren's ting rings. Roles: the **violin** plays the tune in bars 1 to 4 and held chord tones afterward; the **cello** bass roots, whole notes; the **harp** eighth-note arpeggios of the bar's chord; the **flute** the tune in bars 5 to 8 and a doubling an octave above the trumpet in bars 9 to 14; the **clarinet** held chord thirds; the **horn** half notes on chord fifths from bar 10; the **trumpet** the tune from bar 9; the **timpani** the root on beats 1 and 3 from bar 12 (beat 1 only in bar 14); the **triangle** one ting at level 5 at the start of Wren's bar. Per-bar, per-player dynamic levels are `FINALE.bars[n].levels`; players absent from a bar's object are resting. Bar 15's chord lasts exactly the bar and releases in 300 ms; bar 16 is real silence (nothing sounding but the ting's ring).
+**The finale** (`FINALE` in `puzzles.mjs`): sixteen bars of 4/4 at 100 bpm, 38.4 s. Chords by half bar (two beats), from `PHRASE_CHORDS` in `music.mjs` (C = C E G, G = G B D, Am = A C E, F = F A C): phrase A is C C, G C; phrase B is G G, Am G; phrase C is Am Am, F C; the verifier checks that every strong-beat melody note is a chord tone of its half bar. Bar 15 is C held; bar 16 has no chord. The tune sections: bars 1 to 2 A, 3 to 4 B (violin); bars 5 to 6 C, 7 to 8 A (flute, an octave up); bars 9 to 10 B, 11 to 12 C (trumpet); bars 13 to 14 A (trumpet, an octave up); bar 15 a held C chord; bar 16 silence, in which Wren's ting rings. Roles: the **violin** plays the tune in bars 1 to 4 and chord tones held per half bar afterward; the **cello** bass roots, one per half bar; the **harp** eighth-note arpeggios of the bar's chord; the **flute** the tune in bars 5 to 8 and a doubling an octave above the trumpet in bars 9 to 14; the **clarinet** the chord's third, held for its half bar; the **horn** half notes on chord fifths from bar 10; the **trumpet** (Mr. Brandt) the tune from bar 9; the **timpani** the root on beats 1 and 3 from bar 12 (beat 1 only in bar 14); the **triangle** one ting at level 5 at the start of Wren's bar. Per-bar, per-player dynamic levels are `FINALE.bars[n].levels`; players absent from a bar's object are resting. Bar 15's chord lasts exactly the bar and releases in 300 ms; bar 16 is real silence (nothing sounding but the ting's ring).
 
 ### 7.6 Ambient bed (Sound switch)
 
@@ -1254,7 +1357,7 @@ C = 69 72 76 72 | 65 69 67 64      ends on E  (nearly home)
 
 ### 7.7 Voice (narration)
 
-Through `createSpeech(audio)`: `speak(text, { who })` with `who` as `narrator` (Maestra and narration), `audrey`, or `bella` for Wren. A line is spoken the moment it appears; a tap that advances cuts it off. `linesAhead()` returns the next three lines of the current beat (or the current puzzle's prompt and the first hint line) so they are made before they are needed, with each line's first sentence first (the existing `leadSentence` trick). A line never advances the story by itself. **RESPELL additions** (each to be checked by synthesising the line and transcribing it, as the existing list was; keep only the ones the check shows are needed): Maestra "Mice-tra", Aurelia "Aw-ree-lee-ah", Vale "Vail", Nocturne "Nok-turn", Largo "Lar-go", Larghetto "Lar-get-oh", Adagio "Ah-dah-jo", Andante "On-dahn-tay", Moderato "Mod-er-ah-toe", Allegro "Ah-leg-roh", Vivace "Vee-vah-chay", Presto "Press-toe", pianissimo "pee-ah-nee-see-mo", fortissimo "for-tee-see-mo", crescendo "kreh-shen-doh", diminuendo "dim-in-yoo-en-doh", timpani "tim-puh-nee", Mommy, Daddy and the cast names as they are today. Keep the existing four (Beethoven, Chopin, Maestro, CC BY-SA).
+Through `createSpeech(audio)`: `speak(text, { who })` with `who` as `narrator` (Maestra and narration), `audrey`, or `bella` for Wren. A line is spoken the moment it appears; a tap that advances cuts it off. `linesAhead()` returns the next three lines of the current beat (or the current puzzle's prompt and the first hint line) so they are made before they are needed, with each line's first sentence first (the existing `leadSentence` trick). A line never advances the story by itself. **RESPELL additions** (each to be checked by synthesising the line and transcribing it, as the existing list was; keep only the ones the check shows are needed): Maestra "Mice-tra", Aurelia "Aw-ree-lee-ah", Vale "Vail", Nocturne "Nok-turn", Largo "Lar-go", Larghetto "Lar-get-oh", Adagio "Ah-dah-jo", Andante "On-dahn-tay", Moderato "Mod-er-ah-toe", Allegro "Ah-leg-roh", Vivace "Vee-vah-chay", Presto "Press-toe", pianissimo "pee-ah-nee-see-mo", fortissimo "for-tee-see-mo", crescendo "kreh-shen-doh", diminuendo "dim-in-yoo-en-doh", timpani "tim-puh-nee", Brandt "Brant", Mommy, Daddy and the cast names as they are today. Keep the existing four (Beethoven, Chopin, Maestro, CC BY-SA).
 
 ## 8. Save schema and migration
 
@@ -1267,11 +1370,12 @@ Through `createSpeech(audio)`: `speak(text, { who })` with `who` as `narrator` (
   beat: 0,               // integer 0..beats.length-1 of that chapter: the next thing to show
   solved: ['P01'],       // known puzzle ids, unique, in puzzle order
   choices: { bow: 'point', lamp: 'wren', trumpet: 'ask', cold: 'scarf', 'bow-finale': 'share' },
+                         // allowed values: bow 'bow'|'point'; lamp 'wren'|'clarinet'; trumpet 'ask'|'tell'; cold 'scarf'|'heat'; bow-finale 'share'|'bow'
   mended: { bow: true, lamp: true, trumpet: true, 'bow-finale': true },
   heard: ['vivaldi-spring'],   // the four recording ids and 'aurelia', unique
   ting: 0,               // 0, or 1..16: the bar of Wren's ting once P15 is solved
   puzzle: null,          // or { id: 'P05', state: { ... } } the board she is in the middle of
-  desk: { notes: [-1,-1,-1,-1,-1,-1,-1,-1], inst: 'celesta'|<chair id>, pad: false, tempo: 3, dyn: 4 },
+  desk: { notes: [-1,-1,-1,-1,-1,-1,-1,-1], inst: 'celesta' | <one of the ten chair ids>, pad: false, tempo: 3, dyn: 4 },
   pieces: [],            // up to 8 of { n, notes: [8 ints -1..4], inst, pad, tempo: 0..7, dyn: 1..6, emblem: 0..5 }
   settings: { voice: true, sound: true },
   t: 0                   // last save, ms since epoch
@@ -1284,10 +1388,10 @@ Derived, never stored (so they cannot disagree): the **rays** are `solved.length
 
 | Board | `state` |
 |---|---|
-| booths, peel | `{ placed: [cardId | null, ...] }` in booth (strip) order |
+| booths (P01, P02), peel (P13) | `{ placed: [cardId | null, ...] }` in booth (strip) order |
 | sort | `{ hoops: { bowed: [ids], plucked: [ids], blown: [ids], struck: [ids] } }` (cards not listed are in the tray) |
 | seating | `{ placed: { id: [row, col] } }` |
-| faders | `{ phrase: 0, levels: [ { id: 1..6 } ] }` |
+| faders (P07, P14) | `{ phrase: 0, levels: [ { id: 1..6 } ] }` (every phrase starts at 4) |
 | shelf | `{ order: [bpm | null, ...] }` |
 | moods | `{ set: { mood: [tempoWord, mark] } }` |
 | bars | `{ round: 0, lines: [ [beat indices], ... ] }` |
@@ -1409,6 +1513,7 @@ If the first run shows a state the script does not expect, it throws with the st
 | `test/puzzles.test.js` | each stored solution passes its checker; for seating, faders, moods, form and cue a second valid answer passes (take the middle one of the solver's list); named wrong answers fail with the expected rule (all mezzo-forte; trumpet in front of the flute in P05; a flag in bar 12; the cards of P11 in the order B A A); the solver counts equal the numbers in section 4 (using `test/support/solvers.js`); every puzzle has text; the ten arrivals are unique. |
 | `test/story.test.js` | a port of the verifier's text checks: every sentence at most twelve words (facts 17), no banned words, no ellipsis; every beat names a real puzzle, concert, arrival or choice; the story's puzzle order is the puzzle order. |
 | `test/save.test.js` | v2 round trip; v1 migration (`finished` becomes `heard`; `difficulty` gone; no write-back); the gate's junk strings; non-object, array, `v` 3; storage that throws on get and on set; every board's state sanitiser (an unknown card id dropped, a double placement dropped, an off-grid chair dropped, a level of 9 clamped away); eight pieces at most; derived seats for each `(chapter, beat)`. |
+| `test/layout-math.test.js` | `docs/design/geometry.mjs` ported: every board fits every viewport and every plate fits its label (the same numbers as section 4.1). |
 | `test/music.test.js` | tempo words tile 40 to 208; dynamic gain table (4 dB a step); Aurelia phrases end on C, G, E; `schedule()` start times at each tempo word; the finale's per-bar `loud` and `entries` give exactly bars 8 and 16; the hall-call lengths. |
 | `test/voices.test.js` | with a fake `AudioContext` that records nodes: each of the eleven voices creates nodes, connects to the bus, schedules a stop, and `stopAll()` fades them; the level-to-gain mapping; the triangle ignores pitch. |
 | `test/concert.test.js` | the existing library, `armConcert`, clock and credit tests (moved, not rewritten); `swellGain` range; `pulseAt` on a known beat list. |
@@ -1422,7 +1527,7 @@ If the first run shows a state the script does not expect, it throws with the st
 
 1. Every label at least 15 px (controls 18), text 24 or more, and no label crossing or touching its plate at any of the five viewports.
 2. Audrey is a quarter of the screen's height or more wherever the board allows it, and is the same girl everywhere: golden-blonde ponytail, burgundy jacket, about five.
-3. The longest line is shown without an ellipsis in every holder (P06's prompt and the Hall's trumpet line are the ones to check).
+3. The longest lines are shown without an ellipsis in every holder: the kept Beethoven fact (132 characters) and P05's prompt (87), and the Hall's trumpet line.
 4. All clothes fully cover; no eyelash wings, no lipstick; check Audrey, Wren and the eight players in every pose at full size.
 5. The title has the name lettered into the picture, nothing covers a face or the sunburst's centre, and the buttons are on their own strip.
 6. Each chapter looks like its own place, hour and weather (dusk rain, lamp midnight, storm dome, snowy moonlit foyer, gala).

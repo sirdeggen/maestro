@@ -4,7 +4,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { PHRASES, LAYERS, COMPOSERS } from './music.mjs';
 
-// Stored solutions that a search found (P05, P06, P13). Regenerate with: node verify.mjs --write
+// Stored solutions that a search found (P05, P06, P14). Regenerate with: node verify.mjs --write
 const STORED = (() => {
   const f = new URL('./stored.json', import.meta.url);
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
@@ -57,7 +57,7 @@ export const PUZZLES = [
   },
   {
     id: 'P05', chapter: 2, board: 'seating', diff: 5, arrives: 'clarinet',
-    idea: 'A loud player casts a sound shadow on a gentle one behind.',
+    idea: 'A loud player casts a sound shadow on the chairs behind it.',
     data: {
       chairs: grid(3, 4),
       players: ['trumpet', 'harp', 'clarinet', 'timpani', 'violin', 'flute', 'horn', 'cello'],
@@ -68,8 +68,8 @@ export const PUZZLES = [
         { t: 'behind', a: 'clarinet', b: 'flute' },
       ],
     },
-    solution: null, // filled by verify.mjs (first solution found, printed for pasting)
-    expectSolutions: 6450,
+    solution: null, searched: true,
+    expectSolutions: 1272,
   },
   {
     id: 'P06', chapter: 2, board: 'seating', diff: 7, arrives: 'horn',
@@ -86,8 +86,8 @@ export const PUZZLES = [
         { t: 'adjacent', a: 'horn', b: 'trumpet' },
       ],
     },
-    solution: null,
-    expectSolutions: 932,
+    solution: null, searched: true,
+    expectSolutions: 212,
   },
   // ---------------------------------------------------------------- chapter 3: The Fifth (soft, loud, slow, fast)
   {
@@ -148,18 +148,26 @@ export const PUZZLES = [
     idea: 'Composers lived in different times, and some never met.',
     data: {
       composers: ['mozart', 'chopin', 'vivaldi', 'beethoven'],
+      // text = what the card says; holds = the fact is true of the real years; before = [a, b] means a was born before b
+      // (the ordering the clue gives). The clues together fix the order; verify.mjs derives that, it is not hard-coded.
       clues: [
-        { id: 'c1', text: 'Vivaldi was gone before Mozart was born.', test: (y) => y.vivaldi.died < y.mozart.born },
-        { id: 'c2', text: 'Mozart was gone before Beethoven wrote the Fifth Symphony in 1808.', test: (y) => y.mozart.died < 1808 },
-        { id: 'c3', text: 'When Beethoven died, Chopin was already a teenager.', test: (y) => y.chopin.born <= y.beethoven.died - 13 && y.chopin.born > y.beethoven.died - 20 },
-        { id: 'c4', text: 'Mozart and Beethoven were both alive in the same years.', test: (y) => y.mozart.died > y.beethoven.born },
+        { id: 'c1', text: 'Vivaldi was gone before Mozart was born.', before: ['vivaldi', 'mozart'], holds: (y) => y.vivaldi.died < y.mozart.born },
+        { id: 'c2', text: 'Mozart was already a famous young player when Beethoven was born.', before: ['mozart', 'beethoven'], holds: (y) => y.beethoven.born - y.mozart.born >= 10 && y.beethoven.born - y.mozart.born <= 16 },
+        { id: 'c3', text: 'When Beethoven died, Chopin was already a teenager.', before: ['beethoven', 'chopin'], holds: (y) => y.beethoven.died - y.chopin.born >= 13 && y.beethoven.died - y.chopin.born <= 19 },
+        { id: 'c4', text: 'Mozart had been gone almost twenty years when Chopin was born.', before: ['mozart', 'chopin'], holds: (y) => y.chopin.born - y.mozart.died >= 17 && y.chopin.born - y.mozart.died <= 19 },
       ],
     },
     solution: ['vivaldi', 'mozart', 'beethoven', 'chopin'],
   },
   // ---------------------------------------------------------------- chapter 5: The Finale
   {
-    id: 'P13', chapter: 5, board: 'faders', diff: 8, arrives: null,
+    id: 'P13', chapter: 5, board: 'peel', diff: 7, arrives: null,
+    idea: 'Many sounds at once can be pulled apart by listening to one at a time.',
+    data: { layers: ['A', 'B', 'C', 'D', 'E'], cards: ['harp', 'trumpet', 'flute', 'cello', 'horn', 'clarinet', 'violin', 'piano', 'timpani', 'triangle'] },
+    solution: { A: 'violin', B: 'flute', C: 'clarinet', D: 'horn', E: 'harp' },
+  },
+  {
+    id: 'P14', chapter: 5, board: 'faders', diff: 8, arrives: null,
     idea: 'Four phrases, four soloists: make room in turn, inside one hall.',
     data: {
       phrases: [
@@ -170,14 +178,8 @@ export const PUZZLES = [
       ],
       floor: 2, margin: 1, budget: [10, 11, 10, 14], smooth: 2, rise: { from: 2, to: 3, by: 1 },
     },
-    solution: null,
+    solution: null, searched: true,
     expectSolutions: 80,
-  },
-  {
-    id: 'P14', chapter: 5, board: 'peel', diff: 9, arrives: null,
-    idea: 'Many sounds at once can be peeled apart by listening to one at a time.',
-    data: { layers: ['A', 'B', 'C', 'D', 'E'], cards: ['harp', 'trumpet', 'flute', 'cello', 'horn', 'clarinet', 'violin', 'piano', 'timpani', 'triangle'] },
-    solution: { A: 'violin', B: 'flute', C: 'clarinet', D: 'horn', E: 'harp' },
   },
   {
     id: 'P15', chapter: 5, board: 'cue', diff: 10, arrives: 'triangle',
@@ -201,8 +203,9 @@ export const FINALE = {
     { bars: [11, 12], phrase: 'C', tune: 'trumpet', shift: 0 },
     { bars: [13, 14], phrase: 'A', tune: 'trumpet', shift: 12 },
   ],
-  chords: ['C', 'G', 'G', 'C', 'Am', 'F', 'C', 'G', 'G', 'C', 'Am', 'F', 'C', 'G', 'C', null],
-  phraseEnds: [4, 8, 12, 16],
+  // Four phrases of four bars. A line ends where its arch ends, and the ruler draws the arches.
+  phrases: [[1, 4], [5, 8], [9, 12], [13, 16]],
+  // Chords by half bar come from PHRASE_CHORDS for the tune's phrase in each two-bar section; bar 15 is C held.
   bars: [
     { levels: L({ violin: 2, cello: 2, harp: 2 }) },
     { levels: L({ violin: 2, cello: 2, harp: 2 }) },

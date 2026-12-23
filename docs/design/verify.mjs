@@ -1,7 +1,7 @@
 // node docs/design/verify.mjs [--write]
 // Replays every stored solution, counts the others, checks the finale, the lines and the tables.
 import { writeFileSync } from 'node:fs';
-import { INSTRUMENTS, TEMPO, tempoWord, DYNAMICS, PHRASES, lastNote, LAYERS, COMPOSERS, FAMILIES } from './music.mjs';
+import { INSTRUMENTS, TEMPO, tempoWord, DYNAMICS, PHRASES, lastNote, LAYERS, COMPOSERS, FAMILIES, CHORDS, PHRASE_CHORDS } from './music.mjs';
 import { PUZZLES, FINALE } from './puzzles.mjs';
 import { seatingIssues, solveSeating, solvePhrases, phrasesIssues, cueIssues, barLoud } from './solvers.mjs';
 
@@ -11,6 +11,7 @@ const ok = (cond, msg) => { if (!cond) { fails++; console.log('FAIL', msg); } };
 const note = (m) => console.log('  ', m);
 const stored = {};
 const byId = (id) => PUZZLES.find((p) => p.id === id);
+if (write) for (const p of PUZZLES) if (p.searched) p.solution = null;
 
 // ---- tempo table tiles 40..208
 for (let b = 40; b <= 208; b++) ok(TEMPO.filter((t) => b >= t.lo && b <= t.hi).length === 1, `tempo ${b}`);
@@ -99,16 +100,17 @@ for (const p of PUZZLES) {
     });
   }
   if (p.board === 'timeline') {
-    const years = Object.fromEntries(Object.entries(COMPOSERS).map(([k, v]) => [k, v]));
-    const perms = (a) => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [x, ...r])));
-    const good = perms(p.data.composers).filter((order) => {
-      // clues are statements of fact, always true; they must pin the order down: count the orders consistent with all clue-derived constraints
-      const pos = Object.fromEntries(order.map((c, i) => [c, i]));
-      return p.data.clues.every((c) => (c.id === 'c1' ? pos.vivaldi < pos.mozart : c.id === 'c2' ? pos.mozart < pos.beethoven : c.id === 'c3' ? pos.beethoven < pos.chopin : pos.mozart < pos.beethoven || pos.beethoven < pos.mozart));
-    });
+    const perms = (arr) => (arr.length <= 1 ? [arr] : arr.flatMap((x, i) => perms([...arr.slice(0, i), ...arr.slice(i + 1)]).map((r) => [x, ...r])));
+    const good = perms(p.data.composers).filter((order) => p.data.clues.every((c) => order.indexOf(c.before[0]) < order.indexOf(c.before[1])));
     note(`${good.length} orders fit the clues: ${good.map((o) => o.join('>')).join(' | ')}`);
-    ok(good.length === 1 && good[0].join() === p.solution.join(), 'P12 clues give exactly the stored order');
-    for (const c of p.data.clues) ok(c.test(years), `P12 clue ${c.id} is true`);
+    ok(good.length === 1 && good[0].join() === p.solution.join(), 'P12 the clues give exactly the stored order');
+    for (const c of p.data.clues) {
+      ok(c.holds(COMPOSERS), `P12 clue ${c.id} is true of the real years`);
+      ok(COMPOSERS[c.before[0]].born < COMPOSERS[c.before[1]].born, `P12 clue ${c.id} relation matches birth years`);
+    }
+    // no clue is redundant with a single other clue only if it adds nothing: report, do not fail
+    const without = (skip) => perms(p.data.composers).filter((o) => p.data.clues.filter((c) => c.id !== skip).every((c) => o.indexOf(c.before[0]) < o.indexOf(c.before[1]))).length;
+    note('orders left if one clue is removed: ' + p.data.clues.map((c) => `${c.id}:${without(c.id)}`).join(' '));
     ok(p.solution.every((c, i) => i === 0 || COMPOSERS[c].born > COMPOSERS[p.solution[i - 1]].born), 'P12 by birth year');
   }
   if (p.board === 'peel') {
@@ -121,6 +123,17 @@ for (const p of PUZZLES) {
   }
   if (p.board === 'cue') {
     const { loud, entries } = barLoud(FINALE);
+    ok(FINALE.sections.every((s) => FINALE.phrases.some((ph) => s.bars[0] >= ph[0] && s.bars[1] <= ph[1])), 'P15 every two-bar section sits inside one phrase arch');
+    ok(FINALE.phrases.every((ph, i) => ph[1] - ph[0] === 3 && (i === 0 || ph[0] === FINALE.phrases[i - 1][1] + 1)), 'P15 four phrases of four bars');
+    // melody and chords: each half bar's first note is a chord tone; passing notes only between
+    for (const [name, halves] of Object.entries(PHRASE_CHORDS)) {
+      const flat = halves.flat();
+      PHRASES[name].forEach(([t, d, midi]) => {
+        const chord = CHORDS[flat[Math.floor(t / 2)]].map((n) => n % 12);
+        const strong = t % 2 === 0;
+        if (strong) ok(chord.includes(midi % 12), `P15 phrase ${name} beat ${t}: ${midi} is not in ${flat[Math.floor(t / 2)]}`);
+      });
+    }
     const good = [];
     for (let b = 1; b <= 16; b++) if (!cueIssues(FINALE, b).length) good.push(b);
     note(`valid bars: ${good.join(', ')}`);
@@ -130,7 +143,7 @@ for (const p of PUZZLES) {
   }
 }
 // ---- every spoken or shown line: sentences are short, nothing scolds, nothing is cut off
-import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW, HALL, PROGRAMME } from './story.mjs';
+import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW, HALL, PROGRAMME, LABELS, CUE_WHY, ruleLabel } from './story.mjs';
 const lines = [];
 const SKIP = new Set(['pose', 'who', 'id', 'icon', 'place', 'time', 'weather', 'piece', 'cast', 'arrive', 'puzzle', 'concert', 'rest', 'board', 'title', 'subtitle', 'label']);
 const walk = (v, path) => {
@@ -138,7 +151,7 @@ const walk = (v, path) => {
   else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!SKIP.has(k)) walk(x, `${path}.${k}`); }
 };
-walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER'); walk(HALL.players, 'HALL.players'); walk(HALL.families, 'HALL.families'); walk({ ...PROGRAMME, finale: { ...PROGRAMME.finale, other: PROGRAMME.finale.other(8) } }, 'PROGRAMME');
+walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER'); walk(HALL.players, 'HALL.players'); walk(HALL.families, 'HALL.families'); walk(CUE_WHY, 'CUE_WHY'); walk(PUZZLES.find((q) => q.board === 'timeline').data.clues.map((c) => c.text), 'P12.clues'); walk(LABELS, 'LABELS'); walk({ ...PROGRAMME, finale: { ...PROGRAMME.finale, other: PROGRAMME.finale.other(8) } }, 'PROGRAMME');
 for (const id of Object.keys(INSTRUMENTS)) ok(HALL.players[id], `hall line for ${id}`);
 for (const f of FAMILIES) ok(HALL.families[f], `family line for ${f}`);
 let longest = 0; let count = 0;
@@ -169,6 +182,37 @@ ok(JSON.stringify([...seenP]) === JSON.stringify(PUZZLES.map((p) => p.id)), 'sto
 for (const p of PUZZLES.filter((q) => q.arrives)) {
   const ch = STORY[p.chapter];
   ok(ch && ch.beats.some((b) => (b.steps || []).some((s) => s.arrive === p.arrives)), `${p.id} arrival of ${p.arrives} told in chapter ${p.chapter}`);
+}
+// ---- the story never names a player before that player has arrived (instruments are fine once heard as voices)
+{
+  const names = { mia: 'violin', luke: 'cello', bella: 'harp', olivia: 'flute', hugh: 'clarinet', tristan: 'horn', daddy: 'timpani', brandt: 'trumpet', maestra: 'piano', wren: 'triangle' };
+  const nameWord = { Mia: 'violin', Luke: 'cello', Bella: 'harp', Olivia: 'flute', Hugh: 'clarinet', Tristan: 'horn', Daddy: 'timpani', Brandt: 'trumpet' };
+  const arrived = new Set(); const heard = new Set();
+  const instWord = /\b(violin|cello|harp|flute|clarinet|horn|trumpet|timpani|piano|triangle)\b/gi;
+  const scan = (text, where) => {
+    for (const [w, inst] of Object.entries(nameWord)) if (new RegExp(`\\b${w}\\b`).test(text) && !arrived.has(inst)) { fails++; console.log(`FAIL ${where} names ${w} before ${inst} arrives: ${text}`); }
+    for (const m of text.matchAll(instWord)) { const inst = m[1].toLowerCase(); if (!arrived.has(inst) && !heard.has(inst)) { fails++; console.log(`FAIL ${where} names the ${inst} before it is arrived or heard: ${text}`); } }
+  };
+  const runSteps = (steps, where) => { for (const s of steps || []) { if (s.arrive) arrived.add(s.arrive); else if (s.text) { scan(s.text, where); if (s.hears) heard.add(s.hears); } } };
+  for (const ch of STORY) for (const b of ch.beats) {
+    if (b.puzzle) { const p = PUZZLES.find((q) => q.id === b.puzzle); const d = p.data; for (const id of [...(d.booths || []), ...(d.cards || []).filter((c) => INSTRUMENTS[c]), ...(d.players || []), ...(d.phrases || []).flatMap((ph) => [ph.solo, ...ph.others])]) heard.add(id); scan(PUZZLE_TEXT[p.id].prompt, p.id); }
+    if (b.choice) { runSteps(b.choice.before, b.choice.id); for (const o of b.choice.options) runSteps(o.after, b.choice.id); }
+    runSteps(b.steps, `${ch.id}/${b.id}`);
+  }
+}
+// ---- seating rule cards: every rule has a short label that fits a 160 px card in two lines of 15 px
+for (const p of PUZZLES.filter((q) => q.board === 'seating')) {
+  const rows = Math.max(...p.data.chairs.map((c) => c[0])); const cols = Math.max(...p.data.chairs.map((c) => c[1]));
+  for (const r of p.data.rules) { const l = ruleLabel(r, { rows, cols }); ok(l && l.length >= 12 && l.length <= 30, `${p.id} rule label "${l}"`); }
+  note(`${p.id} rule cards: ${p.data.rules.map((r) => ruleLabel(r, { rows, cols })).join(' | ')}`);
+}
+// ---- every board fits every viewport (geometry.mjs), and every plate fits its label
+import { report as geoReport, plateChecks } from './geometry.mjs';
+{
+  const { rows, bad } = geoReport();
+  ok(bad === 0, `${bad} board(s) do not fit a viewport: ${rows.filter((r) => !r.ok).map((r) => `${r.board}@${r.vp}`).join(', ')}`);
+  for (const c of plateChecks()) ok(c.ok, `plate or text does not fit: ${c.what} (need ${Math.round(c.need)}, have ${Math.round(c.have)})`);
+  note(`${rows.length} board and viewport fits checked`);
 }
 // seats arrive once each
 const arrivals = PUZZLES.map((p) => p.arrives).filter(Boolean);

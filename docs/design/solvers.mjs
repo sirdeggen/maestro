@@ -29,8 +29,8 @@ export function seatingIssues(p, placed) {
     if (r.t === 'behind' && !(at(r.a)[1] === at(r.b)[1] && at(r.a)[0] === at(r.b)[0] + 1)) bad.push(`behind ${r.a} ${r.b}`);
     if (r.t === 'adjacent' && Math.abs(at(r.a)[0] - at(r.b)[0]) + Math.abs(at(r.a)[1] - at(r.b)[1]) !== 1) bad.push(`adjacent ${r.a} ${r.b}`);
     if (r.t === 'shadow') {
-      for (const g of ids) if (INSTRUMENTS[g].gentle) for (const l of ids) {
-        if (INSTRUMENTS[l].loud && at(g)[1] === at(l)[1] && at(g)[0] > at(l)[0]) bad.push(`shadow ${l} over ${g}`);
+      for (const g of ids) if (!INSTRUMENTS[g].loud) for (const l of ids) {
+        if (INSTRUMENTS[l].loud && Math.abs(at(g)[1] - at(l)[1]) <= 1 && at(g)[0] > at(l)[0]) bad.push(`shadow ${l} over ${g}`);
       }
     }
     if (r.t === 'together') {
@@ -75,8 +75,8 @@ export function solveSeating(p, limit = 1e6) {
       if (r.t === 'behind' && both(r.a, r.b) && !(placed[r.a][1] === placed[r.b][1] && placed[r.a][0] === placed[r.b][0] + 1)) return false;
       if (r.t === 'adjacent' && both(r.a, r.b) && Math.abs(placed[r.a][0] - placed[r.b][0]) + Math.abs(placed[r.a][1] - placed[r.b][1]) !== 1) return false;
       if (r.t === 'shadow') {
-        for (const g of Object.keys(placed)) if (INSTRUMENTS[g].gentle) for (const l of Object.keys(placed)) {
-          if (INSTRUMENTS[l].loud && placed[g][1] === placed[l][1] && placed[g][0] > placed[l][0]) return false;
+        for (const g of Object.keys(placed)) if (!INSTRUMENTS[g].loud) for (const l of Object.keys(placed)) {
+          if (INSTRUMENTS[l].loud && Math.abs(placed[g][1] - placed[l][1]) <= 1 && placed[g][0] > placed[l][0]) return false;
         }
       }
     }
@@ -172,8 +172,9 @@ export function cueIssues(finale, bar) {
   const { loud, entries } = barLoud(finale);
   const n = finale.bars.length;
   const bad = [];
+  const ends = finale.phrases.map((p) => p[1]);
   if (!(bar >= 1 && bar <= n)) return ['no such bar'];
-  if (!finale.phraseEnds.includes(bar)) bad.push('not where the music arrives');
+  if (!ends.includes(bar)) bad.push('not where the music arrives');
   const tingEff = 5 + INSTRUMENTS.triangle.carry; // level 5
   if (!(tingEff >= loud[bar] + 2)) bad.push('buried at the start');
   if (bar < n && !(tingEff - 2 >= loud[bar + 1])) bad.push('ring buried');
