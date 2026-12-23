@@ -1,5 +1,5 @@
-// The title: the stage seen from the podium, the name lettered into the arch in gold, Audrey with
-// her back to us and her baton raised. The plates sit on their own strip below.
+// The title: the stage, the name lettered into the arch in gold, Audrey facing us on the podium with her
+// baton raised and the ten players seated behind her. The plates sit on their own strip below.
 import { STORY, UI } from '../story/script.js';
 import { stageBox } from '../art/stagebox.js';
 import { plate } from '../art/ui.js';

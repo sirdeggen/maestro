@@ -883,7 +883,7 @@ Nothing shrinks, fades or is taken away, and nothing teases what is still to com
 
 ### 5.2 The Hall (visit mode)
 
-The Hall is the stage seen from the podium, available from the title (**The Hall**) and from every resting scene (**Stay and look**). Audrey stands small at the bottom, back to us, the baton down. The ten chairs are filled as far as she has got.
+The Hall is the stage seen from the podium, available from the title (**The Hall**) and from every resting scene (**Stay and look**). Audrey stands at the podium with her back to us, the baton down; the ten players sit in three tiers (strings in front, winds and brass behind, drums at the back) and the audience fills the pit. The ten chairs are filled as far as she has got.
 
 - **Tap a player**: they play their hall call (their real voice from section 7) and the narrator says their line. A brass nameplate lights below them: name, instrument and family. Lines:
 <!-- GEN:hall -->
@@ -1578,12 +1578,12 @@ The spec was followed section by section; where building it showed a flaw, the d
 4. New game keeps her own tunes (`pieces` and `desk`); Keep it refuses a copy of a tune already kept; Remove can be undone with "Put it back" until she leaves the page.
 5. Facts made exact: P12 ("Vivaldi was born in 1678 and Chopin in 1810: over a hundred years apart"; "Each was born a little later than the one before") and the piano line in P06 and the Hall.
 6. P13 asks her to listen to a strip before a guess on it (a tap, never an audio event); P15 keeps the reason a bar fails until she asks for Help. P07's floor stays at 2: the flute at fortissimo is the answer, because the soloist is the one made *easy to hear*; the others are hushed.
-7. The test hook reports the concert in `state()` and finds any control by `data-id`. The `fixed[id] && false` line is gone. The +4 listeners per Hall visit are `AudioContext` "statechange" listeners that `src/voice/engine.js` adds for every spoken line and never removes; that file is shared and off limits, so it is reported, not fixed.
+7. The test hook reports the concert in `state()` and finds any control by `data-id`. The `fixed[id] && false` line is gone. The listeners that pile up across Hall visits (about 4 a visit in the first review's count, one `AudioContext` "statechange" listener added per spoken line in the run here) are added by `src/voice/engine.js` for every utterance and never removed; the game adds none that outlive its screen (checked against `window`, `document` and the root). That file is shared and off limits, so it is reported, not fixed.
 
 **Art**
 
 8. Every board has the stage set and the busts (see 4.1); a solved board plays a 1.4 s moment (a spotlight drops on the table, the booths open, the chairs light one by one, sparks fly to a new gold ray in the backdrop).
-9. The orchestra is a three-tier seating plan with a gap at the podium. Audrey faces us on the podium at the title and in the resting scenes. Maestra's face was translucent because the figure that is not speaking was dimmed with `opacity`; it is now dimmed with `filter` only. The stage beams fall behind the players. The audience has four tones, raised hands and lit programmes.
+9. The orchestra is a three-tier seating plan with a gap at the podium. Audrey faces us on the podium at the title and in the resting scenes. Maestra's face and coat were see-through (old and new screenshots of chapters 1 to 5 side by side: the lattice and the windows showed through her) because a figure was dimmed with `opacity`; it is now dimmed with `filter` only, and the old pale veil is gone at every chapter. The stage beams fall behind the players. The audience has four tones, raised hands and lit programmes.
 10. Players are different shapes (leaning cellist, broad drummer, long adults with smaller heads); hands have fingers; eyes have irises and catch-lights. Children keep the Bible's round faces and short necks: the elongation is for the adults, in the coat and in the legs.
 11. Phone (390 wide): the stage runs across the width from the top and the controls sit on a sheet under it (title, resting scene, Hall, choice, concert); the title sign is 90 percent of the width and sits below Home; the Desk has a strip of voices and one transport row; boards fit the 154 px header.
 12. Dialogs are stepped-corner enamel plates, centred, with the text fading into the Close row. The P09 moods are deco posters; the P12 composers have recognisable cameos; programme pages have corner brackets and a sunburst; the Desk grid is a piano roll.
