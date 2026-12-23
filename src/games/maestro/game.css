@@ -779,3 +779,19 @@
 .mx .sound-ripple s { position: absolute; left: -90px; top: -70px; width: 180px; height: 300px; background: linear-gradient(180deg, rgba(255, 243, 214, 0.55), transparent 80%); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); mix-blend-mode: screen; animation: conefade 1.2s ease-out forwards; }
 @keyframes soundarc { 0% { opacity: 0; transform: rotate(-45deg) scale(0.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(-45deg) scale(2.1); } }
 @keyframes conefade { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Music Desk, tablet portrait: everything fits one column with no overflow (voices in one row, one transport row) */
+.mx[data-o='p']:not([data-size='s']) .deskwrap { justify-content: flex-start; }
+.mx[data-o='p']:not([data-size='s']) .desk .cell { width: 54px; height: 54px; }
+.mx[data-o='p']:not([data-size='s']) .desk .clamp { width: 54px; height: 8px; }
+.mx[data-o='p']:not([data-size='s']) .desk .gridbox { padding: 16px 18px 10px; }
+.mx[data-o='p']:not([data-size='s']) .desk .voices { max-width: 730px; flex-wrap: nowrap; gap: 4px; }
+.mx[data-o='p']:not([data-size='s']) .desk .voice { width: 64px; height: 74px; font-size: 15px; }
+.mx[data-o='p']:not([data-size='s']) .desk .voice svg.inst { width: 36px; height: 36px; }
+.mx[data-o='p']:not([data-size='s']) .desk .sidecol { gap: 6px; }
+.mx[data-o='p']:not([data-size='s']) .desk .desk-controls { flex-wrap: nowrap; gap: 8px; }
+.mx[data-o='p']:not([data-size='s']) .desk .desk-controls .plate { flex: 1 1 0; min-width: 0; }
+.mx[data-o='p']:not([data-size='s']) .desk .desk-controls .deskmsg { position: absolute; left: 0; right: 0; bottom: 104px; text-align: center; max-width: none; pointer-events: none; }
+.mx[data-o='p']:not([data-size='s']) .desk .gridbox { flex: none; }
+.mx[data-o='p']:not([data-size='s']) .desk .gridcol, .mx[data-o='p']:not([data-size='s']) .desk .sidecol { flex: none; }
+.mx[data-o='p']:not([data-size='s']) .desk .voice { padding: 0; letter-spacing: -0.02em; }
