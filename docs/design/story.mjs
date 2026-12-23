@@ -437,3 +437,18 @@ export const HALL = {
   },
   sunburst: (n) => (n === 0 ? 'No rays are lit yet.' : n === 1 ? 'One ray is lit.' : `${n} rays are lit.`),
 };
+
+// ---------------------------------------------------------------- the Programme (booklet text)
+export const PROGRAMME = {
+  cover: ['Aurelia Hall: The Season', 'Conducted by Audrey.'],
+  bow: { bow: 'Conducted by Audrey.', point: 'Played by Mia, Luke and Bella.' },
+  lamp: { wren: 'The last lamp lit Wren\'s page.', trumpet: 'The last lamp lit the trumpet\'s page.' },
+  trumpet: { ask: 'The trumpet was asked to help the flute shine.', tell: 'The trumpet was told it was too loud.', mended: 'The trumpet was asked again, kindly.' },
+  cold: { scarf: 'Wren was kept warm by Audrey\'s scarf.', heat: 'Wren was kept warm by the old radiators.' },
+  finale: {
+    played: 'Played by Mia, Luke, Bella, Olivia, Hugh, Tristan, Mommy, Daddy, Maestra Vale and Wren.',
+    silence: 'Wren\'s ting rang in the silence, in bar 16.',
+    other: (n) => `Wren\'s ting rang out in bar ${n}.`,
+    closing: 'Conducted in silence, by Audrey.',
+  },
+};

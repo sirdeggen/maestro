@@ -477,7 +477,7 @@ In a **listening concert** (chapters 1 to 4) the recording plays at its own spee
 - **Beat** (tap anywhere): a ripple of light at her fingertip, and the sunburst's rays pulse. Nothing else changes.
 - **Spotlight** (drag the beam across the stage): the player under it lifts their head. Pure attention; it changes nothing she hears.
 
-A brass plaque at the bottom left names the recording, the composer and the performer, and a "Thanks" tap opens its full credit (`credits.js` text, unchanged). The Finale's concert is her own orchestra playing live from the score in section 7 with the ting where she put it; the same three hands apply, with hand height setting the whole orchestra's level from 0.5 to 1.0.
+When a piece ends, its `fact` line (from `pieces.js`, unchanged) is spoken and shown, then the choice follows. A brass plaque at the bottom left names the recording, the composer and the performer, and a "Thanks" tap opens its full credit (`credits.js` text, unchanged). The Finale's concert is her own orchestra playing live from the score in section 7 with the ting where she put it; the same three hands apply, with hand height setting the whole orchestra's level from 0.5 to 1.0.
 
 Concerts vamp: they start when she taps **Play** (84 px), never by themselves; if the music is slow to arrive the plate says "Getting the music ready." and after `READY_MS` offers "Try again"; they have no time limit and nothing counts.
 
@@ -537,6 +537,7 @@ All ten are copied from `docs/design/solvers.mjs` and the checks in `verify.mjs`
 
 Pieces in the tray are always laid out in the order of the data (a fixed, deliberately mixed order, so the first thing on the left is never the answer). All text on pieces is Andika Bold 18 px or more with the picture beside it (instrument cards carry a drawing of the instrument and its name).
 
+- **The tray is "the wings".** In the seating puzzles the tray holds every player who is not on a chair yet, including players who have not yet arrived in the Hall (Wren's and Maestra's tokens appear from P06): the board is a plan, the Hall is the room.
 - **booths** (P01, P02): velvet booths in a row under a proscenium arch, each with a numbered lamp. Tap a booth to hear the instrument play the *hall call* (section 7). Cards in a tray below. Piece sizes: booth 150 by 200 px, card 104 by 136 px.
 - **sort** (P03): four hoops drawn as brass rings with a pictogram each (a bow across a string, a finger plucking, a puffed cheek blowing, a mallet striking). Ten cards in a tray; the cards start face-down with a "?" (the name and picture appear when placed; she can tap a card to hear it first). Hoop 200 px.
 - **seating** (P04 to P06): the stage plan seen from the podium (front row at the bottom). Chairs are gold-edged discs 96 px on a black-and-champagne marble floor; the family zones are painted as arcs. Player tokens are 88 px portraits with the instrument.
@@ -799,7 +800,7 @@ A Deco programme booklet, five printed pages and one cover, 3D page turn (600 ms
 | My pieces | any piece kept | one card per kept piece (section 5.4) with a Play button. |
 | Thanks | always | the existing credits for the four recordings, one card each, previous and next; the HALL_VOICES line; the voice credit line; the licences exactly as `credits.js` has them. |
 
-All names are drawn by the program from `cast.js` and the chair table. Printing a page is an animation (ink appears from the top, 1.2 s) and nothing else; there are no stamps, seals or stars.
+The booklet's own sentences are `PROGRAMME` in `docs/design/story.mjs` (verified like every other line); the names are drawn from `cast.js` and the chair table. The lamp mend flips `choices.lamp` to the other holder; the other mends set `mended`. Printing a page is an animation (ink appears from the top, 1.2 s) and nothing else; there are no stamps, seals or stars.
 
 ### 5.4 Free play: the Music Desk
 
@@ -1103,6 +1104,17 @@ LANDSCAPE                                              PORTRAIT
 ```
 
 **Grown-ups and Thanks.** A long press (1.2 s) on the title's Grown-ups plate, or a tap on the small round plate, opens a black enamel card (the same card in both orientations, 640 px wide, scrolling inside if needed, with large text) with: what it teaches, one question, one thing to do away from the screen, the voice credit line, and a **Thanks** tab with the four recording credits one at a time (previous and next plates 72 px, text unchanged from `credits.js`), and the line "The little instrument sounds in the hall are made in this browser. They are not recordings."
+
+```
+GROWN-UPS / THANKS                                     NEW GAME CONFIRM
+L: dimmed title behind; a black enamel card 640 wide,  L: dimmed stage; centred card 560 wide: picture of the
+   centred, tabs (Notes | Thanks) along its top edge,     sunburst going dark (left), the line (right),
+   text 26 px, prev/next plates at the card's foot,       two equal plates under it: Keep playing | Begin again
+   a Close plate (72 px) bottom right
+P: the card 92 percent wide, 80 percent high, tabs on   P: card 90 percent wide, picture above the line,
+   top, the same content scrolling inside only the        plates stacked, equal size
+   card (the page never scrolls)
+```
 
 **New game confirm.** The title's New game plate opens a card over the stage with a picture of the sunburst going dark and the words "Begin again? Your orchestra and programme will be put away." (spoken), and two equal plates **Keep playing** and **Begin again**.
 

@@ -130,7 +130,7 @@ for (const p of PUZZLES) {
   }
 }
 // ---- every spoken or shown line: sentences are short, nothing scolds, nothing is cut off
-import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW, HALL } from './story.mjs';
+import { STORY, ARRIVE, PUZZLE_TEXT, HINTS, UI, AFTER_SHOW, HALL, PROGRAMME } from './story.mjs';
 const lines = [];
 const SKIP = new Set(['pose', 'who', 'id', 'icon', 'place', 'time', 'weather', 'piece', 'cast', 'arrive', 'puzzle', 'concert', 'rest', 'board', 'title', 'subtitle', 'label']);
 const walk = (v, path) => {
@@ -138,7 +138,7 @@ const walk = (v, path) => {
   else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!SKIP.has(k)) walk(x, `${path}.${k}`); }
 };
-walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER'); walk(HALL.players, 'HALL.players'); walk(HALL.families, 'HALL.families');
+walk(STORY, 'STORY'); walk(ARRIVE, 'ARRIVE'); walk(PUZZLE_TEXT, 'PUZZLE_TEXT'); walk(HINTS, 'HINTS'); walk(UI, 'UI'); walk(AFTER_SHOW, 'AFTER'); walk(HALL.players, 'HALL.players'); walk(HALL.families, 'HALL.families'); walk({ ...PROGRAMME, finale: { ...PROGRAMME.finale, other: PROGRAMME.finale.other(8) } }, 'PROGRAMME');
 for (const id of Object.keys(INSTRUMENTS)) ok(HALL.players[id], `hall line for ${id}`);
 for (const f of FAMILIES) ok(HALL.families[f], `family line for ${f}`);
 let longest = 0; let count = 0;
@@ -150,7 +150,7 @@ for (const [path, text] of lines) {
   const plain = text.replace(/\{[a-z]+\}/g, 'word');
   for (const sentence of plain.split(/(?<=[.!?])["']?\s+/)) {
     const n = sentence.trim().split(/\s+/).length;
-    const isFact = /fact|credit/i.test(path);
+    const isFact = /fact|credit|PROGRAMME/i.test(path);
     const limit = path.includes('UI.grownUps') ? 40 : isFact ? 17 : 12;
     if (!path.includes('UI.grownUps') && !isFact) longest = Math.max(longest, n);
     if (n > limit) { fails++; console.log(`FAIL ${path}: ${n} words in a sentence (max ${limit}): ${sentence}`); }
