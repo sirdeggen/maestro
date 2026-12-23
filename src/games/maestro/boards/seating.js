@@ -10,6 +10,27 @@ import { NAMES, rectOf, dragAction } from './parts.js';
 
 const TAG = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [k, v.replace('French horn', 'Horn')]));   // 'Horn' fits under a token; the full name stays in the accessible label
 
+const FAMGLYPH = { Strings: 'violin', Woodwinds: 'flute', Brass: 'trumpet', Percussion: 'timpani', Keyboard: 'piano' };
+const ARROW = '<svg class="rarrow" viewBox="0 0 24 14" aria-hidden="true"><path d="M2 7H20M14 2L20 7L14 12" fill="none" stroke="#E3C27A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const UP = '<svg class="rarrow" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 22V4M2 10L7 4L12 10" fill="none" stroke="#E3C27A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WEDGE = '<svg class="rarrow wide" viewBox="0 0 34 24" aria-hidden="true"><path d="M17 3L31 21H3Z" fill="#E3C27A" opacity=".35"/><circle cx="17" cy="6" r="3.6" fill="#E3C27A"/></svg>';
+/** A small picture for a rule: the players it names, and what is asked of them. Colour is never the only cue. */
+function ruleIcons(r) {
+  const ins = (id) => `<span class="ri">${instrumentSvg(id, { size: 28 })}</span>`;
+  switch (r.t) {
+    case 'fixed': case 'row': return ins(r.id);
+    case 'familyRow': return r.families.map((f) => ins(FAMGLYPH[f])).join('');
+    case 'leftOf': case 'nextTo': return ins(r.a) + ARROW + ins(r.b);
+    case 'adjacent': return ins(r.a) + ARROW + ins(r.b);
+    case 'behind': return ins(r.a) + UP + ins(r.b);
+    case 'shadow': return WEDGE;
+    case 'notFront': return ins('trumpet') + UP;
+    case 'familyOrder': return ins('violin') + ARROW + ins('flute') + ARROW + ins('trumpet');
+    default: return '';
+  }
+}
+const ruleActors = (r) => [r.id, r.a, r.b].filter(Boolean);
+
 export function createBoard(ctx, extras) {
   const { kit, table, puzzle: p, synth } = ctx;
   const players = p.data.players; const chairs = p.data.chairs;
@@ -27,8 +48,15 @@ export function createBoard(ctx, extras) {
   }
   const labels = ['Front', 'Back', 'Podium'].map((t) => { const l = document.createElement('div'); l.className = 'table-label'; l.textContent = LABELS.seating[t.toLowerCase()]; table.appendChild(l); return l; });
   const wings = document.createElement('div'); wings.className = 'table-label'; wings.textContent = LABELS.wings; table.appendChild(wings);
+  // tapping a rule card says it aloud and lights the players, or the chair, that it is about
+  function tellRule(rule, text) {
+    ctx.say(text, 'narrator');
+    const els = ruleActors(rule).map((id) => kit.get(`tok:${id}`)?.el).filter(Boolean);
+    if (rule.t === 'fixed') { const e = chairEls.get(`${rule.at[0]},${rule.at[1]}`); if (e) els.push(e); }
+    for (const e of els) { e.classList.remove('rulepulse'); void e.offsetWidth; e.classList.add('rulepulse'); setTimeout(() => e.classList.remove('rulepulse'), 1300); }
+  }
   // rule cards
-  const rules = p.data.rules.map((rule) => { const d = document.createElement('div'); d.className = 'rule'; const l = lamp(false, 20); const t = document.createElement('span'); t.textContent = ruleLabel(rule, { rows: R, cols: Cc }); d.append(l, t); return { rule, el: d, lamp: l }; });
+  const rules = p.data.rules.map((rule) => { const d = document.createElement('div'); d.className = 'rule'; const l = lamp(false, 20); const t = document.createElement('span'); t.textContent = ruleLabel(rule, { rows: R, cols: Cc }); const ic = document.createElement('span'); ic.className = 'ricons'; ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = ruleIcons(rule); d.append(l, ic, t); d.tabIndex = 0; d.setAttribute('role', 'button'); d.addEventListener('click', () => tellRule(rule, t.textContent)); return { rule, el: d, lamp: l }; });
   const rulePanel = document.createElement('div'); rulePanel.className = 'rules-panel'; for (const r of rules) rulePanel.appendChild(r.el); table.appendChild(rulePanel);
   // player tokens
   players.forEach((id) => {
@@ -61,7 +89,7 @@ export function createBoard(ctx, extras) {
     const S = mode === 'S'; const P = mode === 'P'; const Lm = mode === 'L';
     const many = rules.length > 5; rulePanel.classList.toggle('many', many);
     rulePanel.classList.toggle('overlay-mode', S); rulesBtn.hidden = !S; if (!S) rulePanel.classList.remove('open');
-    const panelW = S ? 0 : many ? 336 : P ? 204 : 190;
+    const panelW = S ? 0 : many ? 336 : P ? 248 : 246;
     const tok = mode === 'S' ? 60 : 72;
     let perRow; let trayH; let cell; let x0; let y0; let tx; let ty; let tw;
     if (Lm) {
