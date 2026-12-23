@@ -492,7 +492,7 @@
 .mx .clue { display: flex; align-items: center; gap: 12px; padding: 6px 14px; color: #1A1418; background: linear-gradient(160deg, #F8EFD9, #E8DBB8); box-shadow: inset 0 0 0 2px #C9A24B; font-size: 18px; font-weight: 700; line-height: 1.15; }
 .mx .port { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
 .mx .port svg { width: 100%; height: auto; flex: 1; min-height: 0; }
-.mx .port span { font-weight: 700; font-size: 15px; color: var(--gold-hi); background: #2E2410; padding: 0 6px; white-space: nowrap; }
+.mx .port span { font-weight: 700; font-size: 15px; color: var(--gold-hi); background: linear-gradient(180deg, #5E4514, #2E2410); border: 1px solid var(--gold); padding: 1px 8px; white-space: nowrap; clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px); }
 
 /* ---- peel ---- */
 .mx .strip-glass { display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(90deg, rgba(255, 240, 192, 0.08), rgba(255, 240, 192, 0.22) 50%, rgba(255, 240, 192, 0.08)); box-shadow: inset 0 0 0 2px rgba(227, 194, 122, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4); border-radius: 6px; cursor: pointer; }
